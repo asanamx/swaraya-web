@@ -1,0 +1,63 @@
+'use client';
+
+/**
+ * HomeBits — home completo según «Swaraya Home Bits v3.dc.html».
+ * El markup (HomeBitsMarkup.jsx) es la conversión literal del <x-dc> de la
+ * referencia; la lógica (homeBitsLogic.js) es la clase Component portada tal
+ * cual. Aquí solo se monta la instancia y se fuerza el render en setState.
+ * Ajustes de sitio (rutas reales): ver ROUTES más abajo.
+ */
+import React, { useEffect, useReducer, useRef } from 'react';
+import { HomeBitsLogic } from './homeBitsLogic';
+import HomeBitsMarkup, { HOVER_CSS } from './HomeBitsMarkup';
+
+// Estilos globales del <helmet> de la referencia, acotados a .home-bits.
+const HELMET_CSS = `
+.home-bits { line-height: normal; font-size: 16px; }
+.home-bits a { color: #0d0f0e; text-decoration: none; border-bottom: 0; }
+.home-bits a:hover { color: #6e6d6b; }
+.home-bits :focus { outline: none; }
+.home-bits :focus-visible { outline: 2px solid #0d0f0e; outline-offset: 2px; }
+.home-bits [data-inv] :focus-visible { outline-color: #ffffff; }
+.home-bits button, .home-bits input, .home-bits textarea { font-family: inherit; }
+.home-bits input::placeholder, .home-bits textarea::placeholder { color: rgba(13,15,14,0.5); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .home-bits *, .home-bits *::before, .home-bits *::after { animation: none !important; transition: none !important; }
+}
+`;
+
+export default function HomeBits() {
+  const [, force] = useReducer((x) => x + 1, 0);
+  const inst = useRef(null);
+  if (!inst.current) {
+    inst.current = new HomeBitsLogic({ mosaicColor: 'Lima saturado' });
+    // Primer render idéntico en servidor y cliente; la preferencia real de
+    // movimiento se lee al montar (evita desajustes de hidratación).
+    inst.current.reduce = false;
+  }
+
+  useEffect(() => {
+    const i = inst.current;
+    i.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    i.scenes = [];
+    i._onUpdate = force;
+    i.componentDidMount();
+    if (i.reduce) i.setState({ chat: 99 });
+    force();
+    return () => {
+      i._onUpdate = null;
+      i.componentWillUnmount();
+      i.scenes = [];
+    };
+  }, []);
+
+  const v = inst.current.renderVals();
+
+  return (
+    <div className="home-bits">
+      <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
+      <HomeBitsMarkup v={v} />
+    </div>
+  );
+}
