@@ -34,7 +34,7 @@ const YouTubeEmbed = ({ videoId, title }) => {
 
   return (
     <div className="my-8">
-      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-blanco border border-[rgba(13, 15, 14,0.08)]">
+      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-blanco border border-[color:var(--borde)]">
         {!isLoaded ? (
           <button
             onClick={() => setIsLoaded(true)}
@@ -49,7 +49,7 @@ const YouTubeEmbed = ({ videoId, title }) => {
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-tinta/75 to-transparent" />
-            <div className="relative z-10 w-16 h-16 flex items-center justify-center rounded-full bg-tinta text-blanco group-hover:scale-110 transition-transform">
+            <div className="relative z-10 w-16 h-16 flex items-center justify-center rounded-lg bg-tinta text-blanco group-hover:scale-110 transition-transform">
               <Play className="w-7 h-7 ml-1" fill="currentColor" />
             </div>
             {title && (
@@ -173,15 +173,15 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
           {/* Article Header */}
           <header className="max-w-3xl mx-auto mb-10 md:mb-12">
             <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase px-2.5 py-1 bg-[rgba(13, 15, 14,0.08)] rounded-md">
+              <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase px-2.5 py-1 bg-[color:var(--tinta-10)] rounded-sm">
                 {post.category}
               </span>
-              <span className="w-1 h-1 rounded-full bg-[color:var(--texto-apoyo)] opacity-40" />
+              <span className="w-1 h-1 rounded-none bg-[color:var(--texto-apoyo)] opacity-40" />
               <span className="flex items-center gap-1.5 text-xs text-[color:var(--texto-apoyo)]">
                 <Calendar className="w-3.5 h-3.5" />
                 {formatDate(post.publishedAt || post.published_at)}
               </span>
-              <span className="w-1 h-1 rounded-full bg-[color:var(--texto-apoyo)] opacity-40" />
+              <span className="w-1 h-1 rounded-none bg-[color:var(--texto-apoyo)] opacity-40" />
               <span className="flex items-center gap-1.5 text-xs text-[color:var(--texto-apoyo)]">
                 <Clock className="w-3.5 h-3.5" />
                 {post.readingTime || post.reading_time || '5'} min de lectura
@@ -219,7 +219,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
 
           {/* Cover Image — duotone editorial */}
           <div className="max-w-4xl mx-auto mb-12 md:mb-16">
-            <div className="cover-editorial aspect-[16/9] rounded-xl bg-blanco border border-[rgba(13, 15, 14,0.08)]">
+            <div className="cover-editorial aspect-[16/9] rounded-xl bg-blanco border border-[color:var(--borde)]">
               <img
                 src={post.coverImage || post.cover_image}
                 alt={post.title}
@@ -251,8 +251,8 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
                       prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
                       prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                       prose-p:text-[color:var(--texto-apoyo)] prose-p:leading-[1.8] prose-p:mb-5 prose-p:text-[1rem]
-                      prose-a:text-[color:var(--texto)] prose-a:underline prose-a:underline-offset-2 prose-a:decoration-[color:var(--borde)] hover:prose-a:decoration-[color:var(--texto)]
-                      prose-strong:text-[color:var(--texto)] prose-strong:font-semibold
+                      prose-a:text-[color:var(--texto)] prose-a:no-underline prose-a:font-normal
+                      prose-strong:text-[color:var(--texto)] prose-strong:font-medium
                       prose-ul:text-[color:var(--texto-apoyo)] prose-ul:my-5
                       prose-ol:text-[color:var(--texto-apoyo)] prose-ol:my-5
                       prose-li:my-1.5 prose-li:leading-[1.75] prose-li:text-[1rem]
@@ -269,20 +269,20 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
             })()}
 
             {/* Share */}
-            <div className="mt-12 pt-8 border-t border-[rgba(13, 15, 14,0.08)]">
+            <div className="mt-12 pt-8 border-t border-[color:var(--borde)]">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <span className="text-xs font-medium text-[color:var(--texto-apoyo)] tracking-[0.18em] uppercase">Compartir artículo</span>
                 <div className="flex items-center gap-3">
-                  <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-lg bg-[rgba(13, 15, 14,0.04)] text-[color:var(--texto-apoyo)] hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta transition-all" aria-label="Compartir en Twitter">
+                  <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en Twitter">
                     <Twitter className="w-4 h-4" />
                   </a>
-                  <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-lg bg-[rgba(13, 15, 14,0.04)] text-[color:var(--texto-apoyo)] hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta transition-all" aria-label="Compartir en LinkedIn">
+                  <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en LinkedIn">
                     <Linkedin className="w-4 h-4" />
                   </a>
-                  <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 flex items-center justify-center rounded-lg bg-[rgba(13, 15, 14,0.04)] text-[color:var(--texto-apoyo)] hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta transition-all" aria-label="Compartir en Facebook">
+                  <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en Facebook">
                     <Facebook className="w-4 h-4" />
                   </a>
-                  <button onClick={copyLink} className="w-10 h-10 flex items-center justify-center rounded-lg bg-[rgba(13, 15, 14,0.04)] text-[color:var(--texto-apoyo)] hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta transition-all" aria-label="Copiar enlace">
+                  <button onClick={copyLink} className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Copiar enlace">
                     {copied ? <Check className="w-4 h-4 text-tinta" /> : <LinkIcon className="w-4 h-4" />}
                   </button>
                 </div>
@@ -290,9 +290,9 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
             </div>
 
             {/* Author */}
-            <div className="mt-8 p-6 bg-blanco rounded-xl border border-[rgba(13, 15, 14,0.08)]">
+            <div className="mt-8 p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)]">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[rgba(13, 15, 14,0.10)] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[color:var(--tinta-10)] flex items-center justify-center">
                   <AxisMark size={20} color="var(--tinta)" />
                 </div>
                 <div>
@@ -307,7 +307,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 md:py-20 border-t border-[rgba(13, 15, 14,0.08)] bg-blanco">
+        <section className="py-16 md:py-20 border-t border-[color:var(--borde)] bg-blanco">
           <div className="container-main">
             <h2
               className="text-2xl text-tinta mb-10"
@@ -324,7 +324,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
                 <Link
                   key={relPost.id}
                   href={`/blog/${relPost.slug}`}
-                  className="group p-6 bg-blanco rounded-xl border border-[rgba(13, 15, 14,0.08)] hover:border-tinta/40 transition-colors"
+                  className="group p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)] hover:border-tinta/40 transition-colors"
                 >
                   <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase">{relPost.category}</span>
                   <h3

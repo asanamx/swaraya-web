@@ -74,11 +74,11 @@ export function LogoWordmark({ tone, size = 22, className = '', style }) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// ICON — `s` Cabinet Grotesk 700 en contenedor
+// ICON — `s` Cabinet Grotesk 500 en contenedor
 // ─────────────────────────────────────────────────────────────
 export function LogoIcon({ tone, size = 32, className = '', style }) {
   const palette = ICON_BG[tone] || ICON_BG.positive;
-  const radius = Math.round(size * 0.25);
+  const radius = 'var(--r-lg)'; // v3.1: pastilla de icono = 8px
   return (
     <span
       aria-hidden="true"
@@ -90,7 +90,7 @@ export function LogoIcon({ tone, size = 32, className = '', style }) {
         color: palette.fg,
         borderRadius: radius,
         fontFamily: "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
-        fontWeight: 700,
+        fontWeight: 500,
         fontSize: Math.round(size * 0.62),
         lineHeight: 1,
         letterSpacing: '-0.04em',
@@ -136,7 +136,7 @@ export default function Logo({
     <Link
       href={href}
       aria-label="swaraya — inicio"
-      className={`inline-flex items-center gap-2 focus:outline-none ${className}`}
+      className={`wordmark-link inline-flex items-center gap-2 ${className}`}
       data-testid="logo"
     >
       {content}

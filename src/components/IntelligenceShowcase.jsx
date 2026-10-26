@@ -13,7 +13,7 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import { agents } from '@/data/agents';
 
 // ─────────────────────────────────────────────────────────────
-// BADGE DE ESTADO — píldora con dot de color por estado
+// BADGE DE ESTADO — etiqueta 4px con punto cuadrado (píxel) por estado
 // v3.0: produccion (verde brote) · desarrollo (hollow gris) ·
 //        disponible (neutro tinta sólido, distinto de brote y gris)
 // ─────────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ const StatusBadge = ({ estado }) => {
   const s = STATUS[estado] ?? STATUS.proximo;
   return (
     <span
-      className="inline-flex items-center gap-2 px-3 py-1 text-[0.6875rem] tracking-wider uppercase rounded-full"
+      className="self-start inline-flex items-center gap-2 px-3 py-1 text-[0.6875rem] tracking-wider uppercase rounded-sm"
       style={{
         background: s.bg,
         color: s.textColor,
@@ -69,10 +69,10 @@ const StatusBadge = ({ estado }) => {
     >
       <span
         aria-hidden="true"
-        className="inline-block rounded-full"
+        className="inline-block rounded-none"
         style={{
-          width: 8,
-          height: 8,
+          width: 6,
+          height: 6,
           background: s.dotSolid ? s.dotColor : 'transparent',
           border: s.dotSolid ? 'none' : `1.5px solid ${s.dotColor}`,
         }}
@@ -87,10 +87,7 @@ const StatusBadge = ({ estado }) => {
 // ─────────────────────────────────────────────────────────────
 const AgentCard = ({ agent }) => (
   <article
-    className="relative bg-[color:var(--blanco)] p-7 md:p-8 lg:p-10 flex flex-col h-full group rounded-xl"
-    style={{
-      border: '1px solid var(--borde-alfa)',
-    }}
+    className="relative bg-[color:var(--superficie-solida)] p-7 md:p-8 lg:p-10 flex flex-col h-full group"
     data-testid={`agent-card-${agent.id}`}
   >
     {/* Disciplina (etiqueta superior) */}
@@ -118,7 +115,7 @@ const AgentCard = ({ agent }) => (
     <div className="mb-5">
       <span
         className="block text-[0.6875rem] uppercase tracking-[0.16em] mb-2"
-        style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: 'var(--texto-terciario)' }}
+        style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: 'var(--texto-apoyo)' }}
       >
         Problema
       </span>
@@ -131,7 +128,7 @@ const AgentCard = ({ agent }) => (
     <div className="mb-8">
       <span
         className="block text-[0.6875rem] uppercase tracking-[0.16em] mb-2"
-        style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: 'var(--texto-terciario)' }}
+        style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500, color: 'var(--texto-apoyo)' }}
       >
         Qué hace
       </span>
@@ -149,8 +146,8 @@ const AgentCard = ({ agent }) => (
     >
       {agent.logro ? (
         <p
-          className="text-[0.8125rem] leading-[1.65] italic"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 400, color: 'var(--texto-apoyo)' }}
+          className="text-[0.8125rem] leading-[1.65]"
+          style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, color: 'var(--texto-apoyo)' }}
         >
           {agent.logro}
         </p>
@@ -170,12 +167,11 @@ const CtaCard = ({ agent, className = '' }) => (
   <Link
     href="/#chat"
     scroll={true}
-    className={`tarjeta relative p-7 md:p-8 lg:p-10 flex flex-col h-full group rounded-xl transition-transform duration-500 invertido ${className}`}
+    className={`tarjeta relative p-7 md:p-8 lg:p-10 flex flex-col h-full group transition-transform duration-500 invertido ${className}`}
     data-testid={`agent-card-${agent.id}`}
     style={{
       background: 'var(--carbon)',
       color: 'var(--blanco)',
-      border: '1px solid var(--blanco-14)',
     }}
   >
     {/* Disciplina */}
@@ -230,7 +226,7 @@ const CtaCard = ({ agent, className = '' }) => (
       {/* Chip "Tu disciplina" — texto blanco, con el punto brote como
           único acento cromático dentro del chip. */}
       <span
-        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[0.6875rem] uppercase"
+        className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-sm text-[0.6875rem] uppercase"
         style={{
           background: 'rgba(200, 232, 36, 0.10)',
           border: '1px solid rgba(200, 232, 36, 0.35)',
@@ -242,8 +238,8 @@ const CtaCard = ({ agent, className = '' }) => (
       >
         <span
           aria-hidden="true"
-          className="inline-block rounded-full"
-          style={{ width: 8, height: 8, background: 'var(--brote)' }}
+          className="inline-block rounded-none"
+          style={{ width: 6, height: 6, background: 'var(--brote)' }}
         />
         {agent.disciplina && 'Tu disciplina'}
       </span>
@@ -268,7 +264,7 @@ const IntelligenceShowcase = () => {
   return (
     <section
       id="agentes"
-      className="section-padding bg-[color:var(--blanco)]"
+      className="section-padding bg-[color:var(--blanco)] border-t border-borde-alfa"
       data-testid="intelligence-showcase-section"
     >
       <div className="container-main">
@@ -296,14 +292,14 @@ const IntelligenceShowcase = () => {
         {/* Grid — 3 arriba + 2 abajo (la 5ta card CTA ocupa 2 cols en desktop) */}
         <div
           ref={cardsRef}
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--borde-alfa)] rounded-xl overflow-hidden reveal-stagger ${cardsVisible ? 'revealed' : ''}`}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[color:var(--borde)] border border-[color:var(--borde)] rounded-xl rejilla-agentes reveal-stagger ${cardsVisible ? 'revealed' : ''}`}
         >
           {agents.map((agent, i) =>
             agent.ctaCard ? (
               <CtaCard
                 key={agent.id}
                 agent={agent}
-                className="lg:col-span-2"
+                className="sm:col-span-2"
               />
             ) : (
               <AgentCard key={agent.id} agent={agent} />

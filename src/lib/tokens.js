@@ -1,131 +1,123 @@
 /**
- * SWARAYA — Design tokens exportados para JSX (paridad con globals.css).
+ * SWARAYA — Tokens v3.1 exportados para JSX.
  *
- * Para CSS usa las variables custom de `globals.css` (--bg, --ink, --accent, ...).
- * Para JSX importa desde este módulo.
+ * Paridad 1:1 con `src/styles/tokens-v3.1.css`. Todos los valores apuntan a
+ * variables CSS: no hay hex propios aquí (salvo los que el propio sistema
+ * define como roles). Se conservan los nombres de exportación anteriores
+ * para no romper componentes, pero todos resuelven al sistema v3.1.
  *
- * ═══════════════════════════════════════════════════════════
- *  SISTEMA CONSOLIDADO · ~12 roles semánticos · WCAG 2.1 AA
- * ═══════════════════════════════════════════════════════════
- *  • Fondo GALERÍA (--bg) → text-primary/secondary/tertiary + accent (#0d0f0e)
- *  • Fondo DARK    (--ink) → text-on-dark-* + accentBright (#c8e824)
- *
- *  Contraste verificado para cada par texto/superficie.
- *  Los alias legacy están marcados como @deprecated.
- * ═══════════════════════════════════════════════════════════
+ *  · Texto: una sola tinta al 100% y al 60%. No hay gris sólido para texto.
+ *  · Sobre negro: blanco al 100% y al 60%.
+ *  · Elevación: superficie rgba(13,15,14,.04) + borde 1px #d3d2d0.
+ *  · Sin sombras.
  */
 
 export const colors = {
   // ── SUPERFICIES ──────────────────────────────────────────
-  bg: 'var(--niebla)',                 // canvas gris galería base
-  surface: 'var(--blanco)',            // superficie elevada
-  surfaceRaised: 'var(--blanco)',      // alias cards, popovers
-  surfaceMuted: '#e5e5e6',       // chips, hover, secondary
-  ink: 'var(--tinta)',                // tinta / foreground
+  bg: 'var(--blanco)',                 // fondo de página
+  surface: 'var(--superficie)',        // elevación translúcida
+  surfaceRaised: 'var(--niebla)',      // superficie elevada sólida
+  surfaceMuted: 'var(--niebla)',
+  ink: 'var(--tinta)',
 
   // Superficies oscuras
-  bgDark: 'var(--tinta)',
-  bgDeep: '#141414',             // hero + footer profundo
-  surfaceDark: 'var(--tinta)',
-  surfaceDark2: '#1c1c1b',
-  surfaceDark3: '#1c1c22',
+  bgDark: 'var(--carbon)',
+  bgDeep: 'var(--carbon)',
+  surfaceDark: 'var(--carbon)',
+  surfaceDark2: 'var(--superficie-solida)',
+  surfaceDark3: 'var(--superficie-solida)',
 
   // ── TEXTO SOBRE CLARO ────────────────────────────────────
   text: {
-    primary: 'var(--tinta)',          // ≈17:1 sobre #f4f4f5 AAA
-    secondary: 'var(--piedra-contraste)',        // ≈6.6:1 AA
-    tertiary: 'var(--piedra-contraste)',         // ≈4.9:1 AA
-    placeholder: 'var(--piedra-contraste)',
+    primary: 'var(--tinta)',
+    secondary: 'var(--tinta-60)',
+    tertiary: 'var(--tinta-60)',
+    placeholder: 'var(--tinta-60)',
   },
 
   // ── TEXTO SOBRE OSCURO ───────────────────────────────────
   inkInverse: 'var(--blanco)',
   textOnDark: {
     primary: 'var(--blanco)',
-    secondary: '#c9cdd3',
-    tertiary: 'var(--piedra-media)',         // ≈6.9:1 sobre #0d0f0e ✓
+    secondary: 'var(--blanco-60)',
+    tertiary: 'var(--blanco-60)',
   },
 
-  // ── ACENTO ULTRAMAR ──────────────────────────────────────
-  accent: 'var(--tinta)',             // sobre claro · ≈9.3:1 ✓
+  // ── ACENTO ───────────────────────────────────────────────
+  accent: 'var(--tinta)',
   accentHover: 'var(--tinta)',
-  accentBright: 'var(--brote)',       // sobre oscuro o fills grandes
+  accentBright: 'var(--brote)',
   accentBrightHover: 'var(--brote-alto)',
-  accentBrightText: 'var(--brote-alto)',   // texto pequeño sobre oscuro · ≈7:1
+  accentBrightText: 'var(--brote)',
 
-  // ── FOCO ─────────────────────────────────────────────────
-  ring: 'var(--tinta)',
-  ringOnDark: 'var(--brote)',
+  // ── FOCO (un solo foco: outline 2px currentColor) ────────
+  ring: 'var(--texto)',
+  ringOnDark: 'var(--texto)',
 
-  // ── ESTADOS DE ERROR ─────────────────────────────────────
-  destructive: '#EF4343',        // fills, iconos, bordes
-  destructiveText: '#c62f2f',    // solo texto sobre claro · 4.88:1 ✓
+  // ── ESTADOS ──────────────────────────────────────────────
+  destructive: 'var(--cinabrio)',
+  destructiveText: 'var(--cinabrio)',
 
-  // ─────────────────────────────────────────────────────────
-  // @deprecated · alias hacia el nuevo sistema
-  // ─────────────────────────────────────────────────────────
+  // @deprecated · alias hacia el sistema v3.1
   cream: {
-    base: 'var(--niebla)',              // @deprecated → bg
-    soft: 'var(--blanco)',              // @deprecated → surfaceRaised
-    deep: '#e5e5e6',              // @deprecated → surfaceMuted
-    hairline: '#e5e5e6',          // @deprecated → borders.solid
+    base: 'var(--blanco)',
+    soft: 'var(--niebla)',
+    deep: 'var(--niebla)',
+    hairline: 'var(--grafito)',
   },
   dark: {
-    base: 'var(--tinta)',              // @deprecated → surfaceDark
-    soft: '#1c1c1b',              // @deprecated → surfaceDark2
-    deep: '#1c1c22',              // @deprecated → surfaceDark3
+    base: 'var(--carbon)',
+    soft: 'var(--superficie-solida)',
+    deep: 'var(--superficie-solida)',
   },
   indigo: {
-    onCream: 'var(--tinta)',           // @deprecated → accent
-    onCreamHover: 'var(--tinta)',      // @deprecated → accentHover
-    onDark: 'var(--brote)',            // @deprecated → accentBright
-    onDarkHover: 'var(--brote-alto)',       // @deprecated → accentBrightHover
+    onCream: 'var(--tinta)',
+    onCreamHover: 'var(--tinta)',
+    onDark: 'var(--brote)',
+    onDarkHover: 'var(--brote-alto)',
   },
 };
 
-/**
- * Helper para elegir el acento correcto según el fondo.
- * <span style={{ color: indigoFor('cream') }}>…</span>
- */
+/** Acento correcto según el fondo. */
 export const indigoFor = (surface, state = 'base') => {
   const isDark = surface === 'dark';
   if (state === 'hover') return isDark ? colors.accentBrightHover : colors.accentHover;
   return isDark ? colors.accentBright : colors.accent;
 };
 
-/** Bordes translúcidos por contexto */
+/** Bordes por contexto (v3.1: grafito sobre claro, blanco .14 sobre oscuro) */
 export const borders = {
   onCream: {
-    soft: 'rgba(13, 15, 14, 0.05)',
-    base: 'rgba(13, 15, 14, 0.10)',
-    strong: 'rgba(13, 15, 14, 0.16)',
-    solid: '#e5e5e6',
+    soft: 'var(--borde-alfa)',
+    base: 'var(--borde-alfa)',
+    strong: 'var(--grafito)',
+    solid: 'var(--grafito)',
   },
   onDark: {
-    soft: 'rgba(255, 255, 255, 0.06)',
-    base: 'rgba(255, 255, 255, 0.10)',
-    strong: 'rgba(255, 255, 255, 0.14)',
+    soft: 'var(--blanco-14)',
+    base: 'var(--blanco-14)',
+    strong: 'var(--blanco-14)',
   },
 };
 
-/** Radios · 4 tamaños + pill */
+/** Radios v3.1 · 4 chips · 6 botones/inputs · 8 iconos/popovers · 12 tarjetas */
 export const radii = {
-  sm: '8px',      // inputs, íconos
-  md: '12px',     // botones rect, chips
-  lg: '16px',    // TODAS las cards
-  xl: '20px',    // contenedores bento
-  pill: '999px',
+  sm: 'var(--r-sm)',
+  md: 'var(--r-md)',
+  lg: 'var(--r-lg)',
+  xl: 'var(--r-xl)',
+  full: 'var(--r-full)', // solo avatares y barras de progreso
 };
 
-/** Tipografía */
+/** Tipografía (las familias no cambian) */
 export const fonts = {
-  display: "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
-  body: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-  wordmark: "'Author', 'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
-  serif: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+  display: 'var(--display)',
+  body: 'var(--ui)',
+  wordmark: 'var(--display)',
+  serif: 'var(--serif)',
 };
 
-/** Escala tipográfica (px de referencia) — para JSX inline */
+/** Escala tipográfica — display siempre 500 */
 export const typeScale = {
   display:  { size: '76px', weight: 500, lineHeight: 0.98, letterSpacing: '-0.035em' },
   h1:       { size: '48px', weight: 500, lineHeight: 1.0,  letterSpacing: '-0.03em'  },

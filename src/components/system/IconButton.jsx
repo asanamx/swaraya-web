@@ -6,11 +6,11 @@
  * SEPARACIÓN INTENCIONAL:
  *  - IconButton (32px)  → acción secundaria, sutil, sin glow.
  *                          Usarlo en toolbars, listas, tarjetas.
- *  - FAB (44px)         → acción flotante principal con glow indigo.
+ *  - FAB (44px)         → acción flotante principal, sin sombra ni glow.
  *                          Uno por vista como máximo (ChatWidget, etc.).
  *
  * Ambos comparten: :focus-visible visible, aria-label obligatorio en JSX,
- * radio 12 (rect) o pill según prop.
+ * radio 8px (pastilla de icono). Sin píldoras.
  */
 
 import { forwardRef } from 'react';
@@ -26,10 +26,10 @@ export const IconButton = forwardRef(function IconButton(
     console.warn('<IconButton> requiere prop `ariaLabel` o `aria-label`.');
   }
   const color  = tone === 'dark' ? 'var(--text-on-dark-primary)' : 'var(--ink)';
-  const hover  = tone === 'dark' ? 'var(--accent-bright)'         : 'var(--accent)';
-  const bg     = tone === 'dark' ? 'rgba(255, 255, 255,0.06)'       : 'rgba(13, 15, 14,0.04)';
-  const bgH    = tone === 'dark' ? 'rgba(255, 255, 255,0.12)'       : 'rgba(13, 15, 14,0.08)';
-  const radius = shape === 'pill' ? 'var(--radius-pill)' : 'var(--radius-md)';
+  const hover  = tone === 'dark' ? 'var(--accent-bright)'         : 'var(--tinta)';
+  const bg     = tone === 'dark' ? 'var(--blanco-05)'               : 'var(--tinta-04)';
+  const bgH    = tone === 'dark' ? 'var(--blanco-14)'               : 'var(--tinta-10)';
+  const radius = 'var(--r-lg)'; // v3.1: pastilla de icono 8px
 
   return (
     <button
@@ -81,7 +81,7 @@ export const FAB = forwardRef(function FAB(
       style={{
         width: 44,
         height: 44,
-        borderRadius: 'var(--radius-md)',
+        borderRadius: 'var(--r-lg)',
         background: 'var(--brote)',
         color: 'var(--sobre-brote)',
         border: 'none',

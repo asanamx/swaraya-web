@@ -76,7 +76,7 @@ const ChatWidget = () => {
       {/* Chat Button — FAB con ícono de marca "s" */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-xl bg-brote text-white flex items-center justify-center transition-all duration-300 hover:scale-110 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-lg bg-brote text-tinta flex items-center justify-center transition-all duration-300 hover:scale-110 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
         aria-label="Abrir chat con swaraya"
         data-testid="chat-open-button"
       >
@@ -100,25 +100,27 @@ const ChatWidget = () => {
 
       {/* Chat Window */}
       <div
+        inert={!isOpen}
+        aria-hidden={!isOpen}
         className={`fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] transition-all duration-300 ${
           isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'
         }`}
       >
         <div className="invertido rounded-xl border overflow-hidden flex flex-col h-[520px] max-h-[calc(100vh-6rem)]" style={{ background: 'var(--carbon)', borderColor: 'var(--borde)' }}>
           {/* Header */}
-          <div className="px-5 py-4 bg-gradient-to-r from-tinta to-tinta border-b border-[rgba(255,255,255,0.04)] flex items-center justify-between">
+          <div className="px-5 py-4 bg-gradient-to-r from-tinta to-tinta border-b border-[color:var(--blanco-14)] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-brote flex items-center justify-center">
                 <Bot className="w-5 h-5 text-tinta" />
               </div>
               <div>
-                <h3 className="text-sm font-medium text-piedra-tenue">Asistente swaraya</h3>
-                <p className="text-[0.6875rem] text-piedra-media">Powered by AI</p>
+                <h3 className="text-sm font-medium text-blanco">Asistente swaraya</h3>
+                <p className="text-[0.6875rem] text-[color:var(--blanco-60)]">Powered by AI</p>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 rounded-lg bg-[rgba(255,255,255,0.04)] flex items-center justify-center text-piedra-contraste hover:text-piedra-tenue hover:bg-[rgba(255,255,255,0.08)] transition-colors"
+              className="w-8 h-8 rounded-lg bg-[rgba(255,255,255,0.04)] flex items-center justify-center text-[color:var(--blanco-60)] hover:text-blanco hover:bg-[rgba(255,255,255,0.08)] transition-colors"
               aria-label="Cerrar chat"
               data-testid="chat-close-button"
             >
@@ -140,7 +142,7 @@ const ChatWidget = () => {
                     : 'bg-brote/20'
                 }`}>
                   {msg.role === 'user' 
-                    ? <User className="w-3.5 h-3.5 text-piedra-media" />
+                    ? <User className="w-3.5 h-3.5 text-[color:var(--blanco-60)]" />
                     : <Bot className="w-3.5 h-3.5 text-blanco" />
                   }
                 </div>
@@ -149,7 +151,7 @@ const ChatWidget = () => {
                 <div className={`max-w-[75%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-brote text-tinta rounded-tr-sm'
-                    : 'bg-[rgba(255,255,255,0.05)] text-[rgba(255,255,255,0.85)] rounded-tl-sm'
+                    : 'bg-[rgba(255,255,255,0.05)] text-blanco rounded-tl-sm'
                 }`}>
                   {msg.content}
                 </div>
@@ -164,9 +166,9 @@ const ChatWidget = () => {
                 </div>
                 <div className="px-4 py-3 rounded-xl rounded-tl-sm bg-[rgba(255,255,255,0.05)]">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 rounded-full bg-piedra-contraste animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-piedra-contraste animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-2 h-2 rounded-full bg-piedra-contraste animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               </div>
@@ -176,7 +178,7 @@ const ChatWidget = () => {
           </div>
 
           {/* Input */}
-          <form onSubmit={sendMessage} className="p-4 border-t border-[rgba(255,255,255,0.04)]">
+          <form onSubmit={sendMessage} className="p-4 border-t border-[color:var(--blanco-14)]">
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -185,13 +187,13 @@ const ChatWidget = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Escribe tu mensaje..."
                 disabled={isLoading}
-                className="flex-1 px-4 py-3 bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.06)] rounded-xl text-sm text-piedra-tenue placeholder-piedra-contraste focus:outline-none focus:border-brote/50 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[rgba(255,255,255,0.04)] border border-[color:var(--blanco-14)] rounded-md text-sm text-blanco placeholder:text-[color:var(--blanco-60)] focus:border-brote/50 transition-colors disabled:opacity-50"
                 data-testid="chat-input"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="w-11 h-11 rounded-xl bg-brote text-tinta flex items-center justify-center transition-all hover:bg-brote-alto disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-11 h-11 rounded-md bg-brote text-tinta flex items-center justify-center transition-all hover:bg-brote-alto disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="chat-send-button"
               >
                 {isLoading ? (

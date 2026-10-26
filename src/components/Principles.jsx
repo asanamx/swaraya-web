@@ -36,8 +36,8 @@ export const Principles = () => {
   return (
     <section
       ref={sectionRef}
-      className="section-padding-lg relative overflow-hidden"
-      style={{ background: 'var(--niebla)' }}
+      className="section-padding-lg relative overflow-hidden border-t border-borde-alfa"
+      style={{ background: 'var(--blanco)' }}
       data-testid="principles-section"
     >
       {/* Glow indigo suave — único elemento decorativo (brief 2) */}
@@ -64,7 +64,7 @@ export const Principles = () => {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.9375rem',
                 lineHeight: 1.65,
-                color: 'var(--piedra-contraste)',
+                color: 'var(--texto-apoyo)',
               }}
             >
               Cinco compromisos que ordenan cómo diseñamos, integramos
@@ -74,14 +74,14 @@ export const Principles = () => {
 
           {/* Principles rows · 60% */}
           <div className={`lg:col-span-7 reveal-stagger ${isVisible ? 'revealed' : ''}`}>
-            <ul className="border-t" style={{ borderColor: 'rgba(13, 15, 14,0.10)' }}>
+            <ul className="border-t" style={{ borderColor: 'var(--borde-alfa)' }}>
               {principles.map(([a, b], i) => (
                 <li
                   key={i}
                   className="group relative flex items-start gap-6 md:gap-8 py-6 md:py-7 transition-colors duration-300"
                   data-testid={`principle-item-${i + 1}`}
-                  style={{ borderBottom: '1px solid rgba(13, 15, 14,0.10)' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(13, 15, 14,0.04)')}
+                  style={{ borderBottom: '1px solid var(--borde-alfa)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--superficie)')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                 >
                   {/* Número índice fantasma */}
@@ -93,7 +93,7 @@ export const Principles = () => {
                       fontSize: 'clamp(1.5rem, 2.6vw, 2rem)',
                       lineHeight: 1,
                       letterSpacing: '-0.03em',
-                      color: 'rgba(13, 15, 14,0.12)',
+                      color: 'var(--texto-apoyo)',
                       minWidth: 44,
                     }}
                   >
@@ -122,7 +122,7 @@ export const Principles = () => {
                           fontWeight: 500,
                           letterSpacing: '0.18em',
                           textTransform: 'uppercase',
-                          color: 'var(--piedra-contraste)',
+                          color: 'var(--texto-apoyo)',
                           lineHeight: 1.4,
                         }}
                       >
@@ -133,7 +133,7 @@ export const Principles = () => {
                           fontFamily: "'Inter', sans-serif",
                           fontWeight: 400,
                           fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
-                          color: 'var(--piedra-contraste)',
+                          color: 'var(--texto-apoyo)',
                           letterSpacing: '-0.005em',
                           lineHeight: 1.3,
                         }}
@@ -147,7 +147,7 @@ export const Principles = () => {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.8125rem',
                         lineHeight: 1.6,
-                        color: 'var(--piedra-contraste)',
+                        color: 'var(--texto-apoyo)',
                         maxWidth: '54ch',
                       }}
                     >
@@ -155,10 +155,10 @@ export const Principles = () => {
                     </p>
                   </div>
 
-                  {/* Marker indigo — aparece en hover */}
+                  {/* Marcador cuadrado (píxel) — aparece en hover */}
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 top-8 w-1.5 h-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    className="absolute left-0 top-8 w-1.5 h-1.5 rounded-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     style={{
                       background: 'var(--tinta)',
                       transform: 'translateX(-14px)',

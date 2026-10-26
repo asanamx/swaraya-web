@@ -39,11 +39,10 @@ export const Footer = () => {
                     fontSize: '0.6875rem',
                     letterSpacing: '0.32em',
                     textTransform: 'uppercase',
-                    color: 'var(--tinta)',
-                    fontWeight: 600,
+                    color: 'var(--tinta-60)',
+                    fontWeight: 500,
                     display: 'inline-block',
                     marginBottom: '1.5rem',
-                    opacity: 0.7,
                   }}
                 >
                   Primera Etapa
@@ -62,7 +61,7 @@ export const Footer = () => {
                   }}
                 >
                   Empieza por saber{' '}
-                  <span style={{ opacity: 0.55 }}>qué automatizar</span>
+                  <span style={{ color: 'var(--tinta-60)' }}>qué automatizar</span>
                 </h2>
 
                 <p
@@ -70,7 +69,6 @@ export const Footer = () => {
                     fontSize: '1rem',
                     lineHeight: 1.65,
                     color: 'var(--tinta)',
-                    opacity: 0.85,
                     maxWidth: '52ch',
                     marginBottom: '2.5rem',
                     fontFamily: "'Inter', sans-serif",
@@ -91,7 +89,7 @@ export const Footer = () => {
                     fontWeight: 500,
                     letterSpacing: '-0.015em',
                     color: 'var(--tinta)',
-                    borderBottom: '1px solid rgba(43,30,0,0.45)',
+                    borderBottom: '1px solid var(--tinta)',
                     paddingBottom: '0.5rem',
                   }}
                   data-testid="footer-cta-email"
@@ -110,19 +108,19 @@ export const Footer = () => {
                   data-testid="footer-oferta"
                 >
                   <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta)', opacity: 0.7, fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
                       Duración
                     </span>
                     <span>2 semanas</span>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta)', opacity: 0.7, fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
                       Entregable
                     </span>
                     <span>Mapa de criterio</span>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta)', opacity: 0.7, fontWeight: 600 }}>
+                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
                       Compromiso
                     </span>
                     <span>Ninguno de continuar</span>
@@ -135,9 +133,8 @@ export const Footer = () => {
                 <div
                   className="relative p-7 md:p-8 rounded-xl contact-form-panel"
                   style={{
-                    background: 'rgba(255, 255, 255, 0.35)',
-                    border: '1px solid rgba(43, 30, 0, 0.20)',
-                    backdropFilter: 'blur(6px)',
+                    background: 'var(--tinta-04)',
+                    border: '1px solid var(--grafito)',
                   }}
                 >
                   <h3
@@ -145,9 +142,8 @@ export const Footer = () => {
                       fontSize: '0.6875rem',
                       letterSpacing: '0.24em',
                       textTransform: 'uppercase',
-                      color: 'var(--tinta)',
-                      opacity: 0.7,
-                      fontWeight: 600,
+                      color: 'var(--tinta-60)',
+                      fontWeight: 500,
                       marginBottom: '1.75rem',
                     }}
                   >
@@ -168,9 +164,8 @@ export const Footer = () => {
                           fontSize: '0.6875rem',
                           letterSpacing: '0.18em',
                           textTransform: 'uppercase',
-                          color: 'var(--tinta)',
-                          opacity: 0.7,
-                          fontWeight: 600,
+                          color: 'var(--tinta-60)',
+                          fontWeight: 500,
                           marginBottom: 8,
                         }}
                       >
@@ -195,9 +190,8 @@ export const Footer = () => {
                         fontSize: '0.6875rem',
                         letterSpacing: '0.18em',
                         textTransform: 'uppercase',
-                        color: 'var(--tinta)',
-                        opacity: 0.7,
-                        fontWeight: 600,
+                        color: 'var(--tinta-60)',
+                        fontWeight: 500,
                         marginBottom: 8,
                       }}
                     >
@@ -215,7 +209,7 @@ export const Footer = () => {
 
                   <button
                     type="submit"
-                    className="btn w-full mt-2 py-3.5 px-6 rounded-xl text-[0.8125rem] font-semibold tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
+                    className="btn w-full mt-2 py-3.5 px-6 rounded-md text-[0.8125rem] font-medium tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
                     style={{
                       background: 'var(--sobre-brote)',       /* carbón sobre banda lima */
                       color: 'var(--blanco)',                 /* etiqueta blanca */
@@ -263,7 +257,7 @@ export const Footer = () => {
         <div
           ref={bottomRef}
           className={`pt-16 md:pt-20 pb-12 reveal ${bottomVisible ? 'revealed' : ''}`}
-          style={{ borderTop: '1px solid rgba(255, 255, 255,0.08)' }}
+          style={{ borderTop: '1px solid var(--blanco-14)' }}
         >
           {/* Wordmark del footer — sistema unificado con el navbar.
               Componente canónico <Wordmark />; el punto siempre es --brote,
@@ -281,7 +275,7 @@ export const Footer = () => {
                   fontSize: '0.6875rem',
                   letterSpacing: '0.24em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255, 255, 255, 0.60)',
+                  color: 'var(--blanco-60)',
                   fontWeight: 500,
                   marginBottom: 20,
                 }}
@@ -292,7 +286,7 @@ export const Footer = () => {
                 style={{
                   fontSize: '0.875rem',
                   lineHeight: 1.6,
-                  color: 'rgba(255, 255, 255, 0.72)',
+                  color: 'var(--blanco-60)',
                   fontFamily: "'Inter', sans-serif",
                 }}
               >
@@ -312,16 +306,16 @@ export const Footer = () => {
                       fontSize: '0.6875rem',
                       letterSpacing: '0.24em',
                       textTransform: 'uppercase',
-                      color: 'rgba(255, 255, 255, 0.55)',
+                      color: 'var(--blanco-60)',
                       fontWeight: 500,
                     }}
                   >
                     Sede
                   </span>
-                  <span style={{ fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.72)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--blanco-60)' }}>
                     Ciudad de México
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.55)' }}>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--blanco-60)' }}>
                     LatAm + remoto
                   </span>
                 </div>
@@ -331,16 +325,16 @@ export const Footer = () => {
                       fontSize: '0.6875rem',
                       letterSpacing: '0.24em',
                       textTransform: 'uppercase',
-                      color: 'rgba(255, 255, 255, 0.55)',
+                      color: 'var(--blanco-60)',
                       fontWeight: 500,
                     }}
                   >
                     Disponibilidad
                   </span>
-                  <span style={{ fontSize: '0.8125rem', color: 'rgba(255, 255, 255, 0.72)' }}>
+                  <span style={{ fontSize: '0.8125rem', color: 'var(--blanco-60)' }}>
                     Lun – Vie · 9:00 – 19:00
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'rgba(255, 255, 255, 0.55)' }}>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--blanco-60)' }}>
                     Respuesta en 24 h hábiles
                   </span>
                 </div>
@@ -379,7 +373,7 @@ export const Footer = () => {
                     fontSize: '0.6875rem',
                     letterSpacing: '0.24em',
                     textTransform: 'uppercase',
-                    color: 'rgba(255, 255, 255, 0.60)',
+                    color: 'var(--blanco-60)',
                     fontWeight: 500,
                     marginBottom: 20,
                   }}
@@ -394,16 +388,16 @@ export const Footer = () => {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-hover text-sm transition-colors"
-                          style={{ color: 'rgba(255, 255, 255, 0.75)' }}
+                          className="nav-item link-hover text-sm transition-colors"
+                          style={{ color: 'var(--blanco-60)' }}
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="link-hover text-sm transition-colors"
-                          style={{ color: 'rgba(255, 255, 255, 0.75)' }}
+                          className="nav-item link-hover text-sm transition-colors"
+                          style={{ color: 'var(--blanco-60)' }}
                         >
                           {item.label}
                         </Link>
@@ -421,14 +415,14 @@ export const Footer = () => {
           {initiatives.length > 0 && (
             <div
               className="mt-12 md:mt-14 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
-              style={{ borderTop: '1px solid rgba(255, 255, 255,0.06)' }}
+              style={{ borderTop: '1px solid var(--blanco-14)' }}
             >
               <h4
                 style={{
                   fontSize: '0.6875rem',
                   letterSpacing: '0.24em',
                   textTransform: 'uppercase',
-                  color: 'rgba(255, 255, 255, 0.60)',
+                  color: 'var(--blanco-60)',
                   fontWeight: 500,
                 }}
               >
@@ -441,7 +435,7 @@ export const Footer = () => {
                       href={it.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="initiative-logo inline-flex items-center"
+                      className="nav-item initiative-logo inline-flex items-center"
                       aria-label={`Visitar ${it.name}`}
                     >
                       {it.logo ? (
@@ -483,8 +477,8 @@ export const Footer = () => {
           <div
             className="mt-10 pt-6 flex flex-col md:flex-row justify-between gap-4 text-xs"
             style={{
-              borderTop: '1px solid rgba(255, 255, 255,0.06)',
-              color: 'rgba(255, 255, 255, 0.55)',
+              borderTop: '1px solid var(--blanco-14)',
+              color: 'var(--blanco-60)',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
             }}
@@ -505,8 +499,8 @@ export const Footer = () => {
           min-height: 44px;
           padding: 12px 14px;
           background: rgba(255, 255, 255, 0.35);
-          border: 1px solid rgba(43, 30, 0, 0.35);
-          border-radius: 10px;
+          border: 1px solid rgba(13, 15, 14, 0.35);
+          border-radius: var(--r-md);
           color: var(--tinta);
           font-family: 'Inter', sans-serif;
           font-size: 0.9375rem;
@@ -514,7 +508,7 @@ export const Footer = () => {
           transition: border-color 0.25s ease, background 0.25s ease;
         }
         .contact-input::placeholder {
-          color: rgba(43, 30, 0, 0.55);
+          color: var(--tinta-60);
         }
         .contact-input:focus-visible {
           border-color: var(--sobre-brote);
@@ -528,8 +522,8 @@ export const Footer = () => {
           min-height: 44px;
           padding: 12px 14px;
           background: rgba(255, 255, 255,0.04);
-          border: 1px solid rgba(255, 255, 255,0.14);
-          border-radius: 10px;
+          border: 1px solid var(--blanco-14);
+          border-radius: var(--r-md);
           color: var(--blanco);
           font-family: 'Inter', sans-serif;
           font-size: 0.9375rem;
@@ -537,7 +531,7 @@ export const Footer = () => {
           transition: border-color 0.25s ease, background 0.25s ease;
         }
         .footer-input::placeholder {
-          color: var(--piedra-media);                              /* 7.72:1 sobre #0d0f0e ✓ */
+          color: var(--blanco-60);
         }
         .footer-input:focus-visible {
           border-color: var(--blanco);
@@ -553,7 +547,7 @@ export const Footer = () => {
            El foco visible lo aporta la regla global :focus-visible. */
         .initiative-logo {
           filter: grayscale(1);
-          opacity: 0.55;
+          opacity: 0.6;
           transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
         }
         .initiative-logo:hover,

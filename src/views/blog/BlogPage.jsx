@@ -93,7 +93,7 @@ const BlogPage = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 border-b border-[rgba(13, 15, 14,0.08)]">
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 border-b border-[color:var(--borde)]">
         <div className="container-main">
           <div className="max-w-3xl">
             <span className="label-accent text-tinta mb-6 block">Insights</span>
@@ -108,7 +108,7 @@ const BlogPage = () => {
             >
               Perspectivas sobre <span className="text-tinta">inteligencia aplicada</span>
             </h1>
-            <p className="text-base md:text-lg text-piedra-contraste leading-relaxed max-w-[60ch]">
+            <p className="text-base md:text-lg text-texto/60 leading-relaxed max-w-[60ch]">
               Investigación, análisis y reflexiones sobre arquitectura de IA, agentes autónomos,
               gobernanza y el futuro de la inteligencia empresarial.
             </p>
@@ -117,18 +117,18 @@ const BlogPage = () => {
       </section>
 
       {/* Search and Filters */}
-      <section className="py-8 border-b border-[rgba(13, 15, 14,0.08)]">
+      <section className="py-8 border-b border-[color:var(--borde)]">
         <div className="container-main">
           <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
             {/* Search */}
             <form onSubmit={handleSearch} className="relative w-full md:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-piedra-contraste" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-texto/60" />
               <input
                 type="text"
                 placeholder="Buscar artículos…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-blanco border border-[rgba(13, 15, 14,0.08)] rounded-xl text-sm text-tinta placeholder-piedra-contraste focus:outline-none focus:border-tinta/50 transition-colors"
+                className="w-full pl-11 pr-4 py-3 bg-blanco border border-[color:var(--borde)] rounded-md text-sm text-tinta placeholder:text-texto/60 focus:border-tinta/50 transition-colors"
                 data-testid="blog-search-input"
               />
             </form>
@@ -136,23 +136,23 @@ const BlogPage = () => {
             {/* Filter Toggle */}
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 text-sm text-piedra-contraste hover:text-tinta transition-colors"
+              className="flex items-center gap-2 text-sm text-texto/60 hover:text-tinta transition-colors"
             >
               <Filter className="w-4 h-4" />
               Filtros
               {(selectedCategory || selectedTag) && (
-                <span className="w-2 h-2 rounded-full bg-tinta" />
+                <span className="w-2 h-2 rounded-none bg-tinta" />
               )}
             </button>
           </div>
 
           {/* Expanded Filters */}
           {showFilters && (
-            <div className="mt-6 p-6 bg-blanco rounded-xl border border-[rgba(13, 15, 14,0.08)]">
+            <div className="mt-6 p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)]">
               <div className="grid md:grid-cols-2 gap-6">
                 {/* Categories */}
                 <div>
-                  <h3 className="label-accent text-piedra-contraste mb-3">Categorías</h3>
+                  <h3 className="label-accent text-texto/60 mb-3">Categorías</h3>
                   <div className="flex flex-wrap gap-2">
                     {categories.map((cat) => (
                       <button
@@ -161,10 +161,10 @@ const BlogPage = () => {
                           setSelectedCategory(selectedCategory === cat.name ? '' : cat.name);
                           setCurrentPage(1);
                         }}
-                        className={`px-3 py-1.5 text-xs rounded-lg transition-all ${
+                        className={`px-3 py-1.5 text-xs rounded-sm transition-all ${
                           selectedCategory === cat.name
                             ? 'bg-tinta text-blanco'
-                            : 'bg-[rgba(13, 15, 14,0.04)] text-piedra-contraste hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta'
+                            : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
                         }`}
                       >
                         {cat.name} ({cat.count})
@@ -175,7 +175,7 @@ const BlogPage = () => {
 
                 {/* Tags */}
                 <div>
-                  <h3 className="label-accent text-piedra-contraste mb-3">Tags</h3>
+                  <h3 className="label-accent text-texto/60 mb-3">Tags</h3>
                   <div className="flex flex-wrap gap-2">
                     {tags.slice(0, 10).map((tag) => (
                       <button
@@ -184,10 +184,10 @@ const BlogPage = () => {
                           setSelectedTag(selectedTag === tag.name ? '' : tag.name);
                           setCurrentPage(1);
                         }}
-                        className={`px-3 py-1.5 text-xs rounded-lg transition-all ${
+                        className={`px-3 py-1.5 text-xs rounded-sm transition-all ${
                           selectedTag === tag.name
                             ? 'bg-tinta text-blanco'
-                            : 'bg-[rgba(13, 15, 14,0.04)] text-piedra-contraste hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta'
+                            : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
                         }`}
                       >
                         {tag.name}
@@ -226,7 +226,7 @@ const BlogPage = () => {
             </div>
           ) : posts.length === 0 ? (
             <div className="text-center py-16">
-              <p className="text-piedra-contraste mb-4">No se encontraron artículos</p>
+              <p className="text-texto/60 mb-4">No se encontraron artículos</p>
               <button
                 onClick={clearFilters}
                 className="text-sm text-tinta hover:underline transition-colors"
@@ -242,9 +242,9 @@ const BlogPage = () => {
                   className="group"
                   data-testid={`blog-post-card-${post.id}`}
                 >
-                  <Link href={`/blog/${post.slug}`}>
+                  <Link href={`/blog/${post.slug}`} className="tarjeta block">
                     {/* Cover Image — duotone editorial */}
-                    <div className="cover-editorial relative aspect-[16/10] mb-5 rounded-xl bg-blanco border border-[rgba(13, 15, 14,0.06)]">
+                    <div className="cover-editorial relative aspect-[16/10] mb-5 rounded-xl bg-blanco border border-[color:var(--borde)]">
                       <img
                         src={post.coverImage || post.cover_image}
                         alt={post.title}
@@ -257,8 +257,8 @@ const BlogPage = () => {
                       <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase">
                         {post.category}
                       </span>
-                      <span className="w-1 h-1 rounded-full bg-piedra-contraste/40" />
-                      <span className="flex items-center gap-1.5 text-[0.6875rem] text-piedra-contraste">
+                      <span className="w-1 h-1 rounded-none bg-texto/40" />
+                      <span className="flex items-center gap-1.5 text-[0.6875rem] text-texto/60">
                         <Clock className="w-3 h-3" />
                         {post.readingTime || post.reading_time || '5'} min
                       </span>
@@ -278,12 +278,12 @@ const BlogPage = () => {
                     </h2>
 
                     {/* Excerpt */}
-                    <p className="text-sm text-piedra-contraste leading-relaxed line-clamp-2 mb-4">
+                    <p className="text-sm text-texto/60 leading-relaxed line-clamp-2 mb-4">
                       {post.excerpt}
                     </p>
 
                     {/* Date */}
-                    <div className="flex items-center gap-2 text-xs text-piedra-contraste">
+                    <div className="flex items-center gap-2 text-xs text-texto/60">
                       <Calendar className="w-3.5 h-3.5" />
                       {formatDate(post.publishedAt || post.published_at)}
                     </div>
@@ -300,10 +300,10 @@ const BlogPage = () => {
                 <button
                   key={page}
                   onClick={() => setCurrentPage(page)}
-                  className={`w-10 h-10 rounded-lg text-sm font-medium transition-all ${
+                  className={`w-10 h-10 rounded-md text-sm font-medium transition-all ${
                     currentPage === page
                       ? 'bg-tinta text-blanco'
-                      : 'bg-[rgba(13, 15, 14,0.04)] text-piedra-contraste hover:bg-[rgba(13, 15, 14,0.08)] hover:text-tinta'
+                      : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
                   }`}
                 >
                   {page}

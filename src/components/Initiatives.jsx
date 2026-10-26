@@ -26,7 +26,7 @@ const StatusBadge = ({ status }) => {
   const s = STATUS[status] ?? STATUS.proximo;
   return (
     <span
-      className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[0.6875rem]"
+      className="inline-flex items-center gap-2 px-3 py-1 rounded-sm text-[0.6875rem]"
       style={{
         background: s.bg,
         color: s.fg,
@@ -39,10 +39,10 @@ const StatusBadge = ({ status }) => {
     >
       <span
         aria-hidden="true"
-        className="inline-block rounded-full"
+        className="inline-block rounded-none"
         style={{
-          width: 8,
-          height: 8,
+          width: 6,
+          height: 6,
           background: s.solid ? s.color : 'transparent',
           border: s.solid ? 'none' : `1.5px solid ${s.color}`,
         }}
@@ -61,7 +61,7 @@ const Initiatives = () => {
   return (
     <section
       id="iniciativas"
-      className="section-padding bg-niebla relative overflow-hidden"
+      className="section-padding bg-blanco relative overflow-hidden"
       data-testid="initiatives-section"
     >
       <div
@@ -96,7 +96,7 @@ const Initiatives = () => {
 
         <div
           ref={gridRef}
-          className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[color:var(--borde-alfa)] rounded-xl overflow-hidden reveal-stagger ${gridVisible ? 'revealed' : ''}`}
+          className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[color:var(--borde)] border border-[color:var(--borde)] rounded-xl rejilla-iniciativas reveal-stagger ${gridVisible ? 'revealed' : ''}`}
         >
           {initiatives.map((it) => (
             <a
@@ -104,15 +104,15 @@ const Initiatives = () => {
               href={it.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative bg-[color:var(--blanco)] p-7 md:p-8 lg:p-10 group transition-all duration-300 focus:outline-none flex flex-col"
+              className="tarjeta relative bg-[color:var(--niebla)] p-7 md:p-8 lg:p-10 group transition-all duration-300 flex flex-col"
               data-testid={`initiative-${it.id}`}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.background = 'var(--niebla)';
+                e.currentTarget.style.background = 'var(--blanco)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = 'var(--blanco)';
+                e.currentTarget.style.background = 'var(--niebla)';
               }}
             >
               <div className="flex items-start justify-between mb-6">
@@ -143,7 +143,7 @@ const Initiatives = () => {
                 className="mb-5 text-[0.75rem]"
                 style={{
                   fontFamily: "'Inter', sans-serif",
-                  color: 'var(--texto-terciario)',
+                  color: 'var(--texto-apoyo)',
                   letterSpacing: '0.005em',
                 }}
               >

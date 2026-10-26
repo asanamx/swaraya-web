@@ -25,7 +25,7 @@ export default function LegalLayout({
           {/* Back link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[0.8125rem] text-piedra-contraste hover:text-tinta transition-colors mb-12"
+            className="inline-flex items-center gap-2 text-[0.8125rem] text-texto/60 hover:text-tinta transition-colors mb-12"
             data-testid="back-to-home"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -48,19 +48,19 @@ export default function LegalLayout({
             </h1>
             {subtitle && (
               <p
-                className="text-base md:text-lg text-piedra-contraste leading-relaxed max-w-[60ch] mb-6"
+                className="text-base md:text-lg text-texto/60 leading-relaxed max-w-[60ch] mb-6"
                 style={{ fontWeight: 400 }}
               >
                 {subtitle}
               </p>
             )}
-            <p className="text-xs text-piedra-contraste tracking-[0.14em] uppercase">
+            <p className="text-xs text-texto/60 tracking-[0.14em] uppercase">
               Última actualización · {lastUpdated}
             </p>
           </header>
 
           {/* Divider */}
-          <div className="h-px bg-[rgba(13, 15, 14,0.10)] mb-16 md:mb-20" />
+          <div className="h-px bg-[color:var(--tinta-10)] mb-16 md:mb-20" />
 
           {/* Sections */}
           <div className="space-y-16 md:space-y-20">
@@ -77,7 +77,7 @@ export default function LegalLayout({
                     className="text-tinta sticky top-24"
                     style={{
                       fontFamily: "'Cabinet Grotesk', sans-serif",
-                      fontWeight: 300,
+                      fontWeight: 500,
                       fontSize: 'clamp(2rem, 4vw, 3rem)',
                       letterSpacing: '-0.04em',
                       lineHeight: 1,
@@ -100,7 +100,7 @@ export default function LegalLayout({
                   >
                     {s.title}
                   </h2>
-                  <div className="prose-legal text-[#3C4654] text-[0.9375rem] md:text-base leading-[1.75] space-y-4">
+                  <div className="prose-legal text-texto/60 text-[0.9375rem] md:text-base leading-[1.75] space-y-4">
                     {s.body}
                   </div>
                 </div>
@@ -122,14 +122,11 @@ export default function LegalLayout({
         }
         .prose-legal strong {
           color: var(--tinta);
-          font-weight: 600;
+          font-weight: 500;
         }
         .prose-legal a {
           color: var(--tinta);
-          text-decoration: underline;
-          text-decoration-thickness: 1px;
-          text-underline-offset: 3px;
-          transition: color 0.2s ease;
+          transition: border-color 0.2s ease;
         }
         .prose-legal a:hover {
           color: var(--texto);
@@ -152,7 +149,7 @@ export default function LegalLayout({
           top: 0.7em;
           width: 0.5rem;
           height: 1px;
-          background: #0d0f0e;
+          background: var(--tinta);
         }
         .prose-legal .sublabel {
           display: inline-block;

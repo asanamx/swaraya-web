@@ -23,97 +23,15 @@ a[href*="emergentagent.com"]:not([href*="/blog"]) {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SWARAYA · DESIGN TOKENS  ─  ROLES SEMÁNTICOS (WCAG 2.1 AA)
+   SWARAYA · SISTEMA v3.1
    ─────────────────────────────────────────────────────────────
-   Sistema consolidado (~12 tokens). Todos los ratios de contraste
-   verificados sobre superficie base (--bg #f4f4f5) o sobre --ink
-   (#0E0F11) según corresponda.
+   Los tokens viven en `src/styles/tokens-v3.1.css` (fuente única,
+   se importa en layout.js DESPUÉS de este archivo). Aquí solo
+   quedan alias @deprecated que apuntan a esos tokens para que
+   ningún componente legacy rompa.
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* ═══════════════════════════════════════════════════════════
-     SISTEMA v3.0 · Neutros + Acento Brote
-     ─────────────────────────────────────────────────────────── */
-
-  /* Escala neutra */
-  --blanco: #ffffff;
-  --niebla: #f4f4f3;
-  --grafito: #d3d2d0;
-  --piedra: #6e6d6b;
-  --carbon: #141414;
-  --carbon-elevado: #1c1c1b;         /* hover sobre carbón · ligeramente más claro */
-  --tinta: #0d0f0e;
-
-  /* Rampas de opacidad — la jerarquía de texto vive aquí */
-  --tinta-rgb: 13, 15, 14;
-  --tinta-04: rgba(var(--tinta-rgb), 0.04);
-  --tinta-06: rgba(var(--tinta-rgb), 0.06);
-  --tinta-10: rgba(var(--tinta-rgb), 0.10);
-  --tinta-60: rgba(var(--tinta-rgb), 0.60);
-  --blanco-rgb: 255, 255, 255;
-  --blanco-05: rgba(var(--blanco-rgb), 0.05);
-  --blanco-14: rgba(var(--blanco-rgb), 0.14);
-  --blanco-60: rgba(var(--blanco-rgb), 0.60);
-
-  /* Acento — el único hex intercambiable del sistema */
-  --brote: #c8e824;
-  --brote-alto: #e2f56e;
-  --sobre-brote: #0d0f0e;
-
-  /* Iconografía y estados */
-  --pizarra: #4a5a6e;
-  --pizarra-tenue: #e8ecf1;
-  --jade: #1e6a52;
-  --cinabrio: #c2410c;
-
-  /* Grises UI "piedra" — legacy swaraya consolidados en tokens para
-     que ChatWidget, Principles y Navbar dejen de usar literales. */
-  --piedra-tenue:     #F4F6F9;  /* texto principal sobre carbón · 15.3:1 */
-  --piedra-media:     #9aa0a8;  /* texto secundario sobre carbón · 7.72:1 */
-  --piedra-contraste: #52565e;  /* placeholder / muted · 4.6:1 sobre carbón */
-
-  /* Roles semánticos — conmutables por sección (.invertido los redefine) */
-  --tema: var(--blanco);
-  --texto: var(--tinta);
-  --texto-apoyo: var(--tinta-60);
-  --texto-terciario: var(--piedra);
-  --superficie: var(--tinta-04);
-  --superficie-solida: var(--niebla);
-  --borde: var(--grafito);
-  --borde-alfa: var(--tinta-10);
-  --punto: rgba(var(--tinta-rgb), 0.16);
-
-  /* Degradados */
-  --alba:      linear-gradient(to bottom, #f4f4f3 22%, #ffffff 93%);
-  --medianoche: linear-gradient(to bottom, #1c1c1b 0%, #0d0f0e 100%);
-  --halo:      radial-gradient(60% 50% at 72% 32%, rgba(200, 232, 36, 0.08), transparent 68%);
-
-  /* Forma */
-  --r-sm: 4px; --r-md: 6px; --r-lg: 8px; --r-xl: 12px; --r-full: 999px;
-
-  /* Espacio */
-  --s-1: 4px; --s-2: 8px; --s-3: 10px; --s-4: 12px;
-  --s-5: 16px; --s-6: 24px; --s-7: 32px; --s-8: 64px;
-  --seccion: 128px; --contenedor: 1440px; --gutter: 20px;
-
-  /* Tipografía — las familias NO cambian */
-  --display: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --ui:      'Inter', system-ui, -apple-system, sans-serif;
-  --serif:   'Newsreader', Georgia, 'Times New Roman', serif;
-  --t-display: clamp(2.75rem, 7.5vw, 4.5rem);
-  --t-h1: clamp(2rem, 4.6vw, 3rem);
-  --t-h2: clamp(1.75rem, 3.4vw, 2.5rem);
-  --t-h3: 1.75rem; --t-h4: 1.5rem;
-  --t-cita: clamp(1.375rem, 2.6vw, 2rem);
-  --t-lead: 1.25rem;
-  --t-xl:   clamp(1.125rem, 1.4vw, 1.25rem);
-  --t-body: 1rem; --t-s: 0.875rem; --t-xs: 0.8125rem; --t-eyebrow: 0.6875rem;
-  --ls-display: -0.04em; --ls-h1: -0.012em; --ls-h2: -0.008em; --ls-eyebrow: 0.22em;
-
-  /* ═══════════════════════════════════════════════════════════
-     @deprecated · aliases apuntando al nuevo sistema.
-     Existen únicamente para que nada explote a mitad de la migración.
-     ─────────────────────────────────────────────────────────── */
   --bg:              var(--blanco);
   --surface:         var(--niebla);
   --surface-raised:  var(--niebla);
@@ -124,13 +42,13 @@ a[href*="emergentagent.com"]:not([href*="/blog"]) {
   --bg-deep:         var(--tinta);
   --bg-carbon:       var(--carbon);
   --surface-dark:    var(--carbon);
-  --surface-dark-2:  #1c1c1b;
-  --surface-dark-3:  #1c1c1b;
+  --surface-dark-2:  var(--superficie-solida);
+  --surface-dark-3:  var(--superficie-solida);
 
   --text-primary:        var(--texto);
   --text-secondary:      var(--texto-apoyo);
-  --text-tertiary:       var(--texto-terciario);
-  --text-placeholder:    var(--texto-terciario);
+  --text-tertiary:       var(--texto-apoyo);
+  --text-placeholder:    var(--texto-apoyo);
   --text-on-dark-primary:   var(--blanco);
   --text-on-dark-secondary: var(--blanco-60);
   --text-on-dark-tertiary:  var(--blanco-60);
@@ -141,16 +59,13 @@ a[href*="emergentagent.com"]:not([href*="/blog"]) {
   --accent-bright-hover: var(--brote-alto);
   --accent-bright-text:  var(--brote);
   --on-accent:           var(--sobre-brote);
-  --ring:                var(--texto);
-  --ring-on-dark:        var(--brote);
 
-  --destructive:      #EF4343;
-  --destructive-text: #c62f2f;
+  --destructive:      var(--cinabrio);
+  --destructive-text: var(--cinabrio);
 
   --border-1: var(--borde-alfa);
   --border-2: var(--borde-alfa);
   --border-3: var(--borde);
-  --border:   var(--borde-alfa);
   --border-solid: var(--borde);
   --border-dark-1: var(--blanco-14);
   --border-dark-2: var(--blanco-14);
@@ -161,7 +76,6 @@ a[href*="emergentagent.com"]:not([href*="/blog"]) {
   --radius-md: var(--r-md);
   --radius-lg: var(--r-lg);
   --radius-xl: var(--r-xl);
-  --radius-pill: var(--r-full);
 
   --space-section-sm: 80px;
   --space-section-md: var(--seccion);
@@ -181,43 +95,7 @@ a[href*="emergentagent.com"]:not([href*="/blog"]) {
   --surface-dark-1: var(--surface-dark);
   --accent-primary:   var(--brote);
   --accent-secondary: var(--brote);
-  --indigo-on-cream: var(--brote);
-  --indigo-on-cream-hover: var(--brote-alto);
-  --indigo-on-dark: var(--brote);
-  --indigo-on-dark-hover: var(--brote-alto);
   --accent-tertiary: var(--pizarra);
-
-  /* ─── v3.1 Addendum ──────────────────────────────────────── */
-  /* Hover carbón sobre la banda brote (ligeramente más claro que
-     --sobre-brote para que se perciba el cambio sin salir del tono). */
-  --sobre-brote-hover: #262826;
-  /* Tintas semánticas para estados "éxito" y "alerta/dato crítico". */
-  --jade-tenue:     #e6f0ec;
-  --cinabrio-tenue: #fbf0ea;
-  /* RGB sueltos para `rgb(var() / <alpha-value>)` desde Tailwind. */
-  --texto-rgb: 13 15 14;
-  --tema-rgb:  255 255 255;
-}
-
-@media (max-width: 991.98px) { :root { --seccion: 80px; } }
-@media (min-width: 992px) { :root { --gutter: 40px; } }
-
-.invertido {
-  --tema: var(--carbon);
-  --texto: var(--blanco);
-  --texto-apoyo: var(--blanco-60);
-  --texto-terciario: var(--blanco-60);
-  --superficie: var(--blanco-05);
-  --superficie-solida: #1c1c1b;
-  --borde: var(--blanco-14);
-  --borde-alfa: var(--blanco-14);
-  --punto: rgba(var(--blanco-rgb), 0.14);
-  /* v3.1 — RGB sueltos redefinidos para que `text-texto` / `bg-tema` con
-     alfa dinámico funcionen correctamente en superficies oscuras. */
-  --texto-rgb: 255 255 255;
-  --tema-rgb:  20 20 20;
-  background: var(--tema);
-  color: var(--texto);
 }
 
 @media (max-width: 767.98px) {
@@ -250,71 +128,70 @@ body {
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(14,15,17,0.08);
-  border-radius: 3px;
+  background: var(--tinta-10);
+  border-radius: var(--r-sm);
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(14,15,17,0.16); }
-
-/* ═══════════════════════════════════════════════════════════
-   FOCUS · WCAG 2.4.7 · Foco visible en TODOS los interactivos
-   ─────────────────────────────────────────────────────────────
-   Regla global: ningún `outline: none` sin reemplazo.
-   Ratio 9.25:1 (--ring vs --bg) ✓ AA no-textual.
-   ═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar-thumb:hover { background: var(--punto); }
 
 /* ═══════════════════════════════════════════════════════════
    FOCO ÚNICO · v3.1
    ─────────────────────────────────────────────────────────────
-   Una sola regla para todo el sitio. Ningún anillo con box-shadow,
-   ningún ring-*. El color del contorno es `--texto`, que se vuelve
-   blanco automáticamente dentro de `.invertido`. Sobre la banda de
-   acento pleno (`.bloque-acento`) el contorno se oscurece a
-   `--sobre-brote` para preservar contraste contra el lima.
+   La regla vive en tokens-v3.1.css:
+     :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px }
+   Aquí solo se neutraliza cualquier anillo heredado (box-shadow) y se
+   sube el elemento enfocado sobre sus hermanos para que el contorno
+   no quede tapado dentro de rejillas con gap de 1px.
    ═══════════════════════════════════════════════════════════ */
 
-:focus-visible {
-  outline: 2px solid var(--texto);
-  outline-offset: 2px;
-}
+:focus-visible { box-shadow: none; }
+.tarjeta:focus-visible,
+.rejilla-agentes > :focus-visible,
+.rejilla-iniciativas > :focus-visible { position: relative; z-index: 2; }
 
-:where(a, button, [role="button"], input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--texto);
-  outline-offset: 2px;
-  border-radius: inherit;
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--texto);
-  outline-offset: 2px;
-  box-shadow: none;
-}
-
-/* Dentro de la banda lima el contorno pasa a carbón para asegurar
-   contraste contra el fondo brote (–texto allí también es carbón,
-   pero esta regla hace explícita la intención). */
-.bloque-acento :focus-visible,
-.bloque-acento .btn:focus-visible {
-  outline-color: var(--sobre-brote);
-}
+/* Dentro de la banda lima --texto ya es tinta; se hace explícito. */
+.bloque-acento :focus-visible { outline-color: var(--sobre-brote); }
 
 /* ═══════════════════════════════════════════════════════════
-   ENLACES · v3.1
+   REJILLAS DE TARJETAS · v3.1
    ─────────────────────────────────────────────────────────────
-   Los <a> que NO son enlaces de texto (botones-link, filas de
-   índice, tarjetas enlazadas, logotipo, menú, pestañas) anulan
-   cualquier línea inferior heredada de la regla global de enlaces.
-   Si llega a reintroducirse `a { border-bottom: … }` como regla
-   global, estas clases la neutralizan sin tocar los componentes.
+   Antes se recortaban con overflow:hidden para redondear esquinas,
+   lo que también recortaba el contorno de foco. Ahora la rejilla no
+   recorta: cada tarjeta de esquina recibe su radio de 12px según el
+   número de columnas activas. Breakpoints = tailwind.config (sm 480,
+   lg 992).
    ═══════════════════════════════════════════════════════════ */
 
-a.btn,
-a.fila,
-a.tarjeta,
-a.nav-item,
-a.wordmark-link,
-a.tab {
-  border-bottom: 0;
-  text-decoration: none;
+/* Radio interior = 12px − 1px de marco de la rejilla. */
+.rejilla-agentes, .rejilla-iniciativas { --r-in: calc(var(--r-xl) - 1px); }
+
+/* Agentes · 5 tarjetas · 1 → 2 → 3 columnas (la 5ª, CTA, ocupa 2 desde sm) */
+.rejilla-agentes > :first-child { border-top-left-radius: var(--r-in); border-top-right-radius: var(--r-in); }
+.rejilla-agentes > :last-child  { border-bottom-left-radius: var(--r-in); border-bottom-right-radius: var(--r-in); }
+@media (min-width: 480px) {
+  .rejilla-agentes > :first-child  { border-top-right-radius: 0; }
+  .rejilla-agentes > :nth-child(2) { border-top-right-radius: var(--r-in); }
+}
+@media (min-width: 992px) {
+  .rejilla-agentes > :nth-child(2) { border-top-right-radius: 0; }
+  .rejilla-agentes > :nth-child(3) { border-top-right-radius: var(--r-in); }
+  .rejilla-agentes > :nth-child(4) { border-bottom-left-radius: var(--r-in); }
+  .rejilla-agentes > :last-child   { border-bottom-left-radius: 0; border-bottom-right-radius: var(--r-in); }
+}
+
+/* Iniciativas · 4 tarjetas · 1 → 2 → 4 columnas */
+.rejilla-iniciativas > :first-child { border-top-left-radius: var(--r-in); border-top-right-radius: var(--r-in); }
+.rejilla-iniciativas > :last-child  { border-bottom-left-radius: var(--r-in); border-bottom-right-radius: var(--r-in); }
+@media (min-width: 480px) {
+  .rejilla-iniciativas > :first-child  { border-top-right-radius: 0; }
+  .rejilla-iniciativas > :nth-child(2) { border-top-right-radius: var(--r-in); }
+  .rejilla-iniciativas > :nth-child(3) { border-bottom-left-radius: var(--r-in); }
+  .rejilla-iniciativas > :last-child   { border-bottom-left-radius: 0; }
+}
+@media (min-width: 992px) {
+  .rejilla-iniciativas > :first-child  { border-bottom-left-radius: var(--r-in); }
+  .rejilla-iniciativas > :nth-child(2) { border-top-right-radius: 0; }
+  .rejilla-iniciativas > :nth-child(3) { border-bottom-left-radius: 0; }
+  .rejilla-iniciativas > :last-child   { border-top-right-radius: var(--r-in); }
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -334,27 +211,14 @@ a.tab {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   HERO · degradado medianoche
-   ─────────────────────────────────────────────────────────────
-   `.invertido` fija `background: var(--tema)` plano. Con doble
-   especificidad `.hero.invertido` lo sustituye por el degradado
-   `--medianoche` (#1c1c1b → #0d0f0e). El velo (::after) y el
-   video atmosférico quedan intactos encima.
-   ═══════════════════════════════════════════════════════════ */
-
-.hero.invertido {
-  background: var(--medianoche);
-}
-
-/* ═══════════════════════════════════════════════════════════
    TIPOGRAFÍA EDITORIAL  ─  Cabinet Grotesk + Inter
    ─────────────────────────────────────────────────────────────
    Escala con puente H2 (30px) y H3 propio (20px), sin saltos
    arbitrarios. Micro-labels a 11px (min accesible).
    ═══════════════════════════════════════════════════════════ */
 
-.font-wordmark { font-family: var(--font-wordmark); font-weight: 600; letter-spacing: -0.03em; }
-.font-display  { font-family: var(--font-display);  letter-spacing: -0.025em; }
+.font-wordmark { font-family: var(--font-wordmark); font-weight: 500; letter-spacing: -0.03em; }
+.font-display  { font-family: var(--font-display);  font-weight: 500; letter-spacing: -0.025em; }
 .font-serif    { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.005em; }
 
 /* ═══════════════════════════════════════════════════════════
@@ -504,7 +368,7 @@ a.tab {
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.02em;
-  color: var(--texto-terciario);
+  color: var(--texto-apoyo);
 }
 
 /* Micro / label · 11px (mínimo accesible), uppercase.
@@ -548,8 +412,8 @@ a.tab {
    ═══════════════════════════════════════════════════════════ */
 
 .card-premium {
-  background: var(--surface-raised);
-  border: 1px solid var(--border-2);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
   border-radius: var(--r-xl);
   position: relative;
   overflow: hidden;
@@ -563,7 +427,7 @@ a.tab {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   BUTTONS · pill (marketing) · radio 12 (formularios)
+   BUTTONS · v3.1 · radio 6px, sin píldoras
    ─────────────────────────────────────────────────────────────
    Padding en malla 8: 16×32 (era 15×30).
    Altura mínima 44px → tap target WCAG 2.5.5 AAA.
@@ -580,7 +444,7 @@ a.tab {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.005em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--r-md);
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
@@ -603,22 +467,21 @@ a.tab {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.005em;
-  border-radius: var(--radius-pill);
+  border-radius: var(--r-md);
   border: 1px solid var(--border-3);
   cursor: pointer;
   transition: all 0.25s ease;
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--texto);
+  color: var(--texto);
 }
 
 /* Versiones para superficies invertidas */
 .invertido .btn-primary {
   background-color: var(--brote);
   color: var(--sobre-brote);                      /* tinta sobre brote · ≈9.5:1 ✓ */
-  font-weight: 600;                               /* refuerzo óptico */
 }
 .invertido .btn-primary:hover {
   background-color: var(--brote-alto);
@@ -670,7 +533,7 @@ a.tab {
    FIELD · input + textarea unificados
    ─────────────────────────────────────────────────────────────
    Un solo set de estados: default / focus / error / disabled.
-   Radio 8 (sm), altura mínima 44px, placeholder accesible.
+   Radio 6px, altura mínima 44px, placeholder al 60%.
    ═══════════════════════════════════════════════════════════ */
 
 .input-premium,
@@ -678,9 +541,9 @@ a.tab {
   width: 100%;
   min-height: 44px;
   padding: 12px 16px;
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border-2);
-  border-radius: var(--radius-sm);
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--r-md);
   color: var(--text-primary);
   font-size: 1rem;
   font-family: inherit;
@@ -692,12 +555,9 @@ a.tab {
   color: var(--text-placeholder);              /* 4.63:1 ✓ */
 }
 
-.input-premium:focus,
-.field:focus {
-  outline: 2px solid var(--ring);              /* foco visible */
-  outline-offset: 2px;
-  border-color: var(--accent);
-  background-color: var(--bg);
+.input-premium:focus-visible,
+.field:focus-visible {
+  border-color: var(--texto);                  /* el contorno lo pone :focus-visible */
 }
 
 .field[aria-invalid="true"],
@@ -720,16 +580,16 @@ a.tab {
 .step-circle {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background-color: var(--surface-raised);
-  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: border-color 0.4s ease;
 }
 
-.step-circle:hover { border-color: var(--accent); }
+.step-circle:hover { border-color: var(--texto); }
 
 /* Reveal animations */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s cubic-bezier(0.23,1,0.32,1), transform 0.6s cubic-bezier(0.23,1,0.32,1); }
@@ -859,7 +719,7 @@ a.tab {
   right: 1.5rem;
   bottom: 13rem;                       /* claramente arriba del divisor STACK */
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 500;
   font-size: clamp(6rem, 13vw, 12rem);
   letter-spacing: -0.05em;
   line-height: 0.85;
@@ -874,8 +734,8 @@ a.tab {
 /* ═══════════════════════════════════════════════════════════
    ::selection · girasol vivo + tinta oscura (marca de casa)
    ═══════════════════════════════════════════════════════════ */
-::selection      { background: #c8e824; color: #0d0f0e; }
-::-moz-selection { background: #c8e824; color: #0d0f0e; }
+::selection      { background: var(--brote); color: var(--sobre-brote); }
+::-moz-selection { background: var(--brote); color: var(--sobre-brote); }
 
 /* ═══════════════════════════════════════════════════════════
    SHADCN  ─  sincronizado con roles semánticos
@@ -883,7 +743,7 @@ a.tab {
 
 @layer base {
   :root {
-    --background: 240 5% 96%;              /* --bg #f4f4f5 */
+    --background: 0 0% 100%;               /* --blanco #ffffff (regla 1) */
     --foreground: 240 8% 7%;                /* --ink #0d0f0e */
     --card: 0 0% 100%;                      /* --surface #ffffff */
     --card-foreground: 240 8% 7%;
@@ -891,9 +751,9 @@ a.tab {
     --popover-foreground: 240 8% 7%;
     --primary: 240 8% 7%;                   /* --ink */
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 5% 90%;                /* --surface-muted */
+    --secondary: 60 3% 96%;                 /* --niebla */
     --secondary-foreground: 240 8% 7%;
-    --muted: 240 5% 90%;
+    --muted: 60 3% 96%;
     --muted-foreground: 225 6% 34%;         /* --text-secondary #52565e */
     --accent: 71 84% 52%;                   /* --brote #c8e824 */
     --accent-foreground: 120 8% 5%;
@@ -902,7 +762,7 @@ a.tab {
     --border: 60 3% 82%;                    /* --grafito */
     --input: 60 3% 82%;
     --ring: 120 8% 5%;                      /* --tinta */
-    --radius: 0.5rem;                       /* 8px */
+    --radius: 0.375rem;                     /* 6px */
   }
 }
 

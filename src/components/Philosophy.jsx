@@ -10,7 +10,7 @@ export const Philosophy = () => {
       ref={sectionRef}
       id="philosophy"
       className="section-padding-lg relative overflow-hidden"
-      style={{ background: 'var(--niebla)' }}
+      style={{ background: 'var(--blanco)' }}
       data-testid="philosophy-section"
     >
       {/* Glow brote suave detrás del manifiesto — único fondo */}

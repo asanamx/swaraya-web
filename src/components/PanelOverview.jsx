@@ -80,7 +80,7 @@ export const PanelOverview = () => {
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: '0.9375rem',
-                      fontWeight: 600,
+                      fontWeight: 500,
                       letterSpacing: '-0.005em',
                       color: 'var(--texto)',
                     }}

@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Swaraya · Tokens v3.1
+   Sustituye a tokens.css (v3.0). Sitio y producto comparten este archivo.
+   La sección 4 (Tailwind 4) solo se usa en proyectos con Tailwind 4.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap"); /* v3.1: solo 500 */
+/* --- 1. Tokens base ------------------------------------------------------ */
+:root{
+  /* Escala neutra */
+  --blanco:#ffffff; --niebla:#f4f4f3; --grafito:#d3d2d0;
+  --piedra:#6e6d6b; --carbon:#141414; --tinta:#0d0f0e;
+  /* Rampas de opacidad */
+  --tinta-rgb:13,15,14;
+  --tinta-04:rgba(var(--tinta-rgb),.04);
+  --tinta-06:rgba(var(--tinta-rgb),.06);
+  --tinta-10:rgba(var(--tinta-rgb),.10);
+  --tinta-60:rgba(var(--tinta-rgb),.60);
+  --blanco-rgb:255,255,255;
+  --blanco-05:rgba(var(--blanco-rgb),.05);
+  --blanco-14:rgba(var(--blanco-rgb),.14);
+  --blanco-60:rgba(var(--blanco-rgb),.60);
+  /* Acento */
+  --brote:#c8e824; --brote-alto:#e2f56e; --sobre-brote:#0d0f0e;
+  --sobre-brote-hover:#262826;           /* v3.1: hover del botón sólido sobre acento */
+  /* Iconografía */
+  --pizarra:#4a5a6e; --pizarra-tenue:#e8ecf1;
+  /* Estados */
+  --jade:#1e6a52; --cinabrio:#c2410c;
+  --jade-tenue:#e6f0ec; --cinabrio-tenue:#fbf0ea;   /* v3.1: solo fondo de etiqueta */
+  /* Roles semánticos */
+  --tema:var(--blanco);
+  --texto:var(--tinta);
+  --texto-apoyo:var(--tinta-60);
+  --texto-terciario:var(--piedra);
+  --superficie:var(--tinta-04);
+  --superficie-solida:var(--niebla);
+  --borde:var(--grafito);
+  --borde-alfa:var(--tinta-10);
+  --punto:rgba(var(--tinta-rgb),.16);
+  /* v3.1: canales para opacidad en Tailwind 3 (bg-texto/10) */
+  --texto-rgb:13 15 14;
+  --tema-rgb:255 255 255;
+  /* Degradados */
+  --alba:linear-gradient(in oklab to bottom,#f4f4f3 22%,#ffffff 93%);
+  --medianoche:linear-gradient(in oklab to bottom,#1c1c1b 0%,#0d0f0e 100%);
+  --halo:radial-gradient(60% 50% at 72% 32%,rgba(200,232,36,.08),transparent 68%);
+  /* Forma */
+  --r-sm:4px; --r-md:6px; --r-lg:8px; --r-xl:12px; --r-full:999px;
+  /* Espacio */
+  --s-1:4px; --s-2:8px; --s-3:10px; --s-4:12px;
+  --s-5:16px; --s-6:24px; --s-7:32px; --s-8:64px;
+  --seccion:128px; --contenedor:1440px; --gutter:20px;
+  /* Tipografía */
+  --display:"Cabinet Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ui:"Inter",system-ui,-apple-system,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --t-display:clamp(2.75rem,7.5vw,4.5rem);
+  --t-h1:clamp(2rem,4.6vw,3rem);
+  --t-h2:clamp(1.75rem,3.4vw,2.5rem);
+  --t-h3:1.75rem; --t-h4:1.5rem;
+  --t-cita:clamp(1.375rem,2.6vw,2rem);
+  --t-lead:1.25rem;
+  --t-xl:clamp(1.125rem,1.4vw,1.25rem);
+  --t-body:1rem; --t-s:.875rem; --t-xs:.8125rem; --t-tabla:.75rem; --t-eyebrow:.6875rem;
+  --ls-display:-.04em; --ls-h1:-.012em; --ls-h2:-.008em; --ls-eyebrow:.22em;
+  /* Capas */
+  --z-header:100; --z-overlay:200; --z-modal:300;
+  --z-popover:400; --z-tooltip:500; --z-toast:600;
+}
+/* v3.1: quiebres sin traslape */
+@media (max-width:991.98px){:root{--seccion:80px}}
+@media (min-width:992px){:root{--gutter:40px}}
+/* --- 2. Inversión por bloque ------------------------------------------- */
+.invertido{
+  --tema:var(--carbon);
+  --texto:var(--blanco);
+  --texto-apoyo:var(--blanco-60);
+  --texto-terciario:var(--blanco-60);
+  --superficie:var(--blanco-05);
+  --superficie-solida:#1c1c1b;
+  --borde:var(--blanco-14);
+  --borde-alfa:var(--blanco-14);
+  --punto:rgba(var(--blanco-rgb),.14);
+  --texto-rgb:255 255 255;
+  --tema-rgb:20 20 20;
+  background:var(--tema); color:var(--texto);
+}
+.hero.invertido{background:var(--medianoche)}   /* v3.1: el hero conserva su degradado */
+/* --- 3. Base ------------------------------------------------------------ */
+body{background:var(--blanco);color:var(--tinta);font-family:var(--ui);font-size:var(--t-body);line-height:1.5}
+a{color:var(--texto);text-decoration:none;border-bottom:1px solid var(--borde-alfa)}
+a:hover{border-bottom-color:var(--texto)}
+/* v3.1: componentes que son <a> pero no enlaces de texto */
+a.btn,a.fila,a.tarjeta,a.nav-item,a.wordmark-link,a.tab{border-bottom:0}
+/* v3.1: un solo foco, visible, sin box-shadow */
+:focus-visible{outline:2px solid var(--texto);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Producto: densidad (se activa con .app en el contenedor raíz) */
+.app{
+  --btn-h:36px; --btn-h-chico:28px; --control-h:36px; --fila-h:44px;
+  --gap-app:12px; --pad-panel:24px;
+  font-size:var(--t-s); line-height:1.45;
+}
+/* Datos técnicos sin monoespaciada */
+.dato{font-family:var(--ui);font-feature-settings:"tnum" 1,"zero" 1,"ss02" 1;
+  font-variant-numeric:tabular-nums slashed-zero;letter-spacing:.01em}

@@ -19,7 +19,7 @@ const LiveRow = ({
   style = {},
 }) => {
   const dashColor = onDark ? 'rgba(200, 232, 36,0.35)' : 'rgba(13, 15, 14,0.35)';
-  const labelDefault = onDark ? 'var(--piedra-media)' : 'var(--piedra-contraste)';
+  const labelDefault = onDark ? 'var(--blanco-60)' : 'var(--tinta-60)';
 
   return (
     <div
@@ -83,7 +83,7 @@ const LiveRow = ({
           position: absolute;
           width: 5px;
           height: 5px;
-          border-radius: 999px;
+          border-radius: 0;              /* v3.1: el punto es el "píxel" del sistema */
           background: var(--brote);
           top: 50%;
           left: -1%;

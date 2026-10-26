@@ -4,8 +4,8 @@
   "description": "swaraya investiga, diseña e integra sistemas de inteligencia artificial para organizaciones que requieren precisión, escalabilidad y ventaja estructural.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#2C3E80",
-  "background_color": "#F5F2EB",
+  "theme_color": "#141414",
+  "background_color": "#FFFFFF",
   "orientation": "portrait-primary",
   "icons": [
     {

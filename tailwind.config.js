@@ -1,27 +1,50 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
+  // v3.1: se escanean solo los archivos del sitio. Las primitivas shadcn de
+  // `src/components/ui/` no se usan y traían anillos/sombras/píldoras al CSS.
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}"
+    "./src/app/**/*.{js,jsx,ts,tsx}",
+    "./src/components/*.{js,jsx,ts,tsx}",
+    "./src/components/system/**/*.{js,jsx,ts,tsx}",
+    "./src/views/**/*.{js,jsx,ts,tsx}",
+    "./src/hooks/**/*.{js,jsx,ts,tsx}",
+    "./src/lib/**/*.{js,jsx,ts,tsx}",
+    "./src/data/**/*.{js,jsx,ts,tsx}",
   ],
+  // v3.1: sin sombras ni anillos (los ring-* de Tailwind son box-shadow).
+  corePlugins: {
+    boxShadow: false,
+    boxShadowColor: false,
+    ringWidth: false,
+    ringColor: false,
+    ringOpacity: false,
+    ringOffsetWidth: false,
+    ringOffsetColor: false,
+  },
   theme: {
     /* ─────────────────────────────────────────────────────────
        v3.1 Addendum · Tema BASE (sustituye al de Tailwind)
        ───────────────────────────────────────────────────────── */
 
-    // Sombras: eliminadas del sistema. Sólo `shadow-none` queda disponible.
-    boxShadow: {
-      none: 'none',
+
+    // Radios v3.1: 4 chips/etiquetas · 6 botones/inputs · 8 iconos/popovers
+    // · 12 tarjetas/paneles/modales. `full` solo avatares y barras de progreso.
+    borderRadius: {
+      none:    '0',
+      DEFAULT: 'var(--r-sm)',
+      sm:      'var(--r-sm)',
+      md:      'var(--r-md)',
+      lg:      'var(--r-lg)',
+      xl:      'var(--r-xl)',
+      full:    'var(--r-full)',
     },
 
-    // Radios: escala completa 0 → 999px (max 12px antes del pill).
-    borderRadius: {
-      none: '0',
-      sm:   '4px',
-      md:   '6px',
-      lg:   '8px',
-      xl:   '12px',
-      full: '999px',
+    // Pesos v3.1: display siempre 500 · Inter 400/500 · 600 solo cifras de dato.
+    fontWeight: {
+      normal:   '400',
+      medium:   '500',
+      semibold: '600',
     },
 
     // Breakpoints: alineados con los que usan los componentes.
@@ -35,43 +58,43 @@ module.exports = {
 
     extend: {
       colors: {
-        // ── Design tokens v3.0/3.1 expuestos a Tailwind ─────────
-        // Texto y tema admiten alfa dinámico vía rgb()/<alpha-value>.
+        // ── Tokens v3.1 (src/styles/tokens-v3.1.css) ───────────
+        // Roles con alfa dinámico vía canales RGB: text-texto/60, bg-texto/10.
         texto: 'rgb(var(--texto-rgb) / <alpha-value>)',
         tema:  'rgb(var(--tema-rgb)  / <alpha-value>)',
-        brote:            'var(--brote)',
-        'brote-alto':     'var(--brote-alto)',
-        'sobre-brote':    'var(--sobre-brote)',
+        'texto-apoyo':       'var(--texto-apoyo)',
+        superficie:          'var(--superficie)',
+        'superficie-solida': 'var(--superficie-solida)',
+        borde:               'var(--borde)',
+        'borde-alfa':        'var(--borde-alfa)',
+        punto:               'var(--punto)',
+        // Escala neutra
+        blanco:  'var(--blanco)',
+        niebla:  'var(--niebla)',
+        grafito: 'var(--grafito)',
+        piedra:  'var(--piedra)',
+        carbon:  'var(--carbon)',
+        tinta:   'rgb(13 15 14 / <alpha-value>)',
+        // Rampas de opacidad
+        'tinta-04':  'var(--tinta-04)',
+        'tinta-06':  'var(--tinta-06)',
+        'tinta-10':  'var(--tinta-10)',
+        'tinta-60':  'var(--tinta-60)',
+        'blanco-05': 'var(--blanco-05)',
+        'blanco-14': 'var(--blanco-14)',
+        'blanco-60': 'var(--blanco-60)',
+        // Acento
+        brote:               'rgb(200 232 36 / <alpha-value>)',
+        'brote-alto':        'var(--brote-alto)',
+        'sobre-brote':       'var(--sobre-brote)',
         'sobre-brote-hover': 'var(--sobre-brote-hover)',
-        blanco:           'var(--blanco)',
-        niebla:           'var(--niebla)',
-        grafito:          'var(--grafito)',
-        piedra:           'var(--piedra)',
-        carbon:           'var(--carbon)',
-        'carbon-elevado': 'var(--carbon-elevado)',
-        tinta:            'var(--tinta)',
+        // Iconografía y estados
         pizarra:          'var(--pizarra)',
         'pizarra-tenue':  'var(--pizarra-tenue)',
-        'piedra-tenue':     'var(--piedra-tenue)',
-        'piedra-media':     'var(--piedra-media)',
-        'piedra-contraste': 'var(--piedra-contraste)',
         jade:             'var(--jade)',
         'jade-tenue':     'var(--jade-tenue)',
         cinabrio:         'var(--cinabrio)',
         'cinabrio-tenue': 'var(--cinabrio-tenue)',
-
-        // Swaraya legacy palette (algunos componentes aún la referencian).
-        swaraya: {
-          'depth-1': '#06070A',
-          'depth-2': '#0C1016',
-          'depth-3': '#121722',
-          'text-primary': '#F3F5F8',
-          'text-secondary': '#B7BFCC',
-          'text-tertiary': '#8E97A6',
-          'accent-green': '#00A87E',
-          'accent-blue': '#5C7CFA',
-          'accent-cyan': '#8EDCF8',
-        },
 
         // Tokens shadcn/ui (se usan en primitives aunque no en el sitio).
         border: "hsl(var(--border))",
@@ -109,14 +132,14 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-        display: ['"Cabinet Grotesk"', '-apple-system', 'system-ui', 'sans-serif'],
-        serif: ['"Newsreader"', 'Georgia', 'serif'],
+        sans:    ['var(--ui)'],
+        body:    ['var(--ui)'],
+        display: ['var(--display)'],
+        serif:   ['var(--serif)'],
       },
       fontSize: {
-        'display':  ['4.5rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '600' }],
-        'headline': ['3rem',   { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display':  ['4.5rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '500' }],
+        'headline': ['3rem',   { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '500' }],
         'title':    ['2rem',   { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '500' }],
         'body-lg':  ['1.25rem',{ lineHeight: '1.7', fontWeight: '400' }],
         'body':     ['1rem',   { lineHeight: '1.7', fontWeight: '400' }],
@@ -158,6 +181,27 @@ module.exports = {
         'accordion-up': {
           from: { height: 'var(--radix-accordion-content-height)' },
           to:   { height: '0' },
+        },
+      },
+      // Prosa del blog: sin sombras (kbd) y radios dentro del sistema.
+      typography: {
+        DEFAULT: {
+          css: {
+            kbd: { boxShadow: 'none', border: '1px solid var(--grafito)', borderRadius: 'var(--r-sm)' },
+            pre: { borderRadius: 'var(--r-xl)' },
+            img: { borderRadius: 'var(--r-xl)' },
+            strong: { fontWeight: '500' },
+            h1: { fontWeight: '500' },
+            h2: { fontWeight: '500' },
+            h3: { fontWeight: '500' },
+            h4: { fontWeight: '500' },
+            'h1 strong': { fontWeight: '500' },
+            'h2 strong': { fontWeight: '500' },
+            'h3 strong': { fontWeight: '500' },
+            'h4 strong': { fontWeight: '500' },
+            'th': { fontWeight: '500' },
+            a: { fontWeight: '400', textDecoration: 'none' },
+          },
         },
       },
       backgroundImage: {

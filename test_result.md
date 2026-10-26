@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Sistema v3.1 — tokens-v3.1.css + 7 reglas globales (sombras, radios, foco, pesos, tinta 100/60, fondo blanco, sin crema/índigo)"
+    implemented: true
+    working: "NA"
+    file: "src/styles/tokens-v3.1.css, src/app/globals.css, tailwind.config.js, src/lib/tokens.js, src/components/*.jsx, src/views/**"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "tokens-v3.1.css importado en layout.js tras globals.css. Tailwind: sin boxShadow/ring, radios 4/6/8/12/999, pesos 400/500/600, content sin components/ui. Auditoría CSS compilado (scripts/audit_v31.py) = 0 infracciones salvo rounded-full (avatares). Tab-through home 44/44 con outline 2px/offset 2px. Secciones niebla→blanco; tarjetas de Agentes/Iniciativas con niebla + borde grafito; rejillas sin overflow-hidden (radios por esquina) para no recortar el foco."
   - task: "v3.0 Post-cierre — fixes de contraste + duplicación CTA + Chat FAB + mobile audit"
     implemented: true
     working: "NA"
@@ -298,7 +309,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "/api/og endpoint — Satori edge runtime fix for Open Graph image generation"
+    - "Sistema v3.1 — tokens-v3.1.css + 7 reglas globales"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"

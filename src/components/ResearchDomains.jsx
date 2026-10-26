@@ -41,8 +41,8 @@ export const ResearchDomains = () => {
   return (
     <section
       id="criterio"
-      className="section-padding-lg relative"
-      style={{ background: 'var(--niebla)' }}
+      className="section-padding-lg relative border-t border-borde-alfa"
+      style={{ background: 'var(--blanco)' }}
       data-testid="research-domains-section"
     >
       <div className="container-main">

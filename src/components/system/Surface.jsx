@@ -7,44 +7,33 @@
  *
  *   elevation:
  *     - 'flat'   → sin sombra, borde suave (default)
- *     - 'raised' → sombra ligera + hover con lift
- *     - 'hero'   → sombra profunda, radio xl
+ *     - 'raised' → igual que flat (v3.1: sin sombras)
+ *     - 'hero'   → igual que flat (v3.1: sin sombras)
  *
  *   tone:
  *     - 'light' → surface-raised sobre cream (default)
  *     - 'dark'  → surface-dark sobre ink
- *     - 'glass' → translúcido con blur
+ *     - 'glass' → alias de 'light' (v3.1)
  *
  * Los `bento` (patrones de grid con gap-px) son LAYOUT, no cards — no
  * usar Surface para eso; usar simplemente `grid gap-px` en el contenedor.
  *
- * Nota: TODAS las cards del sistema usan `--radius-lg` (16px), sin
- * discrecionalidad. La `hero` sube a `--radius-xl` (20px).
+ * Nota: TODAS las tarjetas del sistema usan `--r-xl` (12px).
  */
 
 import { forwardRef } from 'react';
 
 const bgFor = (tone) => {
   switch (tone) {
-    case 'dark':  return { bg: 'var(--surface-dark)',    color: 'var(--text-on-dark-primary)', border: '1px solid var(--border-dark-2)' };
-    case 'glass': return { bg: 'rgba(248,246,241,0.6)',  color: 'var(--ink)',                  border: '1px solid var(--border-2)', backdropFilter: 'blur(12px)' };
+    case 'dark':  return { bg: 'var(--blanco-05)',  color: 'var(--blanco)', border: '1px solid var(--blanco-14)' };
+    case 'glass': // v3.1: sin translúcidos con blur — mismo trato que 'light'
     case 'light':
-    default:      return { bg: 'var(--surface-raised)',  color: 'var(--ink)',                  border: '1px solid var(--border-2)' };
+    default:      return { bg: 'var(--tinta-04)',   color: 'var(--tinta)',  border: '1px solid var(--grafito)' };
   }
 };
 
-const elevationStyle = (elevation, tone) => {
-  // v3.0 — Sin sombras. La elevación se comunica con background/border.
-  switch (elevation) {
-    case 'raised':
-      return { borderRadius: 'var(--r-xl)' };
-    case 'hero':
-      return { borderRadius: 'var(--r-xl)' };
-    case 'flat':
-    default:
-      return { borderRadius: 'var(--r-xl)' };
-  }
-};
+// v3.1: sin sombras. Elevación = superficie 4% + borde 1px. Radio 12px.
+const elevationStyle = () => ({ borderRadius: 'var(--r-xl)' });
 
 const Surface = forwardRef(function Surface(
   {
@@ -75,7 +64,7 @@ const Surface = forwardRef(function Surface(
       onMouseEnter={(e) => {
         if (interactive) {
           e.currentTarget.style.transform = 'translateY(-2px)';
-          e.currentTarget.style.background = tone === 'dark' ? 'var(--carbon-elevado)' : 'var(--niebla)';
+          e.currentTarget.style.background = tone === 'dark' ? 'var(--blanco-14)' : 'var(--tinta-06)';
         }
         rest.onMouseEnter?.(e);
       }}

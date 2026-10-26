@@ -101,7 +101,7 @@ export const Method = () => {
   return (
     <section
       id="metodo"
-      className="section-padding bg-niebla"
+      className="section-padding bg-blanco border-t border-borde-alfa"
       data-testid="method-section"
       ref={sectionRef}
     >
@@ -185,8 +185,8 @@ export const Method = () => {
                           fontWeight: 500,
                           letterSpacing: '-0.045em',
                           color: isActive
-                            ? 'rgba(13, 15, 14,0.85)'
-                            : 'rgba(13, 15, 14,0.20)',
+                            ? 'var(--texto)'
+                            : 'var(--texto-apoyo)',
                         }}
                       >
                         {step.number}
@@ -195,11 +195,11 @@ export const Method = () => {
 
                     {/* Nodo alineado con la línea horizontal */}
                     <div
-                      className="absolute left-1/2 -translate-x-1/2 rounded-full transition-all duration-500"
+                      className="absolute left-1/2 -translate-x-1/2 rounded-none transition-all duration-500"
                       style={{
-                        top: 58,
-                        width: 10,
-                        height: 10,
+                        top: 59,
+                        width: 8,
+                        height: 8,
                         background: isActive ? 'var(--brote)' : 'var(--niebla)',
                         border: isActive ? 'none' : '1px solid var(--borde-alfa)',
                       }}
@@ -218,7 +218,7 @@ export const Method = () => {
                           className="text-[0.6875rem] tabular-nums"
                           style={{
                             fontFamily: "'Inter', sans-serif",
-                            color: 'var(--texto-terciario)',
+                            color: 'var(--texto-apoyo)',
                             letterSpacing: '0.02em',
                           }}
                         >
@@ -232,7 +232,7 @@ export const Method = () => {
                         {step.description}
                       </p>
                       <p
-                        className="mt-4 text-[0.75rem] leading-[1.55] max-w-[210px] mx-auto italic"
+                        className="mt-4 text-[0.75rem] leading-[1.55] max-w-[210px] mx-auto"
                         style={{
                           fontFamily: "'Cabinet Grotesk', sans-serif",
                           color: 'var(--texto)',
@@ -268,7 +268,7 @@ export const Method = () => {
                         fontFamily: "'Cabinet Grotesk', sans-serif",
                         fontWeight: 500,
                         letterSpacing: '-0.04em',
-                        color: 'rgba(13, 15, 14,0.55)',
+                        color: 'var(--texto-apoyo)',
                       }}
                     >
                       {step.number}
@@ -276,7 +276,7 @@ export const Method = () => {
                   </div>
                   {/* Punto brote centrado bajo el número */}
                   <div
-                    className="rounded-full mb-2"
+                    className="rounded-none mb-2"
                     style={{
                       width: 8,
                       height: 8,
@@ -284,7 +284,7 @@ export const Method = () => {
                     }}
                   />
                   {index < steps.length - 1 && (
-                    <div className="flex-1 w-px bg-gradient-to-b from-[rgba(13, 15, 14,0.25)] to-transparent min-h-[70px]" />
+                    <div className="flex-1 w-px bg-gradient-to-b from-[rgba(13,15,14,0.25)] to-transparent min-h-[70px]" />
                   )}
                 </div>
 
@@ -301,7 +301,7 @@ export const Method = () => {
                       className="text-[0.6875rem]"
                       style={{
                         fontFamily: "'Inter', sans-serif",
-                        color: 'var(--texto-terciario)',
+                        color: 'var(--texto-apoyo)',
                         letterSpacing: '0.02em',
                       }}
                     >
@@ -315,7 +315,7 @@ export const Method = () => {
                     {step.description}
                   </p>
                   <p
-                    className="mt-3 text-[0.75rem] leading-[1.55] italic"
+                    className="mt-3 text-[0.75rem] leading-[1.55]"
                     style={{
                       fontFamily: "'Cabinet Grotesk', sans-serif",
                       color: 'var(--texto)',

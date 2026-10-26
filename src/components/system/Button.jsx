@@ -4,8 +4,8 @@
  * SWARAYA · <Button /> — Un solo botón, forma por contexto.
  *
  * Reglas:
- *  - `shape="pill"`   → CTAs de marketing / hero / marquesinas
- *  - `shape="rect"`   → formularios de app (radio 12, ver --radius-md)
+ *  - v3.1: no existen píldoras. Todo botón usa radio 6px (--r-md);
+ *    `shape` se conserva solo por compatibilidad de API.
  *  - `variant="primary"` → fondo tinta (o accent-bright en tone="dark")
  *  - `variant="secondary"` → borde 1px, transparente
  *  - `variant="ghost"` → sin borde
@@ -13,7 +13,7 @@
  *
  * Accesibilidad garantizada:
  *  - min-height 44px (WCAG 2.5.5)
- *  - texto en `#FFFFFF` sobre accent-bright (4.85:1)
+ *  - tinta sobre brote · blanco sobre tinta
  *  - :focus-visible heredado del sistema global
  */
 
@@ -23,18 +23,18 @@ const paletteFor = ({ variant, tone }) => {
   const dark = tone === 'dark';
   if (variant === 'primary') {
     return dark
-      ? { bg: 'var(--accent-bright)', color: 'var(--blanco)', border: 'none', hover: 'var(--accent-bright-hover)' }
-      : { bg: 'var(--ink)',           color: 'var(--blanco)', border: 'none', hover: 'var(--accent)' };
+      ? { bg: 'var(--brote)', color: 'var(--sobre-brote)', border: 'none', hover: 'var(--brote-alto)' }
+      : { bg: 'var(--tinta)',         color: 'var(--blanco)', border: 'none', hover: 'var(--sobre-brote-hover)' };
   }
   if (variant === 'secondary') {
     return dark
       ? { bg: 'transparent', color: 'var(--text-on-dark-primary)', border: '1px solid var(--border-dark-3)', hover: 'transparent', hoverColor: 'var(--accent-bright)', hoverBorder: 'var(--accent-bright)' }
-      : { bg: 'transparent', color: 'var(--ink)',                  border: '1px solid var(--border-3)',      hover: 'transparent', hoverColor: 'var(--accent)',        hoverBorder: 'var(--accent)' };
+      : { bg: 'transparent', color: 'var(--ink)',                  border: '1px solid var(--border-3)',      hover: 'transparent', hoverColor: 'var(--tinta)',         hoverBorder: 'var(--tinta)' };
   }
   // ghost
   return dark
     ? { bg: 'transparent', color: 'var(--text-on-dark-primary)', border: 'none', hover: 'transparent', hoverColor: 'var(--accent-bright)' }
-    : { bg: 'transparent', color: 'var(--ink)',                  border: 'none', hover: 'transparent', hoverColor: 'var(--accent)'        };
+    : { bg: 'transparent', color: 'var(--ink)',                  border: 'none', hover: 'transparent', hoverColor: 'var(--tinta-60)'      };
 };
 
 const sizeFor = (size) => {
@@ -63,7 +63,7 @@ const Button = forwardRef(function Button(
   const pal = paletteFor({ variant, tone });
   const sz = sizeFor(size);
 
-  const radius = shape === 'pill' ? 'var(--radius-pill)' : 'var(--radius-md)';
+  const radius = 'var(--r-md)'; // v3.1: botones 6px, sin píldoras
 
   return (
     <Comp

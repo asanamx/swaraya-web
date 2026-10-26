@@ -182,7 +182,7 @@ export const Hero = () => {
             style={{
               fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
               lineHeight: 1.55,
-              color: 'rgba(255, 255, 255,0.72)',
+              color: 'var(--blanco-60)',
               fontFamily: "'Inter', sans-serif",
               fontWeight: 400,
               opacity: isLoaded ? 1 : 0,
@@ -207,14 +207,14 @@ export const Hero = () => {
           >
             <button
               onClick={() => scrollToSection('#contacto')}
-              className="inline-flex items-center justify-center gap-3 rounded-full transition-all duration-300"
+              className="btn inline-flex items-center justify-center gap-3 rounded-md transition-all duration-300"
               style={{
                 minHeight: 44,
                 padding: '16px 32px',
                 background: 'var(--brote)',
                 color: 'var(--tinta)',                     /* tinta oscura sobre miel · ≈7.8:1 ✓ */
                 fontFamily: "'Inter', sans-serif",
-                fontWeight: 600,
+                fontWeight: 500,
                 fontSize: '0.9375rem',
                 letterSpacing: '0.005em',
               }}
@@ -233,7 +233,7 @@ export const Hero = () => {
             </button>
             <button
               onClick={() => scrollToSection('#metodo')}
-              className="inline-flex items-center justify-center rounded-full transition-all duration-300"
+              className="btn inline-flex items-center justify-center rounded-md transition-all duration-300"
               style={{
                 minHeight: 44,
                 padding: '16px 32px',
@@ -243,14 +243,14 @@ export const Hero = () => {
                 fontWeight: 500,
                 fontSize: '0.9375rem',
                 letterSpacing: '0.005em',
-                border: '1px solid rgba(255, 255, 255,0.25)',
+                border: '1px solid var(--blanco-14)',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'var(--brote)';
                 e.currentTarget.style.color = 'var(--brote)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255,0.25)';
+                e.currentTarget.style.borderColor = 'var(--blanco-14)';
                 e.currentTarget.style.color = 'var(--blanco)';
               }}
               data-testid="hero-cta-secondary"
@@ -278,7 +278,7 @@ export const Hero = () => {
               (mt-20/28 + pt-8/10 + border-t). */}
           <div
             className="mt-20 md:mt-28 pt-8 md:pt-10 border-t"
-            style={{ borderColor: 'rgba(255, 255, 255,0.10)' }}
+            style={{ borderColor: 'var(--blanco-14)' }}
             data-testid="hero-guarantees"
           >
             {/* Intro atenuada */}
@@ -288,7 +288,7 @@ export const Hero = () => {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.8125rem',
                 lineHeight: 1.5,
-                color: 'rgba(255, 255, 255,0.55)',
+                color: 'var(--blanco-60)',
                 fontWeight: 400,
               }}
             >
@@ -325,7 +325,7 @@ export const Hero = () => {
                       padding: '14px 20px 14px 0',
                       borderBottom: isLast
                         ? 'none'
-                        : '1px solid rgba(255, 255, 255,0.10)',
+                        : '1px solid var(--blanco-14)',
                     }}
                     data-testid={`guarantee-${i + 1}`}
                   >
@@ -333,7 +333,7 @@ export const Hero = () => {
                       style={{
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.8125rem',
-                        fontWeight: 600,
+                        fontWeight: 500,
                         letterSpacing: '-0.005em',
                         color: 'var(--blanco)',
                         marginBottom: 6,
@@ -346,7 +346,7 @@ export const Hero = () => {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.75rem',
                         lineHeight: 1.5,
-                        color: 'rgba(255, 255, 255,0.60)',
+                        color: 'var(--blanco-60)',
                         margin: 0,
                         maxWidth: '32ch',
                       }}
@@ -374,17 +374,17 @@ export const Hero = () => {
                   padding-left: 0 !important;
                 }
                 .guarantee-cell:nth-child(2n) {
-                  border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
+                  border-left: 1px solid var(--blanco-14) !important;
                 }
                 .guarantee-cell:nth-child(-n+2) {
-                  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+                  border-bottom: 1px solid var(--blanco-14) !important;
                 }
               }
               @media (min-width: 1024px) {
                 .guarantee-cell {
                   padding: 6px 24px !important;
                   border-bottom: none !important;
-                  border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
+                  border-left: 1px solid var(--blanco-14) !important;
                   min-height: 64px;
                 }
                 .guarantee-cell:first-child {
@@ -401,12 +401,12 @@ export const Hero = () => {
       <div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
         style={{
-          opacity: isLoaded ? 0.5 : 0,
+          opacity: isLoaded ? 1 : 0,
           transition: 'opacity 1.2s ease 0.6s',
           fontSize: '0.6875rem',
           letterSpacing: '0.24em',
           textTransform: 'uppercase',
-          color: 'rgba(255, 255, 255,0.55)',
+          color: 'var(--blanco-60)',
         }}
       >
         ↓  Continúa

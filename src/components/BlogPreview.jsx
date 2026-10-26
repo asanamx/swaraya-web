@@ -38,7 +38,7 @@ export const BlogPreview = () => {
   };
 
   return (
-    <section className="section-padding bg-blanco" id="blog">
+    <section className="section-padding bg-blanco border-t border-borde-alfa" id="blog">
       <div className="container-main">
         {/* Header */}
         <div 
@@ -100,7 +100,7 @@ export const BlogPreview = () => {
                     <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase">
                       {post.category}
                     </span>
-                    <span className="w-1 h-1 rounded-full bg-[color:var(--texto-apoyo)] opacity-40" />
+                    <span className="w-1 h-1 rounded-none bg-[color:var(--texto-apoyo)] opacity-40" />
                     <span className="flex items-center gap-1.5 text-[0.6875rem] text-[color:var(--texto-apoyo)]">
                       <Clock className="w-3 h-3" />
                       {post.readingTime || post.reading_time || '5'} min

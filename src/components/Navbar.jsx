@@ -103,10 +103,10 @@ export const Navbar = () => {
       : colors.text.primary;         // sumi sobre cream
 
   const navMutedColor = isMobileMenuOpen
-    ? 'rgba(255, 255, 255,0.7)'
+    ? 'var(--blanco-60)'
     : onDarkHero
-      ? 'rgba(255, 255, 255,0.78)'     // cream atenuado sobre oscuro
-      : 'rgba(13, 15, 14,0.62)';       // sumi atenuado sobre cream
+      ? 'var(--blanco-60)'             // blanco al 60% sobre oscuro
+      : 'var(--tinta-60)';             // tinta al 60% sobre claro
 
   const navHoverColor = indigoAccent;
 
@@ -132,6 +132,11 @@ export const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 ${
         isMobileMenuOpen ? 'h-screen' : ''
+      } ${
+        /* v3.1: sobre fondo oscuro el nav redefine --texto (blanco) para que
+           el foco único (outline 2px var(--texto)) sea visible. El fondo
+           lo sigue fijando el style inline. */
+        onDarkHero || isMobileMenuOpen ? 'invertido' : ''
       }`}
       style={{
         ...navBgStyle,
@@ -151,7 +156,7 @@ export const Navbar = () => {
         className="absolute top-0 left-0 right-0 h-px pointer-events-none"
         style={{
           background:
-            `linear-gradient(90deg, transparent 0%, ${colors.indigo.onDark}59 50%, transparent 100%)`,
+            'linear-gradient(90deg, transparent 0%, rgba(200, 232, 36, 0.35) 50%, transparent 100%)',
           opacity: !onDarkHero && isScrolled && !isMobileMenuOpen ? 1 : 0,
           transition: 'opacity 420ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
@@ -162,7 +167,7 @@ export const Navbar = () => {
           {/* Logo: swaraya. wordmark (canonical) */}
           <Link
             href="/"
-            className="wordmark-link relative z-50 inline-flex items-center h-full focus:outline-none"
+            className="wordmark-link relative z-50 inline-flex items-center h-full"
             data-testid="navbar-logo"
             aria-label="swaraya — inicio"
             style={{
@@ -196,7 +201,7 @@ export const Navbar = () => {
                 {link.isRoute ? (
                   <Link
                     href={link.href}
-                    className="link-hover"
+                    className="nav-item link-hover"
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: 15,
@@ -260,13 +265,13 @@ export const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-4 text-[1.65rem] text-blanco"
+                  className="nav-item py-4 text-[1.65rem] text-blanco"
                   style={{
                     fontFamily: "'Cabinet Grotesk', sans-serif",
                     fontWeight: 500,
                     letterSpacing: '-0.025em',
                     lineHeight: 1.1,
-                    borderBottom: '1px solid rgba(255, 255, 255,0.06)',
+                    borderBottom: '1px solid var(--blanco-14)',
                   }}
                 >
                   {link.name}
@@ -281,7 +286,7 @@ export const Navbar = () => {
                     fontWeight: 500,
                     letterSpacing: '-0.025em',
                     lineHeight: 1.1,
-                    borderBottom: '1px solid rgba(255, 255, 255,0.06)',
+                    borderBottom: '1px solid var(--blanco-14)',
                   }}
                 >
                   {link.name}
@@ -290,10 +295,10 @@ export const Navbar = () => {
             ))}
             <button
               onClick={() => scrollToSection('#contacto')}
-              className="mt-10 inline-flex items-center justify-center text-sm font-medium tracking-wide rounded-full self-start"
+              className="btn mt-10 inline-flex items-center justify-center text-sm font-medium tracking-wide rounded-md self-start"
               style={{
                 background: colors.indigo.onDark,
-                color: colors.textOnDark.primary,
+                color: 'var(--sobre-brote)',
                 padding: '14px 26px',
                 fontFamily: "'Inter', sans-serif",
               }}
@@ -304,7 +309,7 @@ export const Navbar = () => {
               className="mt-12 pt-6 flex flex-col gap-2"
               style={{
                 borderTop: `1px solid ${borders.onDark.soft}`,
-                color: colors.text.secondary,
+                color: 'var(--blanco-60)',
               }}
             >
               <span
@@ -312,7 +317,7 @@ export const Navbar = () => {
                 style={{
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
-                  color: 'var(--piedra-media)',
+                  color: 'var(--blanco-60)',
                 }}
               >
                 hola@swaraya.ai
@@ -321,7 +326,7 @@ export const Navbar = () => {
                 className="text-xs"
                 style={{
                   letterSpacing: '0.04em',
-                  color: 'var(--piedra-media)',
+                  color: 'var(--blanco-60)',
                 }}
               >
                 Ciudad de México · LatAm + remoto
@@ -330,7 +335,7 @@ export const Navbar = () => {
                 className="text-xs"
                 style={{
                   letterSpacing: '0.04em',
-                  color: 'var(--piedra-media)',
+                  color: 'var(--blanco-60)',
                 }}
               >
                 Respuesta en 24 h hábiles

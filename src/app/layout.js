@@ -1,4 +1,7 @@
 import './globals.css';
+// Sistema v3.1 — fuente única de tokens. Va DESPUÉS de globals.css para
+// que su base (body, enlaces, foco) prevalezca sobre el preflight.
+import '../styles/tokens-v3.1.css';
 import ChatWidget from '@/components/ChatWidget';
 import BadgeRemover from '@/components/BadgeRemover';
 import FontLoadCheck from '@/components/FontLoadCheck';
@@ -71,13 +74,13 @@ export const metadata = {
       { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     other: [
-      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: 'var(--brote)' },
+      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#c8e824' }, // --brote
     ],
   },
 };
 
 export const viewport = {
-  themeColor: 'var(--carbon)',
+  themeColor: '#141414', // --carbon (los meta no resuelven variables CSS)
 };
 
 export default function RootLayout({ children }) {
@@ -95,15 +98,15 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap"
         />
-        {/* Inter (Google) — cuerpo / UI */}
+        {/* Inter (Google) — cuerpo / UI · v3.1: 400, 500 y 600 (solo cifras de dato) */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
         />
         {/* Newsreader (Google) — capa editorial (manifiesto, pull-quotes) */}
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap"
         />
       </head>
       <body>
