@@ -19,48 +19,29 @@
 
 import { forwardRef } from 'react';
 
-const SIZES = {
-  sm:      'clamp(1rem, 1vw + 0.75rem, 1.125rem)',    // 16–18px
-  md:      'clamp(1.25rem, 1.4vw + 0.8rem, 1.5rem)',  // 20–24px (default)
-  lg:      'clamp(1.5rem, 1.8vw + 1rem, 2rem)',       // 24–32px
-  display: 'clamp(2.5rem, 5vw, 4rem)',                // 40–64px
-};
-
+/**
+ * Wordmark v3.1 — "swaraya" + PÍXEL cuadrado lima (no el carácter ".").
+ *
+ *   <span class="wordmark">swaraya<span class="pixel" aria-hidden="true"></span></span>
+ *
+ * Tamaño único para header y footer (26px desktop · 22px móvil), definido
+ * en `.wordmark` de globals.css. El píxel siempre es --brote (#c8e824),
+ * sobre fondo blanco o negro; "swaraya" hereda el color del contexto.
+ * `size` se conserva solo por compatibilidad: no altera el tamaño.
+ */
 const Wordmark = forwardRef(function Wordmark(
   {
-    size = 'md',
+    size, // eslint-disable-line no-unused-vars
     as: Comp = 'span',
-    ariaLabel = 'swaraya',
     className = '',
     style,
     ...rest
   },
   ref,
 ) {
-  const fontSize = SIZES[size] ?? SIZES.md;
-
   return (
-    <Comp
-      ref={ref}
-      aria-label={ariaLabel}
-      className={className}
-      style={{
-        fontFamily:
-          "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
-        fontWeight: 500,
-        fontSize,
-        letterSpacing: '-0.03em',
-        lineHeight: 1,
-        textTransform: 'lowercase',
-        color: 'currentColor',
-        display: 'inline-flex',
-        alignItems: 'baseline',
-        ...style,
-      }}
-      {...rest}
-    >
-      <span aria-hidden="true">swaraya</span>
-      <span aria-hidden="true" style={{ color: 'var(--brote)' }}>.</span>
+    <Comp ref={ref} className={`wordmark ${className}`} style={style} {...rest}>
+      swaraya<span className="pixel" aria-hidden="true"></span>
     </Comp>
   );
 });

@@ -260,10 +260,10 @@ export const Footer = () => {
           style={{ borderTop: '1px solid var(--blanco-14)' }}
         >
           {/* Wordmark del footer — sistema unificado con el navbar.
-              Componente canónico <Wordmark />; el punto siempre es --brote,
+              Componente canónico <Wordmark /> (mismo tamaño que el header); el píxel siempre es --brote,
               swaraya hereda color del contexto (.invertido → blanco). */}
           <div className="mb-12 md:mb-16">
-            <Wordmark size="lg" data-testid="footer-wordmark" />
+            <Wordmark data-testid="footer-wordmark" />
           </div>
 
           {/* Grid de columnas — navegación */}

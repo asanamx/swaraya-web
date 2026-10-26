@@ -109,7 +109,7 @@ export async function GET() {
           <div
             style={{
               display: 'flex',
-              alignItems: 'baseline',
+              alignItems: 'flex-end',
               fontSize: 72,
               fontWeight: 500,
               letterSpacing: '-0.03em',
@@ -119,7 +119,8 @@ export async function GET() {
             }}
           >
             <span style={{ display: 'flex' }}>swaraya</span>
-            <span style={{ display: 'flex', color: BROTE }}>.</span>
+            {/* v3.1: píxel cuadrado lima (0.22em), no el carácter "." */}
+            <div style={{ display: 'flex', width: 16, height: 16, marginLeft: 2, marginBottom: 16, background: BROTE }} />
           </div>
           <div
             style={{

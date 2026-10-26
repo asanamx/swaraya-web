@@ -68,7 +68,11 @@ export function LogoWordmark({ tone, size = 22, className = '', style }) {
       }}
     >
       swaraya
-      <span aria-hidden="true" style={{ color: palette.dot }}>.</span>
+      {/* v3.1: píxel cuadrado lima, nunca el carácter "." */}
+      <span
+        aria-hidden="true"
+        style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--brote)' }}
+      />
     </span>
   );
 }
@@ -135,7 +139,7 @@ export default function Logo({
   return (
     <Link
       href={href}
-      aria-label="swaraya — inicio"
+      aria-label="swaraya"
       className={`wordmark-link inline-flex items-center gap-2 ${className}`}
       data-testid="logo"
     >

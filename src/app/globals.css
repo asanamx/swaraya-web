@@ -195,6 +195,33 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   WORDMARK · v3.1 — "swaraya" + píxel cuadrado lima
+   ─────────────────────────────────────────────────────────────
+   Mismo tamaño en header y footer: 22px móvil · 26px desktop.
+   ═══════════════════════════════════════════════════════════ */
+
+.wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: 22px;
+  line-height: 1;
+  color: currentColor;
+  text-transform: lowercase;
+}
+@media (min-width: 992px) { .wordmark { font-size: 26px; } }
+.wordmark .pixel {
+  display: inline-block;
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: 0.05em;
+  background: var(--brote);
+  border-radius: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
    FILAS DE ÍNDICE · v3.1
    ─────────────────────────────────────────────────────────────
    Cada fila lleva solo su línea SUPERIOR. La última, además, la

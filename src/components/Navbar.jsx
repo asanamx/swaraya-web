@@ -164,12 +164,12 @@ export const Navbar = () => {
 
       <div className="container-main relative">
         <div className="flex items-center justify-between h-[60px] lg:h-[72px]">
-          {/* Logo: swaraya. wordmark (canonical) */}
+          {/* Logo: wordmark "swaraya" + píxel (canónico) */}
           <Link
             href="/"
             className="wordmark-link relative z-50 inline-flex items-center h-full"
             data-testid="navbar-logo"
-            aria-label="swaraya — inicio"
+            aria-label="swaraya"
             style={{
               transition: 'color 420ms cubic-bezier(0.22, 1, 0.36, 1)',
               color: isMobileMenuOpen ? 'var(--blanco)' : navTextColor,
@@ -177,7 +177,7 @@ export const Navbar = () => {
               paddingRight: 6, /* espacio libre óptico */
             }}
           >
-            <Wordmark size="md" className="text-[22px] md:text-[24px] lg:text-[26px]" />
+            <Wordmark />
           </Link>
 
           {/* Desktop Nav */}

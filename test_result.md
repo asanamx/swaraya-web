@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Wordmark v3.1 — píxel cuadrado lima en lugar de '.', tamaño único 26/22px header+footer, aria-label='swaraya', favicons regenerados"
+    implemented: true
+    working: true
+    file: "src/components/Wordmark.jsx, src/app/globals.css (.wordmark), Navbar.jsx, Footer.jsx, Logo.jsx, api/og/route.js, public/favicon*, public/icon-*, public/apple-icon.png, scripts/make_favicons.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificado en navegador: 2 wordmarks (header y footer) a 26px en 1440 y 22px en 400, píxel 0.22em cuadrado (radio 0) rgb(200,232,36), sin carácter '.'; enlace del logo aria-label='swaraya'. OG usa el mismo píxel (alineado a línea base)."
   - task: "Sistema v3.1 — tokens-v3.1.css + 7 reglas globales (sombras, radios, foco, pesos, tinta 100/60, fondo blanco, sin crema/índigo)"
     implemented: true
     working: "NA"
