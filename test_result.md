@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Revisión final: lima restringido, secundarios, hairlines, alturas de botón, contenedor 1200, párrafos 590/820, quiebres, AA, reduced-motion"
+    implemented: true
+    working: true
+    file: "globals.css, Hero, Navbar, Footer, ChatWidget, IntelligenceShowcase, Method, LiveRow, NivelMockup, AgentConsole, ProductWindow, ResearchDomains, scripts/audit_page.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "scripts/audit_page.js a 1440/992/768/400: sin desbordes, gutter mín. 20px, 0 fallos AA, lima solo en wordmark/CTA hero/enviar/bloque de dato/último punto/mosaico. Reduced-motion: mosaico, franja, pestañas, consola y fila viva quietos."
   - task: "Contacto con degradado oklab + mosaico de tinta alrededor del formulario; footer #141414 en fila flexible"
     implemented: true
     working: true

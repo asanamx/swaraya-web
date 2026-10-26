@@ -151,18 +151,6 @@ export const Navbar = () => {
       }}
       data-testid="navbar"
     >
-      {/* Acento superior — siempre en el DOM, opacity-fade para crossfade suave */}
-      <div
-        aria-hidden
-        className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(200, 232, 36, 0.35) 50%, transparent 100%)',
-          opacity: !onDarkHero && isScrolled && !isMobileMenuOpen ? 1 : 0,
-          transition: 'opacity 420ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-      />
-
       <div className="container-main relative">
         <div className="flex items-center justify-between h-[60px] lg:h-[72px]">
           {/* Logo: wordmark "swaraya" + píxel (canónico) */}
@@ -212,11 +200,12 @@ export const Navbar = () => {
                       background: 'var(--blanco)',
                       border: '1px solid var(--grafito)',
                       borderRadius: 'var(--r-md)',
-                      padding: '7px 16px',
-                      transition: 'border-color 240ms ease',
+                      height: 36,
+                      padding: '0 16px',
+                      transition: 'background-color 240ms ease',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--tinta)')}
-                    onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--grafito)')}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--niebla)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--blanco)')}
                     data-testid={`nav-link-${link.name.toLowerCase()}`}
                   >
                     {link.name}
@@ -300,11 +289,11 @@ export const Navbar = () => {
             ))}
             <button
               onClick={() => scrollToSection('#contacto')}
-              className="btn mt-10 inline-flex items-center justify-center text-sm font-medium tracking-wide rounded-md self-start"
+              className="btn mt-10 inline-flex items-center justify-center text-sm font-medium tracking-wide rounded-md self-start h-[42px]"
               style={{
                 background: colors.indigo.onDark,
                 color: 'var(--sobre-brote)',
-                padding: '14px 26px',
+                padding: '0 26px',
                 fontFamily: "'Inter', sans-serif",
               }}
             >

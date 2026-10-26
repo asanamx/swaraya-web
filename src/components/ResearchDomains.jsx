@@ -100,7 +100,7 @@ export const ResearchDomains = () => {
                         fontSize: 'clamp(1.5rem, 2.4vw, 1.875rem)',
                         lineHeight: 1,
                         letterSpacing: '-0.03em',
-                        color: 'var(--tinta-10)',
+                        color: 'var(--texto-apoyo)',
                         minWidth: 44,
                       }}
                     >

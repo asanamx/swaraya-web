@@ -224,7 +224,7 @@ export const Footer = () => {
 
                   <button
                     type="submit"
-                    className="btn w-full mt-2 py-3.5 px-6 rounded-md text-[0.8125rem] font-medium tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
+                    className="btn w-full mt-2 h-[42px] lg:h-[51px] px-6 rounded-md text-[0.8125rem] font-medium tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
                     style={{
                       background: 'var(--brote)',             /* único lima de la sección */
                       color: 'var(--sobre-brote)',
@@ -285,7 +285,7 @@ export const Footer = () => {
               >
                 Manifiesto
               </h4>
-              <p
+              <p className="parrafo-seccion"
                 style={{
                   fontSize: '0.875rem',
                   lineHeight: 1.6,
@@ -466,7 +466,7 @@ export const Footer = () => {
                           }}
                         >
                           {it.name}
-                          <span aria-hidden="true" style={{ color: 'var(--brote)' }}>.</span>
+                          <span aria-hidden="true" style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--blanco-60)' }} />
                         </span>
                       )}
                     </a>

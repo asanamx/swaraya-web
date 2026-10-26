@@ -62,7 +62,7 @@ const Initiatives = () => {
               además de venderlo
             </span>
           </h2>
-          <p className="body-large">
+          <p className="body-large parrafo-seccion">
             Operamos nuestras propias plataformas. No asesoramos sobre
             problemas que no hemos tenido: los tenemos todos los meses, con
             usuarios y facturación de por medio.

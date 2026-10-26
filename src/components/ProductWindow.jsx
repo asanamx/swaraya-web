@@ -140,9 +140,9 @@ const PanelResumen = () => (
     </div>
     <div className="min-h-0 overflow-hidden">
       <Titulo>Actividad reciente</Titulo>
-      <ul className="mt-1">
+      <ul className="mt-1 filas-indice">
         {ACTIVITY.map((a) => (
-          <li key={a.when + a.text} className="flex items-center gap-4" style={{ height: 44, borderBottom: '1px solid var(--borde-alfa)' }}>
+          <li key={a.when + a.text} className="flex items-center gap-4" style={{ height: 44 }}>
             <Dato className="shrink-0" style={{ width: 76, color: 'var(--tinta-60)' }}>{a.when}</Dato>
             <span className="flex-1 truncate">{a.text}</span>
             <Dato className="shrink-0 text-right" style={{ width: 48 }}>{a.value}</Dato>
@@ -159,9 +159,9 @@ const PanelBandeja = () => (
       <Titulo>Casos pendientes de decisión</Titulo>
       <Dato style={{ color: 'var(--tinta-60)' }}>5 casos</Dato>
     </div>
-    <ul>
+    <ul className="filas-indice">
       {CASES.map((c) => (
-        <li key={c.code} className="flex items-center gap-3" style={{ minHeight: 44, padding: '8px 0', borderBottom: '1px solid var(--borde-alfa)' }}>
+        <li key={c.code} className="flex items-center gap-3" style={{ minHeight: 44, padding: '8px 0' }}>
           <Dato className="shrink-0" style={{ width: 44, fontWeight: 500 }}>{c.code}</Dato>
           <span className="flex-1 min-w-0 truncate">{c.text}</span>
           <Dato className="shrink-0 hidden md:inline whitespace-nowrap" style={{ width: 72, color: 'var(--tinta-60)' }}>{c.rule}</Dato>
@@ -184,9 +184,9 @@ const PanelReglas = () => (
       <span className="flex-1"><Titulo>Regla</Titulo></span>
       <span className="text-right" style={{ width: 64 }}><Titulo>Prioridad</Titulo></span>
     </div>
-    <ul>
+    <ul className="filas-indice">
       {RULES.map((r) => (
-        <li key={r.code} className="fila flex items-center gap-4" style={{ minHeight: 44, padding: '8px 0', borderBottom: '1px solid var(--borde-alfa)' }}>
+        <li key={r.code} className="fila flex items-center gap-4" style={{ minHeight: 44, padding: '8px 0' }}>
           <Dato className="shrink-0" style={{ width: 72, fontWeight: 500 }}>{r.code}</Dato>
           <span className="flex-1 min-w-0">{r.text}</span>
           <Dato className="shrink-0 text-right" style={{ width: 64 }}>{r.prio}</Dato>
@@ -332,7 +332,7 @@ export default function ProductWindow({ className = '', style, ...rest }) {
                   fontWeight: on ? 500 : 400,
                 };
                 const pixel = on ? (
-                  <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--brote)', display: 'inline-block', flexShrink: 0 }} />
+                  <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--tinta)', display: 'inline-block', flexShrink: 0 }} />
                 ) : (
                   <span aria-hidden="true" style={{ width: 5, height: 5, display: 'inline-block', flexShrink: 0 }} />
                 );

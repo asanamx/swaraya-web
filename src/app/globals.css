@@ -448,11 +448,28 @@ body {
 }
 
 /* Layout helpers */
-.container-main { max-width: 1320px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-@media (min-width: 640px)  { .container-main { padding-left: 24px; padding-right: 24px; } }
-@media (min-width: 768px)  { .container-main { padding-left: 40px; padding-right: 40px; } }
-@media (min-width: 1024px) { .container-main { padding-left: 64px; padding-right: 64px; } }
-@media (min-width: 1280px) { .container-main { padding-left: 80px; padding-right: 80px; } }
+/* v3.1: contenedor de 1200px de contenido; gutter mínimo 16px (20px base). */
+.container-main {
+  --pad-x: 20px;
+  max-width: calc(1200px + 2 * var(--pad-x));
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+@media (min-width: 640px)  { .container-main { --pad-x: 24px; } }
+@media (min-width: 768px)  { .container-main { --pad-x: 40px; } }
+
+/* Filas de índice: solo línea superior; la última también inferior.
+   Nunca dos líneas pegadas. */
+.filas-indice > * { border-top: 1px solid var(--borde-alfa); border-bottom: 0; }
+.filas-indice > :last-child { border-bottom: 1px solid var(--borde-alfa); }
+
+/* Párrafos de sección: 590px máx. (el del hero, 820px). */
+.parrafo-seccion { max-width: 590px; }
+main section p:not([data-testid="hero-subhead"]) { max-width: 590px; }
+main section [data-testid="hero-subhead"] { max-width: 820px; }
+main section .prose p,
+main section .prose-legal p { max-width: none; }
 
 .section-padding {
   padding-top: clamp(80px, 12vw, 160px);

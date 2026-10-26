@@ -57,7 +57,7 @@ export const Hero = () => {
             data-testid="hero-eyebrow"
             data-mosaic-avoid
           >
-            <span style={{ width: 28, height: 1, background: 'var(--brote)', opacity: 0.6 }} />
+            <span aria-hidden="true" style={{ width: 28, height: 1, background: 'var(--grafito)' }} />
             Agencia de Inteligencia Aplicada
           </div>
 
@@ -109,7 +109,7 @@ export const Hero = () => {
 
           {/* Subhead */}
           <p
-            className="mt-10 md:mt-12 max-w-[60ch]"
+            className="mt-10 md:mt-12 max-w-[820px]"
             style={{
               fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
               lineHeight: 1.55,
@@ -142,8 +142,8 @@ export const Hero = () => {
               data-mosaic-avoid
               className="btn inline-flex items-center justify-center gap-3 rounded-md transition-all duration-300"
               style={{
-                minHeight: 44,
-                padding: '16px 32px',
+                height: 48,
+                padding: '0 28px',
                 background: 'var(--brote)',
                 color: 'var(--tinta)',                     /* tinta oscura sobre miel · ≈7.8:1 ✓ */
                 fontFamily: "'Inter', sans-serif",
@@ -169,8 +169,8 @@ export const Hero = () => {
               data-mosaic-avoid
               className="btn inline-flex items-center justify-center rounded-md transition-all duration-300"
               style={{
-                minHeight: 44,
-                padding: '16px 32px',
+                height: 48,
+                padding: '0 28px',
                 background: 'var(--blanco)',
                 color: 'var(--tinta)',
                 fontFamily: "'Inter', sans-serif",
@@ -180,10 +180,10 @@ export const Hero = () => {
                 border: '1px solid var(--grafito)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--tinta)';
+                e.currentTarget.style.background = 'var(--niebla)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--grafito)';
+                e.currentTarget.style.background = 'var(--blanco)';
               }}
               data-testid="hero-cta-secondary"
             >

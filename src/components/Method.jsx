@@ -177,14 +177,13 @@ export const Method = () => {
                 y1="12"
                 x2={1000 * (reducedMotion ? 1 : progress)}
                 y2="12"
-                stroke="var(--brote)"
+                stroke="var(--tinta)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
               {!reducedMotion && progress > 0 && progress < 1 && (
                 <g style={{ transform: `translateX(${1000 * progress}px)` }}>
-                  <circle cx="0" cy="12" r="8" fill="var(--brote)" opacity="0.25" />
-                  <circle cx="0" cy="12" r="4" fill="var(--brote)" />
+                  <rect x="-4" y="8" width="8" height="8" fill="var(--tinta)" />
                 </g>
               )}
             </svg>
@@ -225,7 +224,7 @@ export const Method = () => {
                         top: 59,
                         width: 8,
                         height: 8,
-                        background: isActive ? 'var(--brote)' : 'var(--niebla)',
+                        background: isActive ? 'var(--tinta)' : 'var(--blanco)',
                         border: isActive ? 'none' : '1px solid var(--borde-alfa)',
                       }}
                     />
@@ -296,7 +295,7 @@ export const Method = () => {
                     style={{
                       width: 8,
                       height: 8,
-                      background: 'var(--brote)',
+                      background: 'var(--tinta)',
                     }}
                   />
                   {index < steps.length - 1 && (
@@ -339,7 +338,7 @@ export const Method = () => {
 
         {/* Cierre — frase suelta centrada */}
         <p
-          className="mt-16 md:mt-20 lg:mt-24 max-w-[54ch] mx-auto text-center"
+          className="mt-16 md:mt-20 lg:mt-24 max-w-[54ch] mx-auto text-center parrafo-seccion"
           style={{
             fontFamily: "'Cabinet Grotesk', sans-serif",
             fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)',

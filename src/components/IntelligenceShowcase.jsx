@@ -106,8 +106,6 @@ const AgentCard = ({ agent }) => (
       <StatusBadge estado={agent.estado} />
     </div>
 
-    {/* Hover line accent — consistente con ResearchDomains */}
-    <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[color:var(--borde)] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
   </article>
 );
 
@@ -147,7 +145,7 @@ const CtaCard = ({ agent, className = '' }) => (
     </h3>
 
     {/* Problema + Resultado unidos en un solo párrafo continuo */}
-    <p className="text-[0.875rem] leading-[1.7] mb-4" style={{ color: 'var(--blanco)' }}>
+    <p className="text-[0.875rem] leading-[1.7] mb-4 parrafo-seccion" style={{ color: 'var(--blanco)' }}>
       <span style={{ color: 'var(--blanco-60)' }}>{agent.problema}</span>{' '}
       {agent.resultado}
     </p>
@@ -156,7 +154,7 @@ const CtaCard = ({ agent, className = '' }) => (
         del cuerpo (400) sin recurrir al lima como color de letra. */}
     {agent.cierre ? (
       <p
-        className="text-[0.875rem] leading-[1.55] mb-8"
+        className="text-[0.875rem] leading-[1.55] mb-8 parrafo-seccion"
         style={{
           color: 'var(--texto)',
           fontFamily: "'Cabinet Grotesk', sans-serif",
@@ -179,8 +177,8 @@ const CtaCard = ({ agent, className = '' }) => (
       <span
         className="self-start inline-flex items-center gap-2 px-3 py-1 rounded-sm text-[0.6875rem] uppercase"
         style={{
-          background: 'rgba(200, 232, 36, 0.10)',
-          border: '1px solid rgba(200, 232, 36, 0.35)',
+          background: 'var(--blanco-05)',
+          border: '1px solid var(--blanco-14)',
           color: 'var(--texto)',
           fontFamily: "'Inter', sans-serif",
           fontWeight: 500,
@@ -190,7 +188,7 @@ const CtaCard = ({ agent, className = '' }) => (
         <span
           aria-hidden="true"
           className="inline-block rounded-none"
-          style={{ width: 6, height: 6, background: 'var(--brote)' }}
+          style={{ width: 6, height: 6, background: 'var(--blanco)' }}
         />
         {agent.disciplina && 'Tu disciplina'}
       </span>
@@ -233,7 +231,7 @@ const IntelligenceShowcase = () => {
           <h2 className="heading-xl mb-5" data-testid="showcase-headline">
             Cuatro formas de empezar
           </h2>
-          <p className="body-large" data-testid="showcase-subtext">
+          <p className="body-large parrafo-seccion" data-testid="showcase-subtext">
             Cada una es una plantilla probada que se reconfigura con tu
             criterio. Implementamos un proceso a la vez, con medición antes y
             después.

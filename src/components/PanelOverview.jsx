@@ -58,7 +58,7 @@ export const PanelOverview = () => {
               ver y mandar
             </span>
           </h2>
-          <p className="body-large" data-testid="panel-subtext">
+          <p className="body-large parrafo-seccion" data-testid="panel-subtext">
             No entregamos flujos técnicos que solo nosotros entendemos.
             Entregamos un panel donde tu equipo ve qué pasó, aprueba lo dudoso
             y cambia las reglas cuando cambia el negocio.

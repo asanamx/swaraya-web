@@ -27,7 +27,7 @@ const Mensaje = ({ m, encendido }) => {
   if (m.tipo === 'evento') {
     return (
       <div className="flex items-center gap-2.5" style={{ minHeight: 32, fontSize: 12, color: encendido ? 'var(--tinta)' : 'var(--tinta-60)', fontWeight: encendido ? 500 : 400 }}>
-        <span aria-hidden="true" style={{ width: 8, height: 8, flexShrink: 0, background: encendido ? 'var(--brote)' : 'var(--tinta-60)' }} />
+        <span aria-hidden="true" style={{ width: 8, height: 8, flexShrink: 0, background: encendido ? 'var(--tinta)' : 'var(--tinta-60)' }} />
         <span className="dato">{m.texto}</span>
       </div>
     );

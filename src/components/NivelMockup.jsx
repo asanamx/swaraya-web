@@ -10,7 +10,7 @@ import Estado from './Estado';
 
 const Panel = ({ titulo, extra, children }) => (
   <div className="rounded-xl overflow-hidden" style={{ background: 'var(--blanco)', border: '1px solid var(--grafito)' }}>
-    <div className="flex items-center justify-between gap-3" style={{ height: 44, padding: '0 16px', borderBottom: '1px solid var(--grafito)' }}>
+    <div className="flex items-center justify-between gap-3" style={{ height: 44, padding: '0 16px' }}>
       <span className="truncate" style={{ fontWeight: 500 }}>{titulo}</span>
       {extra}
     </div>
@@ -19,7 +19,7 @@ const Panel = ({ titulo, extra, children }) => (
 );
 
 const Fila = ({ children, className = '', style }) => (
-  <div className={`flex items-center gap-3 ${className}`} style={{ minHeight: 44, padding: '0 16px', borderBottom: '1px solid var(--borde-alfa)', ...style }}>
+  <div className={`flex items-center gap-3 ${className}`} style={{ minHeight: 44, padding: '0 16px', borderTop: '1px solid var(--borde-alfa)', ...style }}>
     {children}
   </div>
 );
@@ -87,13 +87,13 @@ const Decide = () => (
         style={{ background: r.elegido ? 'var(--superficie)' : 'transparent', fontWeight: r.elegido ? 500 : 400, color: r.elegido ? 'var(--tinta)' : 'var(--texto-apoyo)' }}
       >
         {r.elegido && <span aria-hidden="true" className="absolute left-0 top-0 bottom-0" style={{ width: 2, background: 'var(--tinta)' }} />}
-        <span aria-hidden="true" style={{ width: 6, height: 6, flexShrink: 0, background: r.elegido ? 'var(--brote)' : 'transparent' }} />
+        <span aria-hidden="true" style={{ width: 6, height: 6, flexShrink: 0, background: r.elegido ? 'var(--tinta)' : 'transparent' }} />
         <span className="dato flex-1">{r.rango}</span>
         <span className="dato text-right">{r.valor}</span>
         {r.elegido && <span className="sr-only">(rango elegido)</span>}
       </Fila>
     ))}
-    <Fila style={{ borderBottom: 0 }}>
+    <Fila>
       <Encabezado style={{ width: 64 }}>Escala</Encabezado>
       <span className="flex-1" style={{ color: 'var(--texto-apoyo)' }}>A gerencia comercial si supera el 6%</span>
     </Fila>
@@ -117,7 +117,7 @@ const Habla = () => (
         <Encabezado style={{ width: 92 }}>Formato</Encabezado>
         <span className="flex-1">Máximo 3 párrafos · precio con cifra completa</span>
       </Fila>
-      <Fila style={{ borderBottom: 0 }}>
+      <Fila>
         <Encabezado style={{ width: 92 }}>Calibración</Encabezado>
         <span className="flex-1"><span className="dato">42</span> respuestas aprobadas por tu equipo</span>
       </Fila>

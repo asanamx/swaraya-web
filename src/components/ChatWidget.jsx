@@ -76,7 +76,7 @@ const ChatWidget = () => {
       {/* Chat Button — FAB con ícono de marca "s" */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-lg bg-brote text-tinta flex items-center justify-center transition-all duration-300 hover:scale-110 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-lg bg-tinta text-blanco flex items-center justify-center transition-all duration-300 hover:bg-[color:var(--sobre-brote-hover)] ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
         aria-label="Abrir chat con swaraya"
         data-testid="chat-open-button"
       >
@@ -88,13 +88,13 @@ const ChatWidget = () => {
             fontSize: 22,
             lineHeight: 1,
             letterSpacing: '-0.04em',
-            color: 'var(--sobre-brote)',
+            color: 'var(--blanco)',
             display: 'inline-flex',
             alignItems: 'baseline',
           }}
         >
           s
-          <span style={{ color: 'var(--sobre-brote)' }}>.</span>
+          <span aria-hidden="true" style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--brote)' }} />
         </span>
       </button>
 
@@ -110,7 +110,7 @@ const ChatWidget = () => {
           {/* Header */}
           <div className="px-5 py-4 bg-gradient-to-r from-tinta to-tinta border-b border-[color:var(--blanco-14)] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-brote flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[color:var(--blanco-14)] flex items-center justify-center">
                 <Bot className="w-5 h-5 text-tinta" />
               </div>
               <div>
@@ -139,7 +139,7 @@ const ChatWidget = () => {
                 <div className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center ${
                   msg.role === 'user' 
                     ? 'bg-[rgba(255,255,255,0.08)]' 
-                    : 'bg-brote/20'
+                    : 'bg-[color:var(--blanco-14)]'
                 }`}>
                   {msg.role === 'user' 
                     ? <User className="w-3.5 h-3.5 text-[color:var(--blanco-60)]" />
@@ -150,7 +150,7 @@ const ChatWidget = () => {
                 {/* Message Bubble */}
                 <div className={`max-w-[75%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
                   msg.role === 'user'
-                    ? 'bg-brote text-tinta rounded-tr-sm'
+                    ? 'bg-blanco text-tinta rounded-tr-sm'
                     : 'bg-[rgba(255,255,255,0.05)] text-blanco rounded-tl-sm'
                 }`}>
                   {msg.content}
@@ -161,7 +161,7 @@ const ChatWidget = () => {
             {/* Loading indicator */}
             {isLoading && (
               <div className="flex gap-3">
-                <div className="w-7 h-7 rounded-full bg-brote/20 flex items-center justify-center">
+                <div className="w-7 h-7 rounded-full bg-[color:var(--blanco-14)] flex items-center justify-center">
                   <Bot className="w-3.5 h-3.5 text-blanco" />
                 </div>
                 <div className="px-4 py-3 rounded-xl rounded-tl-sm bg-[rgba(255,255,255,0.05)]">
@@ -187,13 +187,13 @@ const ChatWidget = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Escribe tu mensaje..."
                 disabled={isLoading}
-                className="flex-1 px-4 py-3 bg-[rgba(255,255,255,0.04)] border border-[color:var(--blanco-14)] rounded-md text-sm text-blanco placeholder:text-[color:var(--blanco-60)] focus:border-brote/50 transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[rgba(255,255,255,0.04)] border border-[color:var(--blanco-14)] rounded-md text-sm text-blanco placeholder:text-[color:var(--blanco-60)] focus:border-blanco transition-colors disabled:opacity-50"
                 data-testid="chat-input"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="w-11 h-11 rounded-md bg-brote text-tinta flex items-center justify-center transition-all hover:bg-brote-alto disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-11 h-11 rounded-md bg-blanco text-tinta flex items-center justify-center transition-all hover:bg-niebla disabled:opacity-50 disabled:cursor-not-allowed"
                 data-testid="chat-send-button"
               >
                 {isLoading ? (
