@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Franja de clientes bajo el hero (ClientStrip) — carrusel infinito + tira de píxeles"
+    implemented: true
+    working: true
+    file: "src/components/ClientStrip.jsx, src/app/page.js, src/app/globals.css (.franja-loop)"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Mitades de la lista idénticas (1725.09px c/u) → -50% sin salto; 38s lineal; franja 150px vs 707px de la siguiente sección. Reduced-motion la detiene."
   - task: "Ventana del producto en el hero (ProductWindow) — 4 pestañas, alto fijo, densidad de producto"
     implemented: true
     working: true

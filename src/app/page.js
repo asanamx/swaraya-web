@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import ClientStrip from '@/components/ClientStrip';
 import Positioning from '@/components/Positioning';
 import ResearchDomains from '@/components/ResearchDomains';
 import Method from '@/components/Method';
@@ -18,6 +19,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <ClientStrip />
         <Positioning />
         <ResearchDomains />
         <IntelligenceShowcase />

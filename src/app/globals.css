@@ -222,6 +222,23 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   FRANJA DE CLIENTES · carrusel infinito sin saltos
+   Lista duplicada; cada mitad mide lo mismo → -50% cae exacto.
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes franja-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.franja-loop {
+  animation: franja-loop 38s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .franja-loop { animation: none; transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
    FILAS DE ÍNDICE · v3.1
    ─────────────────────────────────────────────────────────────
    Cada fila lleva solo su línea SUPERIOR. La última, además, la
