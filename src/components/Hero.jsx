@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import LiveRow from './LiveRow';
 import HeroMosaic from './HeroMosaic';
+import ProductWindow from './ProductWindow';
 
 export const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -204,12 +205,10 @@ export const Hero = () => {
             <LiveRow label="Agentes en producción" onDark={false} dotCount={6} />
           </div>
 
-          {/* Espacio reservado para la ventana del producto (prompt 4).
-              Vacío, sin borde ni texto; fondo blanco para quedar limpio sobre
-              el mosaico, que lo rodea y corre ~40px por detrás de sus orillas. */}
-          <div
-            className="relative w-full mx-auto"
-            style={{ marginTop: 56, maxWidth: 1200, height: 600, background: 'var(--blanco)', zIndex: 1 }}
+          {/* Ventana del producto — encima del mosaico, limpia; el mosaico
+              la rodea y corre ~40px por detrás de sus orillas. */}
+          <ProductWindow
+            style={{ marginTop: 56, zIndex: 1 }}
             data-mosaic-window
             data-testid="hero-product-window"
           />

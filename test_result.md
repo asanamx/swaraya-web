@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Ventana del producto en el hero (ProductWindow) — 4 pestañas, alto fijo, densidad de producto"
+    implemented: true
+    working: true
+    file: "src/components/ProductWindow.jsx, src/components/Hero.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Alto 600px fijo en las 4 pestañas (560 en móvil). Lima por pestaña en área principal: Resumen 1, Bandeja 0, Reglas 0, Desempeño 1. Rotación 6s verificada; se detiene en hover y con reduced-motion."
   - task: "Hero blanco con mosaico de píxeles en canvas (HeroMosaic) + espacio reservado de ventana 600px + menú en modo claro"
     implemented: true
     working: true
