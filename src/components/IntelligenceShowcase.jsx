@@ -11,74 +11,25 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { agents } from '@/data/agents';
+import Estado from './Estado';
+import AgentConsole from './AgentConsole';
 
 // ─────────────────────────────────────────────────────────────
-// BADGE DE ESTADO — etiqueta 4px con punto cuadrado (píxel) por estado
-// v3.0: produccion (verde brote) · desarrollo (hollow gris) ·
-//        disponible (neutro tinta sólido, distinto de brote y gris)
+// ESTADO — una palabra + píxel: ok (jade) · pendiente (pizarra)
 // ─────────────────────────────────────────────────────────────
 const STATUS = {
-  produccion: {
-    label: 'En producción',
-    dotColor: 'var(--brote)',
-    dotSolid: true,
-    textColor: 'var(--texto)',
-    bg: 'var(--superficie)',
-    ring: 'var(--borde)',
-  },
-  desarrollo: {
-    label: 'En desarrollo',
-    dotColor: 'var(--texto-apoyo)',
-    dotSolid: false,
-    textColor: 'var(--texto-apoyo)',
-    bg: 'var(--superficie)',
-    ring: 'var(--borde-alfa)',
-  },
-  disponible: {
-    label: 'Disponible',
-    dotColor: 'var(--texto)',
-    dotSolid: true,
-    textColor: 'var(--texto)',
-    bg: 'var(--superficie)',
-    ring: 'var(--borde)',
-  },
-  // Compatibilidad con datos legacy — mapea al mismo look que 'desarrollo'
-  proximo: {
-    label: 'Próximamente',
-    dotColor: 'var(--texto-apoyo)',
-    dotSolid: false,
-    textColor: 'var(--texto-apoyo)',
-    bg: 'var(--superficie)',
-    ring: 'var(--borde-alfa)',
-  },
+  produccion: { label: 'En producción', tono: 'ok' },
+  desarrollo: { label: 'En desarrollo', tono: 'pendiente' },
+  disponible: { label: 'Disponible', tono: 'ok' },
+  proximo: { label: 'Próximamente', tono: 'pendiente' },
 };
 
 const StatusBadge = ({ estado }) => {
   const s = STATUS[estado] ?? STATUS.proximo;
   return (
-    <span
-      className="self-start inline-flex items-center gap-2 px-3 py-1 text-[0.6875rem] tracking-wider uppercase rounded-sm"
-      style={{
-        background: s.bg,
-        color: s.textColor,
-        border: `1px solid ${s.ring}`,
-        fontFamily: "'Inter', sans-serif",
-        fontWeight: 500,
-        letterSpacing: '0.08em',
-      }}
-    >
-      <span
-        aria-hidden="true"
-        className="inline-block rounded-none"
-        style={{
-          width: 6,
-          height: 6,
-          background: s.dotSolid ? s.dotColor : 'transparent',
-          border: s.dotSolid ? 'none' : `1.5px solid ${s.dotColor}`,
-        }}
-      />
+    <Estado tono={s.tono} mayus className="self-start">
       {s.label}
-    </span>
+    </Estado>
   );
 };
 
@@ -306,6 +257,9 @@ const IntelligenceShowcase = () => {
             ),
           )}
         </div>
+
+        {/* Consola: la conversación del agente elegido se escribe sola */}
+        <AgentConsole agents={agents.filter((a) => !a.ctaCard)} />
       </div>
     </section>
   );

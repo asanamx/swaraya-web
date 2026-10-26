@@ -48,6 +48,31 @@ const steps = [
 
 const STEP_COUNT = steps.length;
 
+// Mini hoja de documento: el entregable de la fase (tarjeta blanca, título y
+// 3 líneas grises). Escala de producto: 13px.
+const HojaEntregable = ({ texto, className = '' }) => (
+  <div
+    className={`rounded-xl ${className}`}
+    style={{ background: 'var(--blanco)', border: '1px solid var(--grafito)', padding: '12px 14px 14px' }}
+  >
+    <div
+      className="flex items-center gap-1.5"
+      style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--texto-apoyo)' }}
+    >
+      <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--tinta)', display: 'inline-block' }} />
+      Entregable:
+    </div>
+    <p className="m-0 mt-2" style={{ fontSize: 13, lineHeight: 1.4, fontWeight: 500, color: 'var(--texto)' }}>
+      {texto}
+    </p>
+    <div aria-hidden="true" className="mt-3 flex flex-col gap-1.5">
+      {['100%', '86%', '58%'].map((w) => (
+        <span key={w} style={{ display: 'block', height: 4, width: w, background: 'var(--tinta-10)' }} />
+      ))}
+    </div>
+  </div>
+);
+
 export const Method = () => {
   const [headerRef, headerVisible] = useScrollReveal({ threshold: 0.2 });
   const [timelineRef, timelineVisible] = useScrollReveal({ threshold: 0.1 });
@@ -231,16 +256,7 @@ export const Method = () => {
                       >
                         {step.description}
                       </p>
-                      <p
-                        className="mt-4 text-[0.75rem] leading-[1.55] max-w-[210px] mx-auto"
-                        style={{
-                          fontFamily: "'Cabinet Grotesk', sans-serif",
-                          color: 'var(--texto)',
-                          fontWeight: 500,
-                        }}
-                      >
-                        Entregable: {step.entregable}
-                      </p>
+                      <HojaEntregable texto={step.entregable} className="mt-5 max-w-[220px] mx-auto text-left" />
                     </div>
                   </div>
                 );
@@ -314,16 +330,7 @@ export const Method = () => {
                   >
                     {step.description}
                   </p>
-                  <p
-                    className="mt-3 text-[0.75rem] leading-[1.55]"
-                    style={{
-                      fontFamily: "'Cabinet Grotesk', sans-serif",
-                      color: 'var(--texto)',
-                      fontWeight: 500,
-                    }}
-                  >
-                    Entregable: {step.entregable}
-                  </p>
+                  <HojaEntregable texto={step.entregable} className="mt-4 max-w-[320px]" />
                 </div>
               </div>
             ))}

@@ -3,6 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { initiatives } from '@/data/initiatives';
 import useScrollReveal from '../hooks/useScrollReveal';
+import Estado from './Estado';
 
 /**
  * INITIATIVES · vitrina de plataformas/productos operados por swaraya.
@@ -17,39 +18,22 @@ import useScrollReveal from '../hooks/useScrollReveal';
  */
 
 const STATUS = {
-  operativa:  { label: 'Operativa',      color: 'var(--texto)',        fg: 'var(--texto)',        bg: 'var(--superficie)', ring: 'var(--borde)',      solid: true  },
-  desarrollo: { label: 'En desarrollo',  color: 'var(--texto-apoyo)',  fg: 'var(--texto-apoyo)',  bg: 'var(--superficie)', ring: 'var(--borde-alfa)', solid: false },
-  proximo:    { label: 'Próximamente',   color: 'var(--texto-apoyo)',  fg: 'var(--texto-apoyo)',  bg: 'var(--superficie)', ring: 'var(--borde-alfa)', solid: false },
+  operativa:  { label: 'Operativa',     tono: 'ok' },
+  desarrollo: { label: 'En desarrollo', tono: 'pendiente' },
+  proximo:    { label: 'Próximamente',  tono: 'pendiente' },
 };
 
 const StatusBadge = ({ status }) => {
   const s = STATUS[status] ?? STATUS.proximo;
-  return (
-    <span
-      className="inline-flex items-center gap-2 px-3 py-1 rounded-sm text-[0.6875rem]"
-      style={{
-        background: s.bg,
-        color: s.fg,
-        border: `1px solid ${s.ring}`,
-        fontFamily: "'Inter', sans-serif",
-        fontWeight: 500,
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
-      }}
-    >
-      <span
-        aria-hidden="true"
-        className="inline-block rounded-none"
-        style={{
-          width: 6,
-          height: 6,
-          background: s.solid ? s.color : 'transparent',
-          border: s.solid ? 'none' : `1.5px solid ${s.color}`,
-        }}
-      />
-      {s.label}
-    </span>
-  );
+  return <Estado tono={s.tono} mayus>{s.label}</Estado>;
+};
+
+// Tinte de fondo + color fuerte por iniciativa (píxel del wordmark y anillo hover)
+const TINTES = {
+  atika:       { tinte: '#e6f0ec', fuerte: '#1e6a52' }, // jade
+  constructos: { tinte: '#e8ecf1', fuerte: '#4a5a6e' }, // pizarra
+  stratika:    { tinte: '#e9ebf6', fuerte: '#3b4a8c' }, // índigo
+  blynx:       { tinte: '#f6eedf', fuerte: '#85540f' }, // ocre
 };
 
 const Initiatives = () => {
@@ -64,15 +48,6 @@ const Initiatives = () => {
       className="section-padding bg-blanco relative overflow-hidden"
       data-testid="initiatives-section"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(45% 40% at 20% 60%, rgba(200, 232, 36,0.06) 0%, transparent 70%)',
-        }}
-      />
-
       <div className="container-main relative z-10">
         <div
           ref={headerRef}
@@ -104,17 +79,19 @@ const Initiatives = () => {
               href={it.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="tarjeta relative bg-[color:var(--niebla)] p-7 md:p-8 lg:p-10 group transition-all duration-300 flex flex-col"
+              className="tarjeta relative p-7 md:p-8 lg:p-10 group transition-colors duration-300 flex flex-col"
+              style={{
+                background: (TINTES[it.id] ?? {}).tinte ?? 'var(--niebla)',
+                '--fuerte': (TINTES[it.id] ?? {}).fuerte ?? 'var(--tinta)',
+              }}
               data-testid={`initiative-${it.id}`}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.background = 'var(--blanco)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.background = 'var(--niebla)';
-              }}
             >
+              {/* Anillo de 1px: transparente → color fuerte en hover */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none border border-transparent transition-colors duration-300 group-hover:border-[color:var(--fuerte)]"
+                style={{ borderRadius: 'inherit' }}
+              />
               <div className="flex items-start justify-between mb-6">
                 <StatusBadge status={it.status} />
                 <ArrowUpRight
@@ -136,7 +113,10 @@ const Initiatives = () => {
                 }}
               >
                 {it.name}
-                <span aria-hidden="true" style={{ color: 'var(--brote)' }}>.</span>
+                <span
+                  aria-hidden="true"
+                  style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--fuerte)' }}
+                />
               </h3>
 
               <span
@@ -164,7 +144,6 @@ const Initiatives = () => {
                 {it.description}
               </p>
 
-              <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[color:var(--borde)] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             </a>
           ))}
         </div>

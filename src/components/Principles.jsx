@@ -40,16 +40,6 @@ export const Principles = () => {
       style={{ background: 'var(--blanco)' }}
       data-testid="principles-section"
     >
-      {/* Glow indigo suave — único elemento decorativo (brief 2) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(50% 45% at 78% 40%, rgba(200, 232, 36,0.08) 0%, transparent 70%)',
-        }}
-      />
-
       <div className="container-main relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 md:gap-14 lg:gap-20 items-start">
           {/* Headline · 40% */}

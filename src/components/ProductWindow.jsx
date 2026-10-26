@@ -15,6 +15,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import Wordmark from './Wordmark';
+import Estado from './Estado';
 
 const TABS = [
   { id: 'resumen', label: 'Resumen' },
@@ -57,9 +58,9 @@ const ACTIVITY = [
 const RUNS = [83.3, 93.3, 93.3, 96.7, 96.7, 97.0, 97.0];
 
 const STATUS = {
-  falla: { label: 'En falla', bg: 'var(--cinabrio-tenue)', fg: 'var(--cinabrio)' },
-  revision: { label: 'Por revisar', bg: 'var(--tinta-06)', fg: 'var(--tinta)' },
-  correcto: { label: 'Correcto', bg: 'var(--jade-tenue)', fg: 'var(--jade)' },
+  falla: { label: 'En falla', tono: 'error' },
+  revision: { label: 'Por revisar', tono: 'pendiente' },
+  correcto: { label: 'Correcto', tono: 'ok' },
 };
 
 // ── Piezas ─────────────────────────────────────────────────────
@@ -70,15 +71,7 @@ const Dato = ({ children, className = '', style }) => (
 
 const Etiqueta = ({ status }) => {
   const s = STATUS[status];
-  return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-sm whitespace-nowrap"
-      style={{ background: s.bg, color: s.fg, fontSize: 11, fontWeight: 500, padding: '3px 7px', lineHeight: 1.2 }}
-    >
-      <span aria-hidden="true" style={{ width: 5, height: 5, background: 'currentColor', display: 'inline-block' }} />
-      {s.label}
-    </span>
-  );
+  return <Estado tono={s.tono} style={{ fontSize: 11 }}>{s.label}</Estado>;
 };
 
 const BotonChico = ({ children, solido = false }) => (

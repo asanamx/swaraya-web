@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Interfaz real a escala: mockups Sabe/Decide/Habla, consola de agentes, tintes de iniciativas, hojas de entregable, etiquetas de estado unificadas"
+    implemented: true
+    working: true
+    file: "src/components/NivelMockup.jsx, AgentConsole.jsx, Estado.jsx, data/conversaciones.js, ResearchDomains.jsx, IntelligenceShowcase.jsx, Initiatives.jsx, Method.jsx, ProductWindow.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Verificado por capturas a 1440: 3 mockups (min 400px), consola escribe 1 msg/1.3s con typing de 3 píxeles y último evento en lima, tintes + anillo hover en iniciativas, hojas de entregable en Método."
   - task: "Franja de clientes bajo el hero (ClientStrip) — carrusel infinito + tira de píxeles"
     implemented: true
     working: true

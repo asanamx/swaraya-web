@@ -222,6 +222,19 @@ body {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   INDICADOR DE ESCRITURA · 3 píxeles parpadeando
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes pixel-parpadeo {
+  0%, 100% { opacity: 0.18; }
+  40%      { opacity: 1; }
+}
+.pixel-typing {
+  display: inline-block;
+  animation: pixel-parpadeo 1s steps(2, jump-none) infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
    FRANJA DE CLIENTES · carrusel infinito sin saltos
    Lista duplicada; cada mitad mide lo mismo → -50% cae exacto.
    ═══════════════════════════════════════════════════════════ */

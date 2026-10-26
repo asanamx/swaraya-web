@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react';
 import useScrollReveal from '../hooks/useScrollReveal';
+import NivelMockup from './NivelMockup';
 
 /**
  * ResearchDomains — v3.0 · índice editorial.
@@ -131,6 +132,7 @@ export const ResearchDomains = () => {
                       >
                         {description}
                       </p>
+                      <NivelMockup nivel={i + 1} />
                     </div>
 
                     {/* Flecha — aparece en hover */}
