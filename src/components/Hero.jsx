@@ -3,19 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import LiveRow from './LiveRow';
-import HeroVideo from './HeroVideo';
-
-// Configuración del video atmosférico del hero (§4b).
-// ─────────────────────────────────────────────────────────────
-// Preferencia 1 del spec: murmuración de estorninos (starling murmuration)
-//   - Enjambre = concepto de la marca (swar → swarm) sin mostrar insectos
-//   - Video tratado con grayscale + contrast + overlay oscuro (HeroVideo.jsx)
-//   - No carga en touch / reduced-motion / reduced-data — solo poster + glow
-const HERO_VIDEO = {
-  src:     '/hero/hero-bg.mp4',        // 3.1 MB · H.264 · 960×540 · 15s · Safari fallback
-  srcWebm: '/hero/hero-bg.webm',       // 2.6 MB · VP9 · más eficiente · Chrome/Firefox
-  poster:  '/hero/hero-poster.jpg',    // frame representativo del video (t=5s)
-};
+import HeroMosaic from './HeroMosaic';
 
 export const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -24,35 +12,6 @@ export const Hero = () => {
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
     return () => clearTimeout(timer);
-  }, []);
-
-  // Cursor spotlight — Prompt A · desactivado en touch/reduced-motion
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const hasHover = window.matchMedia('(hover: hover)').matches;
-    if (mq.matches || !hasHover) return;
-
-    const el = heroRef.current;
-    if (!el) return;
-    let raf = null;
-    let x = 0, y = 0;
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      x = e.clientX - rect.left;
-      y = e.clientY - rect.top;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        el.style.setProperty('--mx', `${x}px`);
-        el.style.setProperty('--my', `${y}px`);
-        raf = null;
-      });
-    };
-    el.addEventListener('mousemove', onMove);
-    return () => {
-      el.removeEventListener('mousemove', onMove);
-      if (raf) cancelAnimationFrame(raf);
-    };
   }, []);
 
   const scrollToSection = (href) => {
@@ -67,58 +26,27 @@ export const Hero = () => {
 
   return (
     <section
-      className="hero relative min-h-screen overflow-hidden with-grain invertido"
-      style={{ color: 'var(--texto)' }}
+      className="hero relative min-h-screen overflow-hidden"
+      style={{ background: 'var(--blanco)', color: 'var(--tinta)' }}
       data-testid="hero-section"
       ref={heroRef}
     >
-      {/* Video atmosférico (§4b) — no carga en touch / reduced-motion / reduced-data.
-          El hero funciona idéntico si el video nunca se sirve (fallback poster). */}
-      <HeroVideo
-        src={HERO_VIDEO.src}
-        srcWebm={HERO_VIDEO.srcWebm}
-        poster={HERO_VIDEO.poster}
-      />
-
-      {/* Cursor spotlight (sólo hero desktop) */}
-      <div className="hero-spotlight" aria-hidden="true" />
-
-      {/* Ghost wordmark "sw." — capa de profundidad, esquina inf. derecha */}
-      <span aria-hidden="true" className="ghost-wordmark ghost-wordmark--dark">sw.</span>
-
-      {/* Un solo glow radial ultramar desplazado — spec 74% 30% */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none hero-glow"
-        style={{
-          background:
-            'radial-gradient(60% 46% at 74% 30%, rgba(200, 232, 36, 0.11) 0%, transparent 68%)',
-        }}
-      />
-
-      {/* Grid pattern muy sutil — líneas cream sobre oscuro */}
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(13, 15, 14,0.28) 50%, transparent 100%)',
-        }}
-      />
+      {/* Mosaico de píxeles — detrás de todo, sin eventos de puntero */}
+      <HeroMosaic targetRef={heroRef} />
 
       {/* Content */}
       <div className="container-main relative z-10">
         <div
-          className="flex flex-col justify-center min-h-screen pt-24 md:pt-32 pb-24 md:pb-32 max-w-[1100px]"
+          className="flex flex-col justify-center min-h-screen pt-24 md:pt-32 pb-24 md:pb-32"
         >
           {/* Eyebrow */}
           <div
-            className="flex items-center gap-3 mb-8 md:mb-12 reveal-motion"
+            className="self-start flex items-center gap-3 mb-8 md:mb-12 reveal-motion"
             style={{
               fontSize: '0.75rem',
               letterSpacing: '0.32em',
               textTransform: 'uppercase',
-              color: 'var(--texto)',
+              color: 'var(--piedra)',
               fontWeight: 500,
               transitionDelay: '40ms',
               opacity: isLoaded ? 1 : 0,
@@ -126,6 +54,7 @@ export const Hero = () => {
               transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1), transform 600ms cubic-bezier(0.2,0.6,0.2,1)',
             }}
             data-testid="hero-eyebrow"
+            data-mosaic-avoid
           >
             <span style={{ width: 28, height: 1, background: 'var(--brote)', opacity: 0.6 }} />
             Agencia de Inteligencia Aplicada
@@ -133,16 +62,17 @@ export const Hero = () => {
 
           {/* Headline · 3 líneas forzadas, tercera en brote */}
           <h1
-            className="m-0 max-w-[14ch]"
+            className="m-0 max-w-[14ch] self-start"
             style={{
               fontFamily: "'Cabinet Grotesk', sans-serif",
               fontSize: 'clamp(2.5rem, 6.4vw, 5.75rem)',
               lineHeight: 0.98,
               letterSpacing: '-0.035em',
               fontWeight: 500,
-              color: 'var(--blanco)',
+              color: 'var(--tinta)',
             }}
             data-testid="hero-headline"
+            data-mosaic-avoid
           >
             <span
               style={{
@@ -182,7 +112,7 @@ export const Hero = () => {
             style={{
               fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
               lineHeight: 1.55,
-              color: 'var(--blanco-60)',
+              color: 'var(--tinta-60)',
               fontFamily: "'Inter', sans-serif",
               fontWeight: 400,
               opacity: isLoaded ? 1 : 0,
@@ -190,6 +120,7 @@ export const Hero = () => {
               transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1) 340ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) 340ms',
             }}
             data-testid="hero-subhead"
+            data-mosaic-avoid
           >
             Destilamos el juicio que hoy vive en la cabeza de tu gente y lo
             convertimos en sistemas que deciden con tu estándar. Precisión medida
@@ -207,6 +138,7 @@ export const Hero = () => {
           >
             <button
               onClick={() => scrollToSection('#contacto')}
+              data-mosaic-avoid
               className="btn inline-flex items-center justify-center gap-3 rounded-md transition-all duration-300"
               style={{
                 minHeight: 44,
@@ -233,25 +165,24 @@ export const Hero = () => {
             </button>
             <button
               onClick={() => scrollToSection('#metodo')}
+              data-mosaic-avoid
               className="btn inline-flex items-center justify-center rounded-md transition-all duration-300"
               style={{
                 minHeight: 44,
                 padding: '16px 32px',
-                background: 'transparent',
-                color: 'var(--blanco)',
+                background: 'var(--blanco)',
+                color: 'var(--tinta)',
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
                 fontSize: '0.9375rem',
                 letterSpacing: '0.005em',
-                border: '1px solid var(--blanco-14)',
+                border: '1px solid var(--grafito)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--brote)';
-                e.currentTarget.style.color = 'var(--brote)';
+                e.currentTarget.style.borderColor = 'var(--tinta)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--blanco-14)';
-                e.currentTarget.style.color = 'var(--blanco)';
+                e.currentTarget.style.borderColor = 'var(--grafito)';
               }}
               data-testid="hero-cta-secondary"
             >
@@ -268,18 +199,30 @@ export const Hero = () => {
               transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1) 500ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) 500ms',
             }}
             data-testid="hero-signals"
+            data-mosaic-avoid
           >
-            <LiveRow label="Agentes en producción" onDark={true} dotCount={6} />
+            <LiveRow label="Agentes en producción" onDark={false} dotCount={6} />
           </div>
+
+          {/* Espacio reservado para la ventana del producto (prompt 4).
+              Vacío, sin borde ni texto; fondo blanco para quedar limpio sobre
+              el mosaico, que lo rodea y corre ~40px por detrás de sus orillas. */}
+          <div
+            className="relative w-full mx-auto"
+            style={{ marginTop: 56, maxWidth: 1200, height: 600, background: 'var(--blanco)', zIndex: 1 }}
+            data-mosaic-window
+            data-testid="hero-product-window"
+          />
 
           {/* Garantías de arquitectura — reemplaza la franja de logos.
               Bloque autónomo: intro atenuada + 4 columnas con separadores
               hairline. Mismo espaciado vertical que la franja anterior
               (mt-20/28 + pt-8/10 + border-t). */}
           <div
-            className="mt-20 md:mt-28 pt-8 md:pt-10 border-t"
-            style={{ borderColor: 'var(--blanco-14)' }}
+            className="mt-20 md:mt-28 pt-8 md:pt-10 border-t max-w-[1100px]"
+            style={{ borderColor: 'var(--borde-alfa)' }}
             data-testid="hero-guarantees"
+            data-mosaic-avoid
           >
             {/* Intro atenuada */}
             <p
@@ -288,7 +231,7 @@ export const Hero = () => {
                 fontFamily: "'Inter', sans-serif",
                 fontSize: '0.8125rem',
                 lineHeight: 1.5,
-                color: 'var(--blanco-60)',
+                color: 'var(--tinta-60)',
                 fontWeight: 400,
               }}
             >
@@ -325,7 +268,7 @@ export const Hero = () => {
                       padding: '14px 20px 14px 0',
                       borderBottom: isLast
                         ? 'none'
-                        : '1px solid var(--blanco-14)',
+                        : '1px solid var(--borde-alfa)',
                     }}
                     data-testid={`guarantee-${i + 1}`}
                   >
@@ -335,7 +278,7 @@ export const Hero = () => {
                         fontSize: '0.8125rem',
                         fontWeight: 500,
                         letterSpacing: '-0.005em',
-                        color: 'var(--blanco)',
+                        color: 'var(--tinta)',
                         marginBottom: 6,
                       }}
                     >
@@ -346,7 +289,7 @@ export const Hero = () => {
                         fontFamily: "'Inter', sans-serif",
                         fontSize: '0.75rem',
                         lineHeight: 1.5,
-                        color: 'var(--blanco-60)',
+                        color: 'var(--tinta-60)',
                         margin: 0,
                         maxWidth: '32ch',
                       }}
@@ -374,17 +317,17 @@ export const Hero = () => {
                   padding-left: 0 !important;
                 }
                 .guarantee-cell:nth-child(2n) {
-                  border-left: 1px solid var(--blanco-14) !important;
+                  border-left: 1px solid var(--borde-alfa) !important;
                 }
                 .guarantee-cell:nth-child(-n+2) {
-                  border-bottom: 1px solid var(--blanco-14) !important;
+                  border-bottom: 1px solid var(--borde-alfa) !important;
                 }
               }
               @media (min-width: 1024px) {
                 .guarantee-cell {
                   padding: 6px 24px !important;
                   border-bottom: none !important;
-                  border-left: 1px solid var(--blanco-14) !important;
+                  border-left: 1px solid var(--borde-alfa) !important;
                   min-height: 64px;
                 }
                 .guarantee-cell:first-child {
@@ -399,6 +342,7 @@ export const Hero = () => {
 
       {/* Scroll indicator */}
       <div
+        data-mosaic-avoid
         className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
         style={{
           opacity: isLoaded ? 1 : 0,
@@ -406,21 +350,12 @@ export const Hero = () => {
           fontSize: '0.6875rem',
           letterSpacing: '0.24em',
           textTransform: 'uppercase',
-          color: 'var(--blanco-60)',
+          color: 'var(--tinta-60)',
         }}
       >
         ↓  Continúa
       </div>
 
-      {/* Bridge gradient hero → cream (suaviza la transición) */}
-      <div
-        className="absolute bottom-0 left-0 right-0 pointer-events-none"
-        style={{
-          height: 120,
-          background:
-            'linear-gradient(to bottom, transparent 0%, rgba(13, 15, 14,0) 40%, rgba(255, 255, 255,0.04) 70%, rgba(255, 255, 255,0.18) 100%)',
-        }}
-      />
     </section>
   );
 };

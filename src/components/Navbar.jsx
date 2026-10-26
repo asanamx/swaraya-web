@@ -84,7 +84,8 @@ export const Navbar = () => {
   //   - !pastHero (sobre hero oscuro): nav transparente + texto cream
   //   - pastHero (sobre secciones cream): nav cream con blur + texto sumi
   // En otras páginas siempre estado "claro".
-  const onDarkHero = isHomePage && !pastHero;
+  // v3.1: el hero ahora es blanco → el menú siempre va en modo claro.
+  const onDarkHero = false;
 
   // ─────────────────────────────────────────────────────────────────
   // Colores theme-aware — sistema dual aplicado vía tokens.
@@ -106,9 +107,9 @@ export const Navbar = () => {
     ? 'var(--blanco-60)'
     : onDarkHero
       ? 'var(--blanco-60)'             // blanco al 60% sobre oscuro
-      : 'var(--tinta-60)';             // tinta al 60% sobre claro
+      : 'var(--tinta)';                // enlaces en tinta sobre blanco
 
-  const navHoverColor = indigoAccent;
+  const navHoverColor = 'var(--tinta-60)';
 
   // Background del navbar — cuatro estados posibles:
   //   1. Mobile menu abierto → dark sólido
@@ -181,7 +182,7 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-9 xl:gap-10">
+          <div className="hidden lg:flex items-center gap-9 xl:gap-10" data-mosaic-avoid>
             {navLinks.map((link, idx) => (
               <div key={link.name} className="flex items-center">
                 {/* Separador visual antes de Blog: destino distinto (no
@@ -201,17 +202,21 @@ export const Navbar = () => {
                 {link.isRoute ? (
                   <Link
                     href={link.href}
-                    className="nav-item link-hover"
+                    className="btn nav-item inline-flex items-center"
                     style={{
                       fontFamily: "'Inter', sans-serif",
                       fontSize: 15,
-                      fontWeight: 400,
+                      fontWeight: 500,
                       letterSpacing: '0.005em',
-                      color: navMutedColor,
-                      transition: 'color 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      color: 'var(--tinta)',
+                      background: 'var(--blanco)',
+                      border: '1px solid var(--grafito)',
+                      borderRadius: 'var(--r-md)',
+                      padding: '7px 16px',
+                      transition: 'border-color 240ms ease',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = navHoverColor)}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = navMutedColor)}
+                    onMouseEnter={(e) => (e.currentTarget.style.borderColor = 'var(--tinta)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--grafito)')}
                     data-testid={`nav-link-${link.name.toLowerCase()}`}
                   >
                     {link.name}

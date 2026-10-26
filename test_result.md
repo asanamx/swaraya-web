@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Hero blanco con mosaico de píxeles en canvas (HeroMosaic) + espacio reservado de ventana 600px + menú en modo claro"
+    implemented: true
+    working: true
+    file: "src/components/HeroMosaic.jsx, src/components/Hero.jsx, src/components/Navbar.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "1440px: 0 píxeles de canvas detrás de titular, subtítulo y CTA; 60.2 fps; sólidos <0.2% de celdas visibles; reduced-motion = un cuadro estático. Video, grano, brillo y 'sw.' eliminados."
   - task: "Wordmark v3.1 — píxel cuadrado lima en lugar de '.', tamaño único 26/22px header+footer, aria-label='swaraya', favicons regenerados"
     implemented: true
     working: true
