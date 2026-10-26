@@ -6,11 +6,14 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import { colors } from '../lib/tokens';
 import { initiatives } from '@/data/initiatives';
 import Wordmark from './Wordmark';
+import { useRef } from 'react';
+import HeroMosaic from './HeroMosaic';
 
 export const Footer = () => {
   const [topRef, topVisible] = useScrollReveal({ threshold: 0.15 });
   const [bottomRef, bottomVisible] = useScrollReveal({ threshold: 0.2 });
   const year = new Date().getFullYear();
+  const contactoRef = useRef(null);
 
   return (
     <footer
@@ -24,17 +27,24 @@ export const Footer = () => {
           ═══════════════════════════════════════════════════════ */}
       <section
         id="contacto"
-        className="bloque-acento"
-        style={{ background: 'var(--brote)', color: 'var(--sobre-brote)' }}
+        ref={contactoRef}
+        className="relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(in oklab to bottom, #fcfdf9 0%, #f1f8d6 100%)',
+          color: 'var(--tinta)',
+        }}
         data-testid="contact-band"
       >
-        <div className="container-main">
+        {/* Mosaico de tinta (5–20%) solo alrededor del formulario */}
+        <HeroMosaic targetRef={contactoRef} variant="contacto" />
+        <div className="container-main relative" style={{ zIndex: 1 }}>
           {/* ===== CONTACT SECTION (top) ===== */}
           <div className="pt-20 md:pt-28 lg:pt-32 pb-16 md:pb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
               {/* Left: CTA copy */}
               <div className="lg:col-span-7">
                 <span
+                  data-mosaic-avoid
                   style={{
                     fontSize: '0.6875rem',
                     letterSpacing: '0.32em',
@@ -49,6 +59,7 @@ export const Footer = () => {
                 </span>
 
                 <h2
+                  data-mosaic-avoid
                   style={{
                     fontFamily: "'Cabinet Grotesk', sans-serif",
                     fontSize: 'clamp(2rem, 4vw, 3.25rem)',
@@ -65,6 +76,7 @@ export const Footer = () => {
                 </h2>
 
                 <p
+                  data-mosaic-avoid
                   style={{
                     fontSize: '1rem',
                     lineHeight: 1.65,
@@ -93,6 +105,7 @@ export const Footer = () => {
                     paddingBottom: '0.5rem',
                   }}
                   data-testid="footer-cta-email"
+                  data-mosaic-avoid
                 >
                   hola@swaraya.ai
                   <ArrowRight
@@ -106,6 +119,7 @@ export const Footer = () => {
                   className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 text-sm"
                   style={{ color: 'var(--tinta)', fontFamily: "'Inter', sans-serif" }}
                   data-testid="footer-oferta"
+                  data-mosaic-avoid
                 >
                   <div className="flex flex-col gap-1">
                     <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
@@ -133,9 +147,10 @@ export const Footer = () => {
                 <div
                   className="relative p-7 md:p-8 rounded-xl contact-form-panel"
                   style={{
-                    background: 'var(--tinta-04)',
-                    border: '1px solid var(--grafito)',
+                    background: 'var(--blanco)',
+                    border: '1.5px solid var(--tinta)',
                   }}
+                  data-mosaic-around
                 >
                   <h3
                     style={{
@@ -211,16 +226,14 @@ export const Footer = () => {
                     type="submit"
                     className="btn w-full mt-2 py-3.5 px-6 rounded-md text-[0.8125rem] font-medium tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
                     style={{
-                      background: 'var(--sobre-brote)',       /* carbón sobre banda lima */
-                      color: 'var(--blanco)',                 /* etiqueta blanca */
+                      background: 'var(--brote)',             /* único lima de la sección */
+                      color: 'var(--sobre-brote)',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = 'var(--sobre-brote-hover)';
-                      e.currentTarget.style.transform = 'translateY(-1px)';
+                      e.currentTarget.style.background = 'var(--brote-alto)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = 'var(--sobre-brote)';
-                      e.currentTarget.style.transform = 'translateY(0)';
+                      e.currentTarget.style.background = 'var(--brote)';
                     }}
                     data-testid="footer-submit-button"
                   >
@@ -239,17 +252,9 @@ export const Footer = () => {
           BANDA FOOTER · carbón profundo · nav + copyright
           ═══════════════════════════════════════════════════════ */}
       <div
-        className="relative invertido with-grain"
-        style={{ background: 'var(--carbon)' }}
+        className="relative invertido"
+        style={{ background: '#141414' }}
       >
-        {/* Top accent line — girasol tenue */}
-        <div
-          className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(200, 232, 36,0.35) 50%, transparent 100%)',
-          }}
-        />
 
         <div className="container-main relative">
 
@@ -257,19 +262,17 @@ export const Footer = () => {
         <div
           ref={bottomRef}
           className={`pt-16 md:pt-20 pb-12 reveal ${bottomVisible ? 'revealed' : ''}`}
-          style={{ borderTop: '1px solid var(--blanco-14)' }}
         >
           {/* Wordmark del footer — sistema unificado con el navbar.
               Componente canónico <Wordmark /> (mismo tamaño que el header); el píxel siempre es --brote,
               swaraya hereda color del contexto (.invertido → blanco). */}
-          <div className="mb-12 md:mb-16">
-            <Wordmark data-testid="footer-wordmark" />
-          </div>
-
-          {/* Grid de columnas — navegación */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
-            {/* About */}
-            <div className="col-span-2 md:col-span-2">
+          {/* Fila flexible: logo + manifiesto (1 1 280px) · columnas (0 1 120px) */}
+          <div className="flex flex-wrap" style={{ gap: 40 }} data-testid="footer-fila">
+            {/* Logo + manifiesto */}
+            <div style={{ flex: '1 1 280px', minWidth: 0 }}>
+              <div className="mb-10">
+                <Wordmark data-testid="footer-wordmark" />
+              </div>
               <h4
                 style={{
                   fontSize: '0.6875rem',
@@ -341,6 +344,7 @@ export const Footer = () => {
               </div>
             </div>
 
+            <div className="flex" style={{ gap: 40, flex: '0 0 440px', maxWidth: '100%', minWidth: 0 }} data-testid="footer-columnas">
             {[
               {
                 title: 'Trabajo',
@@ -367,7 +371,7 @@ export const Footer = () => {
                 ],
               },
             ].map((col) => (
-              <div key={col.title}>
+              <div key={col.title} style={{ flex: '0 1 120px', minWidth: 0 }}>
                 <h4
                   style={{
                     fontSize: '0.6875rem',
@@ -388,16 +392,14 @@ export const Footer = () => {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="nav-item link-hover text-sm transition-colors"
-                          style={{ color: 'var(--blanco-60)' }}
+                          className="nav-item text-sm transition-colors text-[color:var(--blanco-60)] hover:text-blanco"
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="nav-item link-hover text-sm transition-colors"
-                          style={{ color: 'var(--blanco-60)' }}
+                          className="nav-item text-sm transition-colors text-[color:var(--blanco-60)] hover:text-blanco"
                         >
                           {item.label}
                         </Link>
@@ -407,6 +409,7 @@ export const Footer = () => {
                 </ul>
               </div>
             ))}
+            </div>
           </div>
 
           {/* Iniciativas — franja horizontal, autopoblada desde
@@ -492,27 +495,29 @@ export const Footer = () => {
 
       {/* Local input styles */}
       <style jsx>{`
-        /* Inputs sobre banda girasol — contraste dark ink.
+        /* Inputs dentro de la tarjeta blanca del formulario.
            Foco heredado del :focus-visible global (outline 2px texto). */
         .contact-input {
           width: 100%;
           min-height: 44px;
           padding: 12px 14px;
-          background: rgba(255, 255, 255, 0.35);
-          border: 1px solid rgba(13, 15, 14, 0.35);
+          background: var(--blanco);
+          border: 1px solid var(--grafito);
           border-radius: var(--r-md);
           color: var(--tinta);
           font-family: 'Inter', sans-serif;
           font-size: 0.9375rem;
           line-height: 1.4;
-          transition: border-color 0.25s ease, background 0.25s ease;
+          transition: border-color 0.25s ease;
         }
         .contact-input::placeholder {
           color: var(--tinta-60);
         }
+        .contact-input:hover {
+          border-color: var(--tinta-60);
+        }
         .contact-input:focus-visible {
-          border-color: var(--sobre-brote);
-          background: rgba(255, 255, 255, 0.55);
+          border-color: var(--tinta);
         }
 
         /* Inputs sobre footer oscuro (por si algún día se usan).

@@ -44,7 +44,7 @@ const Sabe = () => (
     <Fila style={{ minHeight: 32 }}>
       <Encabezado style={{ width: 52 }}>Unidad</Encabezado>
       <Encabezado className="hidden sm:block flex-1">Tipo</Encabezado>
-      <Encabezado className="text-right" style={{ width: 36 }}>m²</Encabezado>
+      <Encabezado className="hidden sm:block text-right" style={{ width: 36 }}>m²</Encabezado>
       <Encabezado className="text-right flex-1 sm:flex-none" style={{ minWidth: 92 }}>Precio</Encabezado>
       <Encabezado className="text-right" style={{ width: 96 }}>Estado</Encabezado>
     </Fila>
@@ -52,7 +52,7 @@ const Sabe = () => (
       <Fila key={u}>
         <span className="dato" style={{ width: 52, fontWeight: 500 }}>{u}</span>
         <span className="hidden sm:block flex-1 truncate">{t}</span>
-        <span className="dato text-right" style={{ width: 36 }}>{m}</span>
+        <span className="hidden sm:block dato text-right" style={{ width: 36 }}>{m}</span>
         <span className="dato text-right flex-1 sm:flex-none" style={{ minWidth: 92 }}>{p}</span>
         <span className="flex justify-end" style={{ width: 96 }}>
           <Estado tono={e === 'Disponible' ? 'ok' : 'pendiente'}>{e}</Estado>
@@ -146,7 +146,7 @@ const NivelMockup = ({ nivel }) => {
       </div>
       <div
         className="rounded-xl"
-        style={{ background: 'var(--niebla)', border: '1px solid var(--grafito)', minHeight: 400, padding: 20, fontSize: 13, lineHeight: 1.45, color: 'var(--tinta)' }}
+        style={{ background: 'var(--niebla)', border: '1px solid var(--grafito)', minHeight: 400, padding: 'clamp(12px, 3vw, 20px)', fontSize: 13, lineHeight: 1.45, color: 'var(--tinta)' }}
         data-testid={`nivel-mockup-${nivel}`}
       >
         <Mock />

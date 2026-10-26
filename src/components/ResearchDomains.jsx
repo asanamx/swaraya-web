@@ -51,7 +51,7 @@ export const ResearchDomains = () => {
           {/* Encabezado — 5 columnas */}
           <div
             ref={headerRef}
-            className={`lg:col-span-5 lg:sticky lg:top-32 reveal ${headerVisible ? 'revealed' : ''}`}
+            className={`lg:col-span-5 min-w-0 lg:sticky lg:top-32 reveal ${headerVisible ? 'revealed' : ''}`}
           >
             <span
               className="label-accent block mb-6"
@@ -75,7 +75,7 @@ export const ResearchDomains = () => {
           {/* Índice editorial — 7 columnas */}
           <div
             ref={listRef}
-            className={`lg:col-span-7 reveal-stagger ${listVisible ? 'revealed' : ''}`}
+            className={`lg:col-span-7 min-w-0 reveal-stagger ${listVisible ? 'revealed' : ''}`}
           >
             <ul>
               {levels.map(({ number, title, description }, i) => (
@@ -132,7 +132,6 @@ export const ResearchDomains = () => {
                       >
                         {description}
                       </p>
-                      <NivelMockup nivel={i + 1} />
                     </div>
 
                     {/* Flecha — aparece en hover */}
@@ -143,6 +142,10 @@ export const ResearchDomains = () => {
                     >
                       <ArrowUpRight className="w-5 h-5" strokeWidth={1.6} />
                     </span>
+                  </div>
+                  {/* Mockup a todo el ancho de la fila; en md+ se alinea con el título */}
+                  <div className="pb-7 md:pl-[76px] pr-2 min-w-0">
+                    <NivelMockup nivel={i + 1} />
                   </div>
                 </li>
               ))}

@@ -161,6 +161,17 @@ backend:
           No CSS parsing errors, no font loading issues, no state corruption between requests.
 
 frontend:
+  - task: "Contacto con degradado oklab + mosaico de tinta alrededor del formulario; footer #141414 en fila flexible"
+    implemented: true
+    working: true
+    file: "src/components/Footer.jsx, src/components/HeroMosaic.jsx (variant='contacto'), ResearchDomains.jsx, NivelMockup.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "0 píxeles detrás de eyebrow/titular/párrafo/correo/oferta en 1440, 900 y 400. Único lima: botón enviar. Columnas del footer siempre en una fila (120px desktop, 93px a 400). Sin scroll horizontal a 400 (corregido desbordamiento de los mockups de Criterio)."
   - task: "Interfaz real a escala: mockups Sabe/Decide/Habla, consola de agentes, tintes de iniciativas, hojas de entregable, etiquetas de estado unificadas"
     implemented: true
     working: true

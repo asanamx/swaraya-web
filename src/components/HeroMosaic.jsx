@@ -54,7 +54,21 @@ const fbm = (x, y) => vnoise(x, y) * 0.65 + vnoise(x * 2.03 + 17.1, y * 2.03 - 9
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const sstep = (a, b, v) => smooth(clamp01((v - a) / (b - a)));
 
-export default function HeroMosaic({ targetRef }) {
+// Variantes del mismo sistema (celdas 6px · paso 8px · value noise).
+//  · hero:     sesgo derecha/abajo, tintes lima + sólidos en picos.
+//  · contacto: solo alrededor de [data-mosaic-around] (se desvanece en ~200px),
+//              tintes de tinta del 5% al 20%, sin sólidos.
+const VARIANTES = {
+  hero: { tints: TINTS, solids: true },
+  contacto: {
+    tints: ['rgba(13,15,14,.05)', 'rgba(13,15,14,.10)', 'rgba(13,15,14,.15)', 'rgba(13,15,14,.20)'],
+    solids: false,
+  },
+};
+const AROUND_FADE = 200;
+
+export default function HeroMosaic({ targetRef, variant = 'hero' }) {
+  const cfg = VARIANTES[variant] ?? VARIANTES.hero;
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -85,13 +99,19 @@ export default function HeroMosaic({ targetRef }) {
 
       cols = Math.ceil(W / STEP); rows = Math.ceil(H / STEP);
       // Textos del hero + enlaces del menú fijo (que flota sobre el hero).
-      const avoid = Array.from(document.querySelectorAll('[data-mosaic-avoid]')).map((el) => {
+      const scope = variant === 'hero' ? document : section;
+      const avoid = Array.from(scope.querySelectorAll('[data-mosaic-avoid]')).map((el) => {
         const b = el.getBoundingClientRect();
         return { l: b.left - r.left, t: b.top - r.top, r: b.right - r.left, b: b.bottom - r.top };
       }).filter((b) => b.r > b.l && b.b > b.t);
       const wins = Array.from(section.querySelectorAll('[data-mosaic-window]')).map((el) => {
         const b = el.getBoundingClientRect();
         return { l: b.left - r.left + WINDOW_EDGE, t: b.top - r.top + WINDOW_EDGE, r: b.right - r.left - WINDOW_EDGE, b: b.bottom - r.top - WINDOW_EDGE };
+      });
+
+      const around = Array.from(section.querySelectorAll('[data-mosaic-around]')).map((el) => {
+        const b = el.getBoundingClientRect();
+        return { l: b.left - r.left, t: b.top - r.top, r: b.right - r.left, b: b.bottom - r.top };
       });
 
       weight = new Float32Array(cols * rows);
@@ -104,7 +124,20 @@ export default function HeroMosaic({ targetRef }) {
           const cx = i * STEP + CELL / 2;
           const xn = cx / W;
           // Sesgo: casi vacío a la izquierda, crece a la derecha y hacia abajo.
-          let w = sstep(0.38, 0.98, xn) * 0.9 + sstep(0.45, 1.0, yn) * 0.45 * sstep(0.12, 0.6, xn);
+          let w;
+          if (variant === 'contacto') {
+            // Solo alrededor del formulario; nada debajo de la tarjeta.
+            let da = Infinity, inside = false;
+            for (const a of around) {
+              const dx = Math.max(a.l - cx, 0, cx - a.r);
+              const dy = Math.max(a.t - cy, 0, cy - a.b);
+              if (dx === 0 && dy === 0) { inside = true; break; }
+              da = Math.min(da, Math.hypot(dx, dy));
+            }
+            w = inside ? 0 : 1 - sstep(0, AROUND_FADE, da);
+          } else {
+            w = sstep(0.38, 0.98, xn) * 0.9 + sstep(0.45, 1.0, yn) * 0.45 * sstep(0.12, 0.6, xn);
+          }
           if (w <= 0.001) continue;
           // Exclusión alrededor de textos y botones.
           let dmin = Infinity;
@@ -156,7 +189,7 @@ export default function HeroMosaic({ targetRef }) {
         if (v < 0.16) continue;
         let lvl = v < 0.36 ? 0 : v < 0.56 ? 1 : v < 0.76 ? 2 : 3;
         let b;
-        if (lvl === 3 && seed[k] < 0.03) {
+        if (cfg.solids && lvl === 3 && seed[k] < 0.03) {
           b = seed[k] < 0.004 ? 5 : 4;               // sólidos solo en picos
         } else {
           if (mouse) {
@@ -171,7 +204,7 @@ export default function HeroMosaic({ targetRef }) {
       ctx.clearRect(0, 0, W, H);
       for (let b = 0; b < 6; b++) {
         if (!counts[b]) continue;
-        ctx.fillStyle = b < 4 ? TINTS[b] : b === 4 ? SOLID : SOLID_DEEP;
+        ctx.fillStyle = b < 4 ? cfg.tints[b] : b === 4 ? SOLID : SOLID_DEEP;
         ctx.fill(buckets[b]);
       }
       if (process.env.NODE_ENV === 'development') {
@@ -227,13 +260,13 @@ export default function HeroMosaic({ targetRef }) {
       if (onMove) section.removeEventListener('pointermove', onMove);
       if (onLeave) section.removeEventListener('pointerleave', onLeave);
     };
-  }, [targetRef]);
+  }, [targetRef, variant]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      data-testid="hero-mosaic"
+      data-testid={`${variant}-mosaic`}
       className="absolute top-0 left-0 pointer-events-none"
       style={{ zIndex: 0 }}
     />
