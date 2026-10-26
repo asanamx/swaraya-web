@@ -9,8 +9,8 @@
 import Estado from './Estado';
 
 const Panel = ({ titulo, extra, children }) => (
-  <div className="rounded-xl overflow-hidden" style={{ background: 'var(--blanco)', border: '1px solid var(--grafito)' }}>
-    <div className="flex items-center justify-between gap-3" style={{ height: 44, padding: '0 16px' }}>
+  <div className="overflow-hidden" style={{ background: 'var(--blanco)', border: '1px solid var(--grafito)', borderRadius: 8 }}>
+    <div className="flex items-center justify-between gap-3" style={{ padding: '12px 14px' }}>
       <span className="truncate" style={{ fontWeight: 500 }}>{titulo}</span>
       {extra}
     </div>
@@ -19,13 +19,13 @@ const Panel = ({ titulo, extra, children }) => (
 );
 
 const Fila = ({ children, className = '', style }) => (
-  <div className={`flex items-center gap-3 ${className}`} style={{ minHeight: 44, padding: '0 16px', borderTop: '1px solid var(--borde-alfa)', ...style }}>
+  <div className={`flex items-center gap-3 ${className}`} style={{ minHeight: 42, padding: '0 14px', borderTop: '1px solid var(--borde-alfa)', ...style }}>
     {children}
   </div>
 );
 
 const Encabezado = ({ children, className = '', style }) => (
-  <span className={className} style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--texto-apoyo)', ...style }}>
+  <span className={className} style={{ fontSize: 12, fontWeight: 500, color: 'var(--texto-apoyo)', ...style }}>
     {children}
   </span>
 );
@@ -41,7 +41,7 @@ const UNIDADES = [
 
 const Sabe = () => (
   <Panel titulo="Catálogo · Lomas del Valle" extra={<span className="dato shrink-0" style={{ color: 'var(--texto-apoyo)', fontSize: 12 }}>5 de 48 unidades</span>}>
-    <Fila style={{ minHeight: 32 }}>
+    <Fila style={{ minHeight: 30 }}>
       <Encabezado style={{ width: 52 }}>Unidad</Encabezado>
       <Encabezado className="hidden sm:block flex-1">Tipo</Encabezado>
       <Encabezado className="hidden sm:block text-right" style={{ width: 36 }}>m²</Encabezado>
@@ -76,7 +76,7 @@ const Decide = () => (
       <span className="flex-1">Pago de contado · unidad <span className="dato">A-101</span></span>
       <span className="dato">$3,450,000</span>
     </Fila>
-    <Fila style={{ minHeight: 32 }}>
+    <Fila style={{ minHeight: 30 }}>
       <Encabezado className="flex-1">Rango de precio</Encabezado>
       <Encabezado className="text-right">Descuento</Encabezado>
     </Fila>
@@ -84,10 +84,10 @@ const Decide = () => (
       <Fila
         key={r.rango}
         className="relative"
-        style={{ background: r.elegido ? 'var(--superficie)' : 'transparent', fontWeight: r.elegido ? 500 : 400, color: r.elegido ? 'var(--tinta)' : 'var(--texto-apoyo)' }}
+        style={{ background: r.elegido ? 'rgba(13,15,14,0.04)' : 'transparent', fontWeight: r.elegido ? 500 : 400, color: r.elegido ? 'var(--tinta)' : 'var(--texto-apoyo)' }}
       >
         {r.elegido && <span aria-hidden="true" className="absolute left-0 top-0 bottom-0" style={{ width: 2, background: 'var(--tinta)' }} />}
-        <span aria-hidden="true" style={{ width: 6, height: 6, flexShrink: 0, background: r.elegido ? 'var(--tinta)' : 'transparent' }} />
+        <span aria-hidden="true" style={{ width: 6, height: 6, flexShrink: 0, background: r.elegido ? 'var(--brote)' : 'transparent' }} />
         <span className="dato flex-1">{r.rango}</span>
         <span className="dato text-right">{r.valor}</span>
         {r.elegido && <span className="sr-only">(rango elegido)</span>}
@@ -104,7 +104,7 @@ const Decide = () => (
 const Habla = () => (
   <div className="flex flex-col gap-3">
     <div className="flex justify-end">
-      <p className="m-0 rounded-xl" style={{ maxWidth: '88%', padding: '12px 16px', background: 'var(--tinta)', color: 'var(--blanco)', fontSize: 13, lineHeight: 1.5 }}>
+      <p className="m-0" style={{ maxWidth: '88%', padding: '14px 16px', borderRadius: 12, background: 'var(--tinta)', color: 'var(--blanco)' }}>
         Con gusto. Por pago de contado, la casa <span className="dato">A-101</span> queda en <span className="dato">$3,277,500</span> con el 5% de descuento. ¿Le preparo la cotización por escrito?
       </p>
     </div>
@@ -127,14 +127,37 @@ const Habla = () => (
 
 const MOCKUPS = [Sabe, Decide, Habla];
 
-// Retícula 3×3 de píxeles de 6px que se llena según el nivel (3 · 6 · 9).
+// Retícula 3×3 de píxeles de 5px (referencia): filas llenas hasta el nivel
+// activo; el último píxel de la fila activa en lima.
 export const Reticula = ({ nivel }) => (
-  <span aria-hidden="true" className="inline-grid" style={{ gridTemplateColumns: 'repeat(3, 6px)', gap: 2 }}>
-    {Array.from({ length: 9 }).map((_, i) => (
-      <span key={i} style={{ width: 6, height: 6, background: i < nivel * 3 ? 'var(--tinta)' : 'var(--tinta-10)' }} />
-    ))}
+  <span aria-hidden="true" className="inline-grid" style={{ gridTemplateColumns: 'repeat(3, 5px)', gap: 2 }}>
+    {Array.from({ length: 9 }).map((_, i) => {
+      const fila = Math.floor(i / 3) + 1;
+      const c = fila <= nivel ? (i === nivel * 3 - 1 ? 'var(--brote)' : 'var(--tinta)') : 'rgba(13,15,14,0.15)';
+      return <span key={i} style={{ width: 5, height: 5, background: c }} />;
+    })}
   </span>
 );
+
+// Panel de la referencia: #f4f4f3, hairline #d3d2d0, radio 12, padding 20,
+// mínimo 400px, separación 14px, 14px / 1.45.
+export const NivelPanel = ({ nivel }) => {
+  const Mock = MOCKUPS[nivel - 1];
+  return (
+    <div
+      className="flex flex-col"
+      style={{ background: 'var(--niebla)', border: '1px solid var(--grafito)', borderRadius: 12, minHeight: 400, padding: 20, gap: 14, fontSize: 14, lineHeight: 1.45, color: 'var(--tinta)' }}
+      data-testid={`nivel-mockup-${nivel}`}
+      aria-live="polite"
+    >
+      <div className="flex items-center justify-end">
+        <span className="sr-only">Nivel {nivel} de 3</span>
+        <Reticula nivel={nivel} />
+      </div>
+      <Mock />
+    </div>
+  );
+};
 
 const NivelMockup = ({ nivel }) => {
   const Mock = MOCKUPS[nivel - 1];

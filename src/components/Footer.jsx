@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { colors } from '../lib/tokens';
 import { initiatives } from '@/data/initiatives';
@@ -30,7 +29,7 @@ export const Footer = () => {
         ref={contactoRef}
         className="relative overflow-hidden"
         style={{
-          background: 'linear-gradient(in oklab to bottom, #fcfdf9 0%, #f1f8d6 100%)',
+          background: 'linear-gradient(in oklab to right, #f3f9d2 0%, #e4f491 38%, #c8e824 78%)',
           color: 'var(--tinta)',
         }}
         data-testid="contact-band"
@@ -39,22 +38,23 @@ export const Footer = () => {
         <HeroMosaic targetRef={contactoRef} variant="contacto" />
         <div className="container-main relative" style={{ zIndex: 1 }}>
           {/* ===== CONTACT SECTION (top) ===== */}
-          <div className="pt-20 md:pt-28 lg:pt-32 pb-16 md:pb-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div style={{ paddingTop: 96, paddingBottom: 96 }}>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: 56 }}>
               {/* Left: CTA copy */}
-              <div className="lg:col-span-7">
+              <div className="flex flex-col" style={{ gap: 20 }}>
                 <span
                   data-mosaic-avoid
+                  className="self-start inline-flex items-center"
                   style={{
-                    fontSize: '0.6875rem',
-                    letterSpacing: '0.32em',
+                    gap: 10,
+                    fontSize: 11,
+                    letterSpacing: '0.22em',
                     textTransform: 'uppercase',
-                    color: 'var(--tinta-60)',
+                    color: 'rgba(13, 15, 14, 0.68)',
                     fontWeight: 500,
-                    display: 'inline-block',
-                    marginBottom: '1.5rem',
                   }}
                 >
+                  <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--tinta)' }} />
                   Primera Etapa
                 </span>
 
@@ -62,27 +62,26 @@ export const Footer = () => {
                   data-mosaic-avoid
                   style={{
                     fontFamily: "'Cabinet Grotesk', sans-serif",
-                    fontSize: 'clamp(2rem, 4vw, 3.25rem)',
+                    fontSize: 'clamp(36px, 5vw, 56px)',
                     fontWeight: 500,
                     letterSpacing: '-0.03em',
-                    lineHeight: 1.05,
+                    lineHeight: 0.98,
                     color: 'var(--tinta)',
-                    maxWidth: '20ch',
-                    marginBottom: '1.75rem',
+                    maxWidth: '16ch',
+                    margin: 0,
                   }}
                 >
-                  Empieza por saber{' '}
-                  <span style={{ color: 'var(--tinta-60)' }}>qué automatizar</span>
+                  Empieza por saber qué automatizar
                 </h2>
 
                 <p
                   data-mosaic-avoid
                   style={{
-                    fontSize: '1rem',
-                    lineHeight: 1.65,
-                    color: 'var(--tinta)',
+                    fontSize: 17,
+                    lineHeight: 1.5,
+                    color: 'rgba(13, 15, 14, 0.68)',
                     maxWidth: '52ch',
-                    marginBottom: '2.5rem',
+                    margin: 0,
                     fontFamily: "'Inter', sans-serif",
                   }}
                 >
@@ -94,78 +93,70 @@ export const Footer = () => {
 
                 <a
                   href="mailto:hola@swaraya.ai"
-                  className="group inline-flex items-center gap-3 transition-all duration-300"
+                  className="group self-start inline-flex items-center gap-2 transition-colors duration-300 hover:!border-[color:var(--tinta)]"
                   style={{
-                    fontFamily: "'Cabinet Grotesk', sans-serif",
-                    fontSize: '1.125rem',
-                    fontWeight: 500,
-                    letterSpacing: '-0.015em',
+                    fontSize: 18,
                     color: 'var(--tinta)',
-                    borderBottom: '1px solid var(--tinta)',
-                    paddingBottom: '0.5rem',
+                    borderBottom: '1px solid rgba(13, 15, 14, 0.4)',
                   }}
                   data-testid="footer-cta-email"
                   data-mosaic-avoid
                 >
                   hola@swaraya.ai
-                  <ArrowRight
-                    className="transition-transform duration-300 group-hover:translate-x-1.5"
-                    size={18}
-                  />
                 </a>
 
                 {/* Datos de la oferta — reemplazan SEDE / DISPONIBILIDAD */}
                 <div
-                  className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-3 text-sm"
-                  style={{ color: 'var(--tinta)', fontFamily: "'Inter', sans-serif" }}
+                  className="flex flex-col"
+                  style={{ marginTop: 12, color: 'var(--tinta)', fontFamily: "'Inter', sans-serif" }}
                   data-testid="footer-oferta"
                   data-mosaic-avoid
                 >
-                  <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
-                      Duración
-                    </span>
-                    <span>2 semanas</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
-                      Entregable
-                    </span>
-                    <span>Mapa de criterio</span>
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span style={{ fontSize: '0.6875rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tinta-60)', fontWeight: 500 }}>
-                      Compromiso
-                    </span>
-                    <span>Ninguno de continuar</span>
-                  </div>
+                  {[
+                    ['Duración', '2 semanas'],
+                    ['Entregable', 'Mapa de criterio'],
+                    ['Compromiso', 'Ninguno de continuar'],
+                  ].map(([k, v], i, arr) => (
+                    <div
+                      key={k}
+                      className="flex justify-between"
+                      style={{
+                        gap: 16,
+                        padding: '14px 0',
+                        borderTop: '1px solid rgba(13, 15, 14, 0.16)',
+                        borderBottom: i === arr.length - 1 ? '1px solid rgba(13, 15, 14, 0.16)' : 0,
+                      }}
+                    >
+                      <span style={{ color: 'rgba(13, 15, 14, 0.68)' }}>{k}</span>
+                      <span>{v}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
               {/* Right: Form */}
-              <div className="lg:col-span-5">
+              <div>
                 <div
-                  className="relative p-7 md:p-8 rounded-xl contact-form-panel"
+                  className="relative rounded-xl contact-form-panel"
                   style={{
-                    background: 'var(--blanco)',
-                    border: '1.5px solid var(--tinta)',
+                    padding: 32,
+                    background: 'rgba(255, 255, 255, 0.55)',
+                    border: '1px solid rgba(13, 15, 14, 0.16)',
                   }}
                   data-mosaic-around
                 >
                   <h3
                     style={{
-                      fontSize: '0.6875rem',
-                      letterSpacing: '0.24em',
-                      textTransform: 'uppercase',
-                      color: 'var(--tinta-60)',
+                      fontFamily: 'var(--display)',
+                      fontSize: 24,
                       fontWeight: 500,
-                      marginBottom: '1.75rem',
+                      margin: '0 0 20px',
                     }}
                   >
                     O déjanos tus datos
                   </h3>
 
-                <form className="space-y-5" data-testid="footer-contact-form">
+                <form className="flex flex-col" style={{ gap: 16 }} data-testid="footer-contact-form">
                   {[
                     { id: 'name',         label: 'Nombre',           type: 'text',  placeholder: 'Tu nombre' },
                     { id: 'email',        label: 'Correo electrónico', type: 'email', placeholder: 'tu@correo.com' },
@@ -176,12 +167,9 @@ export const Footer = () => {
                         htmlFor={field.id}
                         style={{
                           display: 'block',
-                          fontSize: '0.6875rem',
-                          letterSpacing: '0.18em',
-                          textTransform: 'uppercase',
-                          color: 'var(--tinta-60)',
-                          fontWeight: 500,
-                          marginBottom: 8,
+                          fontSize: 14,
+                          color: 'var(--tinta)',
+                          marginBottom: 6,
                         }}
                       >
                         {field.label}
@@ -202,12 +190,9 @@ export const Footer = () => {
                       htmlFor="message"
                       style={{
                         display: 'block',
-                        fontSize: '0.6875rem',
-                        letterSpacing: '0.18em',
-                        textTransform: 'uppercase',
-                        color: 'var(--tinta-60)',
-                        fontWeight: 500,
-                        marginBottom: 8,
+                        fontSize: 14,
+                        color: 'var(--tinta)',
+                        marginBottom: 6,
                       }}
                     >
                       Mensaje
@@ -215,30 +200,36 @@ export const Footer = () => {
                     <textarea
                       id="message"
                       name="message"
-                      rows="3"
+                      rows="4"
                       placeholder="¿Qué proceso te gustaría dejar de hacer a mano?"
-                      className="contact-input resize-none"
+                      className="contact-input"
+                      style={{ resize: 'vertical', lineHeight: 1.45 }}
                       data-testid="footer-input-message"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="btn w-full mt-2 h-[42px] lg:h-[51px] px-6 rounded-md text-[0.8125rem] font-medium tracking-[-0.005em] transition-all duration-300 group inline-flex items-center justify-center gap-2"
+                    className="btn self-start inline-flex items-center justify-center"
                     style={{
-                      background: 'var(--brote)',             /* único lima de la sección */
-                      color: 'var(--sobre-brote)',
+                      height: 48,
+                      padding: '0 20px',
+                      fontSize: 16,
+                      fontWeight: 500,
+                      borderRadius: 8,
+                      background: 'var(--tinta)',             /* sólido tinta sobre bloque lima */
+                      color: 'var(--blanco)',
+                      transition: 'background-color 160ms ease',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = 'var(--brote-alto)';
+                      e.currentTarget.style.background = '#262826';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = 'var(--brote)';
+                      e.currentTarget.style.background = 'var(--tinta)';
                     }}
                     data-testid="footer-submit-button"
                   >
                     Solicitar diagnóstico
-                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </form>
               </div>
@@ -261,7 +252,8 @@ export const Footer = () => {
         {/* ===== DIVIDER + WORDMARK + NAV ===== */}
         <div
           ref={bottomRef}
-          className={`pt-16 md:pt-20 pb-12 reveal ${bottomVisible ? 'revealed' : ''}`}
+          className={`reveal ${bottomVisible ? 'revealed' : ''}`}
+          style={{ paddingTop: 64, paddingBottom: 32 }}
         >
           {/* Wordmark del footer — sistema unificado con el navbar.
               Componente canónico <Wordmark /> (mismo tamaño que el header); el píxel siempre es --brote,
@@ -269,27 +261,20 @@ export const Footer = () => {
           {/* Fila flexible: logo + manifiesto (1 1 280px) · columnas (0 1 120px) */}
           <div className="flex flex-wrap" style={{ gap: 40 }} data-testid="footer-fila">
             {/* Logo + manifiesto */}
-            <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <div className="mb-10">
+            <div className="flex flex-col" style={{ flex: '1 1 280px', minWidth: 0, gap: 16 }}>
+              <div>
                 <Wordmark data-testid="footer-wordmark" />
               </div>
-              <h4
-                style={{
-                  fontSize: '0.6875rem',
-                  letterSpacing: '0.24em',
-                  textTransform: 'uppercase',
-                  color: 'var(--blanco-60)',
-                  fontWeight: 500,
-                  marginBottom: 20,
-                }}
-              >
+              <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--blanco)', margin: 0 }}>
                 Manifiesto
               </h4>
               <p className="parrafo-seccion"
                 style={{
-                  fontSize: '0.875rem',
-                  lineHeight: 1.6,
+                  fontSize: 14,
+                  lineHeight: 1.5,
                   color: 'var(--blanco-60)',
+                  maxWidth: '42ch',
+                  margin: 0,
                   fontFamily: "'Inter', sans-serif",
                 }}
               >
@@ -299,191 +284,111 @@ export const Footer = () => {
 
               {/* SEDE + DISPONIBILIDAD — trasladados aquí desde la banda de contacto */}
               <div
-                className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2 max-w-md"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                className="flex flex-wrap"
+                style={{ gap: 24, fontSize: 13, color: 'var(--blanco-60)', fontFamily: "'Inter', sans-serif" }}
                 data-testid="footer-manifest-meta"
               >
-                <div className="flex flex-col gap-1">
-                  <span
-                    style={{
-                      fontSize: '0.6875rem',
-                      letterSpacing: '0.24em',
-                      textTransform: 'uppercase',
-                      color: 'var(--blanco-60)',
-                      fontWeight: 500,
-                    }}
-                  >
+                <div className="flex flex-col">
+                  <span style={{ color: 'var(--blanco)' }}>
                     Sede
                   </span>
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--blanco-60)' }}>
+                  <span>
                     Ciudad de México
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--blanco-60)' }}>
+                  <span>
                     LatAm + remoto
                   </span>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <span
-                    style={{
-                      fontSize: '0.6875rem',
-                      letterSpacing: '0.24em',
-                      textTransform: 'uppercase',
-                      color: 'var(--blanco-60)',
-                      fontWeight: 500,
-                    }}
-                  >
+                <div className="flex flex-col">
+                  <span style={{ color: 'var(--blanco)' }}>
                     Disponibilidad
                   </span>
-                  <span style={{ fontSize: '0.8125rem', color: 'var(--blanco-60)' }}>
+                  <span>
                     Lun – Vie · 9:00 – 19:00
                   </span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--blanco-60)' }}>
+                  <span>
                     Respuesta en 24 h hábiles
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="flex" style={{ gap: 40, flex: '0 0 440px', maxWidth: '100%', minWidth: 0 }} data-testid="footer-columnas">
             {[
               {
-                title: 'Trabajo',
-                items: [
-                  { label: 'Criterio', href: '/#criterio' },
-                  { label: 'Agentes',  href: '/#agentes' },
-                  { label: 'Método',   href: '/#metodo' },
-                  { label: 'Panel',    href: '/#panel' },
-                  { label: 'Contacto', href: '/#contacto' },
+                groups: [{
+                  title: 'Trabajo',
+                  items: [
+                    { label: 'Criterio', href: '/#criterio' },
+                    { label: 'Agentes',  href: '/#agentes' },
+                    { label: 'Método',   href: '/#metodo' },
+                    { label: 'Panel',    href: '/#panel' },
+                    { label: 'Contacto', href: '/#contacto' },
+                  ],
+                }],
+              },
+              {
+                groups: [
+                  { title: 'Recursos', items: [{ label: 'Blog', href: '/blog' }] },
+                  {
+                    title: 'Legal',
+                    items: [
+                      { label: 'Privacidad', href: '/privacidad' },
+                      { label: 'Términos', href: '/terminos' },
+                      { label: 'Devoluciones', href: '/devoluciones' },
+                    ],
+                  },
                 ],
               },
               {
-                title: 'Recursos',
-                items: [
-                  { label: 'Blog', href: '/blog' },
-                ],
+                groups: [{
+                  title: 'Iniciativas',
+                  items: initiatives.map((it) => ({ label: `${it.name}.`, href: it.url, external: true })),
+                }],
               },
-              {
-                title: 'Legal',
-                items: [
-                  { label: 'Privacidad', href: '/privacidad' },
-                  { label: 'Términos', href: '/terminos' },
-                  { label: 'Devoluciones', href: '/devoluciones' },
-                ],
-              },
-            ].map((col) => (
-              <div key={col.title} style={{ flex: '0 1 120px', minWidth: 0 }}>
-                <h4
-                  style={{
-                    fontSize: '0.6875rem',
-                    letterSpacing: '0.24em',
-                    textTransform: 'uppercase',
-                    color: 'var(--blanco-60)',
-                    fontWeight: 500,
-                    marginBottom: 20,
-                  }}
-                >
-                  {col.title}
-                </h4>
-                <ul className="flex flex-col gap-3">
-                  {col.items && col.items.map((item) => (
-                    <li key={item.label}>
-                      {item.external ? (
+            ].map((col, ci) => (
+              <div key={ci} className="flex flex-col" style={{ flex: '0 1 120px', minWidth: 0, gap: 10, fontSize: 14 }} data-testid={ci === 0 ? 'footer-columnas' : undefined}>
+                {col.groups.map((g, gi) => (
+                  <div key={g.title} className="contents">
+                    <h4 style={{ fontSize: 14, fontWeight: 500, color: 'var(--blanco)', margin: gi > 0 ? '14px 0 0' : 0 }}>
+                      {g.title}
+                    </h4>
+                    {g.items.map((item) => (
+                      item.external ? (
                         <a
+                          key={item.label}
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="nav-item text-sm transition-colors text-[color:var(--blanco-60)] hover:text-blanco"
+                          className="nav-item transition-colors text-[color:var(--blanco-60)] hover:text-blanco" style={{ fontSize: 14 }}
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
+                          key={item.label}
                           href={item.href}
-                          className="nav-item text-sm transition-colors text-[color:var(--blanco-60)] hover:text-blanco"
+                          className="nav-item transition-colors text-[color:var(--blanco-60)] hover:text-blanco" style={{ fontSize: 14 }}
                         >
                           {item.label}
                         </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                      )
+                    ))}
+                  </div>
+                ))}
               </div>
             ))}
-            </div>
           </div>
-
-          {/* Iniciativas — franja horizontal, autopoblada desde
-              /src/data/initiatives.js. Añadir una entrada al array
-              se refleja aquí automáticamente. */}
-          {initiatives.length > 0 && (
-            <div
-              className="mt-12 md:mt-14 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
-              style={{ borderTop: '1px solid var(--blanco-14)' }}
-            >
-              <h4
-                style={{
-                  fontSize: '0.6875rem',
-                  letterSpacing: '0.24em',
-                  textTransform: 'uppercase',
-                  color: 'var(--blanco-60)',
-                  fontWeight: 500,
-                }}
-              >
-                Iniciativas
-              </h4>
-              <ul className="flex flex-wrap items-center gap-x-12 md:gap-x-14 gap-y-5">
-                {initiatives.map((it) => (
-                  <li key={it.id} className="flex items-center">
-                    <a
-                      href={it.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nav-item initiative-logo inline-flex items-center"
-                      aria-label={`Visitar ${it.name}`}
-                    >
-                      {it.logo ? (
-                        <img
-                          src={it.logo}
-                          alt={it.logoAlt || it.name}
-                          style={{
-                            height: `${it.footerHeightPx ?? 20}px`,
-                            width: 'auto',
-                            display: 'block',
-                          }}
-                        />
-                      ) : (
-                        <span
-                          className="initiative-wordmark"
-                          style={{
-                            fontFamily: "'Cabinet Grotesk', sans-serif",
-                            fontWeight: 500,
-                            fontSize: '20px',
-                            lineHeight: 1,
-                            letterSpacing: '-0.02em',
-                            color: 'var(--blanco)',
-                            textTransform: 'lowercase',
-                            display: 'inline-block',
-                          }}
-                        >
-                          {it.name}
-                          <span aria-hidden="true" style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--blanco-60)' }} />
-                        </span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
 
           {/* Bottom row */}
           <div
-            className="mt-10 pt-6 flex flex-col md:flex-row justify-between gap-4 text-xs"
+            className="flex flex-wrap justify-between"
             style={{
+              gap: 12,
+              marginTop: 56,
+              paddingTop: 20,
               borderTop: '1px solid var(--blanco-14)',
               color: 'var(--blanco-60)',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              fontSize: 12,
             }}
           >
             <span>© {year} swaraya, S. de R. L. de C. V.</span>
@@ -499,10 +404,10 @@ export const Footer = () => {
            Foco heredado del :focus-visible global (outline 2px texto). */
         .contact-input {
           width: 100%;
-          min-height: 44px;
-          padding: 12px 14px;
-          background: var(--blanco);
-          border: 1px solid var(--grafito);
+          min-height: 42px;
+          padding: 10px 12px;
+          background: rgba(255, 255, 255, 0.55);
+          border: 1px solid rgba(13, 15, 14, 0.16);
           border-radius: var(--r-md);
           color: var(--tinta);
           font-family: 'Inter', sans-serif;

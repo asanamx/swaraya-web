@@ -1,17 +1,15 @@
 'use client';
 
-import { ArrowUpRight } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import useScrollReveal from '../hooks/useScrollReveal';
-import NivelMockup from './NivelMockup';
+import { NivelPanel } from './NivelMockup';
 
 /**
- * ResearchDomains — v3.0 · índice editorial.
- *
- * Tres niveles de destilación de criterio (conocimiento, decisión, voz).
- * Formato: columna izquierda con label/titular/bajada; columna derecha
- * con lista numerada separada por hairlines + cierre atenuado.
- *
- * Sin cards, sin sombras, sin iconografía de color. Solo hairlines.
+ * ResearchDomains — «Destilación de Criterio».
+ * Alineado a «Swaraya Home Bits v3»: encabezado a todo el ancho, lista de
+ * tres niveles (botones) a la izquierda y un panel de producto a la derecha
+ * que muestra el nivel activo. Rotación automática cada 4.5 s con barra de
+ * llenado de 2px sobre la fila activa; las inactivas quedan al 45%.
  */
 
 const levels = [
@@ -35,140 +33,133 @@ const levels = [
   },
 ];
 
+const CICLO_MS = 4500;
+
 export const ResearchDomains = () => {
   const [headerRef, headerVisible] = useScrollReveal({ threshold: 0.2 });
-  const [listRef, listVisible] = useScrollReveal({ threshold: 0.08 });
+  const [level, setLevel] = useState(0);
+  const [cycle, setCycle] = useState(0);
+  const [reduce, setReduce] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setReduce(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
+  const schedule = useCallback(() => {
+    clearTimeout(timer.current);
+    if (reduce) return;
+    timer.current = setTimeout(() => {
+      setCycle((c) => c + 1);
+      setLevel((l) => (l + 1) % 3);
+    }, CICLO_MS);
+  }, [reduce]);
+
+  useEffect(() => {
+    schedule();
+    return () => clearTimeout(timer.current);
+  }, [level, cycle, schedule]);
+
+  const pick = (i) => {
+    setCycle((c) => c + 1);
+    setLevel(i);
+  };
 
   return (
     <section
-      id="criterio"
-      className="section-padding-lg relative border-t border-borde-alfa"
+      className="section-padding-lg relative"
       style={{ background: 'var(--blanco)' }}
       data-testid="research-domains-section"
     >
       <div className="container-main">
-        <div className="grid lg:grid-cols-12 gap-10 md:gap-14 lg:gap-20 items-start">
-          {/* Encabezado — 5 columnas */}
-          <div
-            ref={headerRef}
-            className={`lg:col-span-5 min-w-0 lg:sticky lg:top-32 reveal ${headerVisible ? 'revealed' : ''}`}
-          >
-            <span
-              className="label-accent block mb-6"
-              data-testid="research-label"
-            >
-              Destilación de Criterio
-            </span>
-            <h2 className="heading-xl mb-5" data-testid="research-headline">
-              Tres niveles para{' '}
-              <span style={{ color: 'var(--texto-apoyo)' }}>
-                convertir oficio en sistema
-              </span>
-            </h2>
-            <p className="body-large" data-testid="research-subtext">
-              Separar estos tres niveles es lo que permite que tu gente lea sus
-              propias reglas, las cambie cuando quiera, y que el sistema no sea
-              una caja cerrada.
-            </p>
-          </div>
+        <div ref={headerRef} className={`reveal ${headerVisible ? 'revealed' : ''}`}>
+          <span className="label-accent block" data-testid="research-label">
+            Destilación de Criterio
+          </span>
+          <h2 className="heading-xl" style={{ margin: 0, maxWidth: '22ch', lineHeight: 1.05 }} data-testid="research-headline">
+            Tres niveles para convertir oficio en sistema
+          </h2>
+          <p className="body-large" style={{ maxWidth: 590, margin: '20px 0 56px' }} data-testid="research-subtext">
+            Separar estos tres niveles es lo que permite que tu gente lea sus
+            propias reglas, las cambie cuando quiera, y que el sistema no sea
+            una caja cerrada.
+          </p>
+        </div>
 
-          {/* Índice editorial — 7 columnas */}
-          <div
-            ref={listRef}
-            className={`lg:col-span-7 min-w-0 reveal-stagger ${listVisible ? 'revealed' : ''}`}
-          >
-            <ul>
-              {levels.map(({ number, title, description }, i) => (
-                <li
+        <div
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 48, alignItems: 'start' }}
+        >
+          <div className="flex flex-col">
+            {levels.map(({ number, title, description }, i) => {
+              const on = i === level;
+              return (
+                <button
                   key={number}
-                  className="fila group relative transition-colors duration-300"
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.background = 'var(--superficie)')
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.background = 'transparent')
-                  }
+                  type="button"
+                  onClick={() => pick(i)}
+                  aria-pressed={on ? 'true' : 'false'}
+                  className="relative flex text-left"
+                  style={{
+                    gap: 20,
+                    alignItems: 'baseline',
+                    padding: '24px 0',
+                    border: 0,
+                    borderTop: '1px solid rgba(13,15,14,0.10)',
+                    background: 'none',
+                    color: 'var(--tinta)',
+                    cursor: 'pointer',
+                    opacity: on ? 1 : 0.45,
+                    transition: 'opacity 200ms ease',
+                  }}
                   data-testid={`domain-row-${i + 1}`}
                 >
-                  <div className="flex items-start gap-5 md:gap-8 py-6 md:py-7 pr-2">
-                    {/* Número fantasma */}
-                    <span
-                      className="select-none flex-shrink-0 transition-colors duration-300 tabular-nums"
-                      style={{
-                        fontFamily: "'Cabinet Grotesk', sans-serif",
-                        fontWeight: 500,
-                        fontSize: 'clamp(1.5rem, 2.4vw, 1.875rem)',
-                        lineHeight: 1,
-                        letterSpacing: '-0.03em',
-                        color: 'var(--texto-apoyo)',
-                        minWidth: 44,
-                      }}
-                    >
-                      {number}
+                  <span aria-hidden="true" className="absolute left-0 overflow-hidden" style={{ top: -1, height: 2, width: '100%' }}>
+                    {on && (
+                      <span
+                        key={`lv${cycle}`}
+                        className={reduce ? '' : 'sw-fill'}
+                        style={{ display: 'block', height: 2, background: 'var(--tinta)', width: reduce ? '100%' : '0%' }}
+                      />
+                    )}
+                  </span>
+                  <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 24, color: '#6e6d6b', minWidth: '2.5ch' }}>
+                    {number}
+                  </span>
+                  <span style={{ flex: 1 }}>
+                    <span style={{ display: 'block', fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 26, lineHeight: 1.14 }}>
+                      {title}
                     </span>
-
-                    {/* Contenido */}
-                    <div className="flex-1 flex flex-col gap-2">
-                      <h3
-                        style={{
-                          fontFamily: "'Cabinet Grotesk', sans-serif",
-                          fontWeight: 500,
-                          fontSize: 'clamp(1.125rem, 1.5vw, 1.375rem)',
-                          letterSpacing: '-0.02em',
-                          lineHeight: 1.2,
-                          color: 'var(--texto)',
-                        }}
-                      >
-                        {title}
-                      </h3>
-                      <p
-                        style={{
-                          fontFamily: "'Inter', sans-serif",
-                          fontSize: '0.9375rem',
-                          lineHeight: 1.65,
-                          color: 'var(--texto-apoyo)',
-                          maxWidth: '54ch',
-                        }}
-                      >
-                        {description}
-                      </p>
-                    </div>
-
-                    {/* Flecha — aparece en hover */}
-                    <span
-                      aria-hidden="true"
-                      className="flex-shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-400"
-                      style={{ color: 'var(--texto-apoyo)', marginTop: 6 }}
-                    >
-                      <ArrowUpRight className="w-5 h-5" strokeWidth={1.6} />
+                    <span style={{ display: 'block', fontSize: 16, lineHeight: 1.45, color: 'rgba(13,15,14,0.6)', marginTop: 6, maxWidth: '44ch' }}>
+                      {description}
                     </span>
-                  </div>
-                  {/* Mockup a todo el ancho de la fila; en md+ se alinea con el título */}
-                  <div className="pb-7 md:pl-[76px] pr-2 min-w-0">
-                    <NivelMockup nivel={i + 1} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            {/* Cierre atenuado — bajo la última hairline */}
-            <p
-              className="mt-6 md:mt-8 max-w-[54ch]"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.8125rem',
-                lineHeight: 1.6,
-                color: 'var(--texto-apoyo)',
-                fontWeight: 400,
-              }}
-              data-testid="research-closing"
-            >
-              Un modelo nuevo llega cada pocos meses, y llega igual de ignorante
-              sobre tu operación. Lo que destilamos contigo no caduca con la
-              siguiente versión: se queda contigo.
-            </p>
+                  </span>
+                </button>
+              );
+            })}
+            <div style={{ borderTop: '1px solid rgba(13,15,14,0.10)' }} />
           </div>
+
+          <NivelPanel nivel={level + 1} />
         </div>
+
+        <p
+          style={{
+            fontFamily: "'Newsreader', serif",
+            fontStyle: 'italic',
+            fontWeight: 400,
+            fontSize: 'clamp(20px, 2.2vw, 26px)',
+            lineHeight: 1.4,
+            maxWidth: '44ch',
+            margin: '64px 0 0',
+            color: 'var(--tinta)',
+          }}
+          data-testid="research-closing"
+        >
+          Un modelo nuevo llega cada pocos meses, y llega igual de ignorante
+          sobre tu operación. Lo que destilamos contigo no caduca con la
+          siguiente versión: se queda contigo.
+        </p>
       </div>
     </section>
   );

@@ -54,20 +54,18 @@ const PixelStrip = () => {
       canvas.style.width = `${w}px`; canvas.style.height = `${STRIP_H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, STRIP_H);
-      const cols = Math.floor((w + STEP - CELL) / STEP);
-      const rows = Math.floor((STRIP_H + STEP - CELL) / STEP);
-      const ox = Math.floor((w - (cols * STEP - (STEP - CELL))) / 2);
+      // Referencia: rejilla desde el origen (+1px), 0.6% de chispas lima al 70%.
+      const cols = Math.ceil(w / STEP);
+      const rows = Math.ceil(STRIP_H / STEP);
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
-          const h = hash2(i + 11, j + 101);
-          const x = ox + i * STEP, y = j * STEP;
-          if (h > 0.988) {
-            ctx.fillStyle = h > 0.996 ? '#c8e824' : 'rgba(200,232,36,.55)'; // chispa lima ocasional
+          if (hash2(i + 11, j + 101) < 0.006) {
+            ctx.fillStyle = 'rgba(200,232,36,0.7)';
           } else {
             const a = 0.025 + hash2(i * 3 + 7, j * 5 + 13) * 0.07;       // tinta 2.5% – 9.5%
             ctx.fillStyle = `rgba(13,15,14,${a.toFixed(3)})`;
           }
-          ctx.fillRect(x, y, CELL, CELL);
+          ctx.fillRect(i * STEP + 1, j * STEP + 1, CELL, CELL);
         }
       }
     };
@@ -87,12 +85,13 @@ const Nombres = ({ hidden = false }) => (
         key={n}
         className="whitespace-nowrap"
         style={{
-          marginRight: 28,
+          flex: '0 0 auto',
+          padding: '0 28px',
           fontFamily: 'var(--display)',
           fontWeight: 500,
           fontSize: 20,
           lineHeight: 1.2,
-          letterSpacing: '-0.01em',
+          letterSpacing: '-0.02em',
           color: 'rgba(13,15,14,.72)',
         }}
       >
@@ -114,35 +113,30 @@ const ClientStrip = () => (
         maxWidth: 1200,
         borderLeft: '1px solid rgba(13,15,14,.10)',
         borderRight: '1px solid rgba(13,15,14,.10)',
-        backgroundImage: 'radial-gradient(rgba(13,15,14,.13) 1px, transparent 1px)',
-        backgroundSize: '10px 10px',
       }}
     >
-      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 px-5 md:px-8 pt-7 pb-5">
+      <div style={{ padding: '18px 0 20px', overflow: 'hidden', backgroundImage: 'radial-gradient(rgba(13,15,14,.13) 1px, transparent 1px)', backgroundSize: '10px 10px' }}>
         <p
-          className="shrink-0 m-0 md:max-w-[250px]"
-          style={{ fontFamily: 'var(--ui)', fontSize: 15, lineHeight: 1.45, color: 'rgba(13,15,14,.68)' }}
+          style={{ fontFamily: 'var(--ui)', fontSize: 15, lineHeight: 1.4, color: 'rgba(13,15,14,.68)', margin: '0 24px 14px', maxWidth: 590 }}
         >
           Equipos que ya deciden con su propio criterio.
         </p>
         <div
-          className="relative flex-1 min-w-0 overflow-hidden"
+          className="relative overflow-hidden"
           style={{
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)',
-            maskImage: 'linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
+            maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)',
           }}
           data-testid="client-marquee"
         >
-          <div className="franja-loop flex w-max">
+          <div className="franja-loop flex w-max items-center">
             <Nombres />
             <Nombres hidden />
           </div>
         </div>
       </div>
-      <div className="px-5 md:px-8 pb-5">
-        <div className="w-full overflow-hidden">
-          <PixelStrip />
-        </div>
+      <div className="w-full overflow-hidden" style={{ borderTop: '1px solid rgba(13,15,14,.10)' }}>
+        <PixelStrip />
       </div>
     </div>
   </section>

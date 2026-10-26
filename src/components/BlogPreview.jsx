@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { getRecentPosts } from '../lib/sanity';
 
@@ -38,28 +38,28 @@ export const BlogPreview = () => {
   };
 
   return (
-    <section className="section-padding bg-blanco border-t border-borde-alfa" id="blog">
+    <section className="bg-blanco" style={{ paddingTop: 64, paddingBottom: 96 }} id="blog">
       <div className="container-main">
-        {/* Header */}
+        {/* Header · referencia: hairline superior + 32px, botón gris 42px */}
         <div 
           ref={headerRef}
-          className={`flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16 reveal ${headerVisible ? 'revealed' : ''}`}
+          className={`flex flex-wrap items-end justify-between reveal ${headerVisible ? 'revealed' : ''}`}
+          style={{ gap: 20, paddingTop: 32, borderTop: '1px solid rgba(13,15,14,0.10)', marginBottom: 48 }}
         >
-          <div className="max-w-xl">
-            <span className="label-accent mb-4 md:mb-5 block">
+          <div>
+            <span className="label-accent block">
               Insights
             </span>
-            <h2 className="heading-xl">
-              Perspectivas sobre <span className="text-tinta">inteligencia aplicada</span>
+            <h2 className="heading-xl" style={{ margin: 0, lineHeight: 1.05 }}>
+              Perspectivas sobre inteligencia aplicada
             </h2>
           </div>
           
           <Link 
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-[color:var(--texto-apoyo)] hover:text-[color:var(--texto)] transition-colors group"
+            className="btn inline-flex items-center rounded-md transition-colors bg-[color:var(--tinta-06)] hover:bg-[color:var(--tinta-10)] text-[color:var(--tinta)]" style={{ height: 42, padding: '0 18px', fontSize: 15, fontWeight: 500 }}
           >
             Ver todos los artículos
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
 

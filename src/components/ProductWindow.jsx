@@ -94,7 +94,7 @@ const BotonChico = ({ children, solido = false }) => (
 );
 
 const Titulo = ({ children }) => (
-  <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--tinta-60)' }}>
+  <div style={{ fontSize: 10, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#6e6d6b' }}>
     {children}
   </div>
 );
@@ -262,7 +262,13 @@ export default function ProductWindow({ className = '', style, ...rest }) {
     const on = () => setReduced(mq.matches);
     on();
     mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
+    // Control externo: las tarjetas de «Lo que recibes» abren su vista aquí.
+    const pick = (e) => { if (TABS.some((t) => t.id === e.detail)) setActive(e.detail); };
+    window.addEventListener('sw-panel-tab', pick);
+    return () => {
+      mq.removeEventListener?.('change', on);
+      window.removeEventListener('sw-panel-tab', pick);
+    };
   }, []);
 
   useEffect(() => {
@@ -291,7 +297,7 @@ export default function ProductWindow({ className = '', style, ...rest }) {
 
   return (
     <div
-      className={`relative w-full mx-auto flex overflow-hidden rounded-xl h-[560px] lg:h-[600px] ${className}`}
+      className={`relative w-full mx-auto flex flex-col overflow-hidden rounded-xl ${className}`}
       style={{
         maxWidth: 1200,
         background: 'var(--blanco)',
@@ -308,33 +314,81 @@ export default function ProductWindow({ className = '', style, ...rest }) {
       data-testid="product-window"
       {...rest}
     >
+      {/* Pestañas · referencia: 4 columnas, 64px, pastilla de icono 8px */}
+      <div role="tablist" aria-label="Vistas del panel" className="grid grid-cols-4 shrink-0" style={{ borderBottom: '1px solid var(--grafito)' }} onKeyDown={onKey}>
+        {TABS.map((t, i) => {
+          const on = t.id === active;
+          return (
+            <button
+              key={t.id}
+              ref={(el) => { tabRefs.current[t.id] = el; }}
+              role="tab"
+              type="button"
+              id={`${uid}-tab-${t.id}`}
+              aria-selected={on}
+              aria-controls={`${uid}-panel`}
+              tabIndex={on ? 0 : -1}
+              onClick={() => setActive(t.id)}
+              className="tab flex items-center text-left min-w-0"
+              style={{
+                gap: 'clamp(8px, 1vw, 12px)',
+                minHeight: 64,
+                padding: '10px clamp(10px, 1.6vw, 20px)',
+                marginBottom: -1,
+                borderRight: i < TABS.length - 1 ? '1px solid var(--borde-alfa)' : 0,
+                borderBottom: on ? '2px solid var(--tinta)' : '2px solid transparent',
+                background: on ? 'var(--blanco)' : 'var(--niebla)',
+                color: on ? 'var(--tinta)' : 'var(--tinta-60)',
+                fontSize: 'clamp(13px, 1.2vw, 16px)',
+                fontWeight: 500,
+                lineHeight: 1.2,
+              }}
+              data-testid={`pw-tab-${t.id}`}
+            >
+              <span
+                aria-hidden="true"
+                className="hidden sm:grid place-items-center shrink-0"
+                style={{
+                  width: 'clamp(24px, 2.4vw, 32px)',
+                  height: 'clamp(24px, 2.4vw, 32px)',
+                  borderRadius: 'var(--r-lg)',
+                  background: on ? 'var(--tinta)' : 'var(--tinta-06)',
+                }}
+              >
+                <span style={{ width: 7, height: 7, background: on ? 'var(--brote)' : 'var(--tinta-60)' }} />
+              </span>
+              <span className="min-w-0">{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex h-[560px] lg:h-[600px] min-h-0">
       {/* Barra lateral */}
       <aside
         className="hidden lg:flex flex-col shrink-0"
-        style={{ width: 200, background: 'var(--niebla)', borderRight: '1px solid var(--grafito)' }}
+        style={{ width: 200, background: 'var(--niebla)', borderRight: '1px solid var(--borde-alfa)', padding: '14px 10px' }}
         aria-label="Menú del panel"
       >
-        <div className="flex items-center" style={{ height: 48, padding: '0 16px', borderBottom: '1px solid var(--grafito)' }}>
-          <Wordmark style={{ fontSize: 17 }} />
+        <div className="flex items-center" style={{ padding: '4px 10px 12px' }}>
+          <Wordmark style={{ fontSize: 19 }} />
         </div>
-        <nav className="flex-1 overflow-hidden" style={{ padding: '12px 8px' }}>
+        <nav className="flex-1 overflow-hidden">
           {NAV.map((g) => (
-            <div key={g.group} style={{ marginBottom: 12 }}>
-              <div style={{ padding: '0 8px 4px' }}><Titulo>{g.group}</Titulo></div>
+            <div key={g.group}>
+              <div style={{ padding: '14px 10px 6px' }}><Titulo>{g.group}</Titulo></div>
               {g.items.map((it) => {
                 const on = it.tab && it.tab === active;
                 const base = {
-                  height: 30, padding: '0 8px', borderRadius: 'var(--r-md)', fontSize: 13,
-                  display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left',
+                  height: 34, padding: '0 10px', borderRadius: 6, fontSize: 13,
+                  display: 'flex', alignItems: 'center', gap: 10, width: '100%', textAlign: 'left',
                   background: on ? 'var(--blanco)' : 'transparent',
-                  border: on ? '1px solid var(--grafito)' : '1px solid transparent',
-                  color: on ? 'var(--tinta)' : 'var(--tinta-60)',
+                  border: 0,
+                  boxShadow: on ? '0 0 0 1px #d3d2d0' : 'none',
+                  color: on ? 'var(--tinta)' : 'rgba(13,15,14,0.68)',
                   fontWeight: on ? 500 : 400,
                 };
-                const pixel = on ? (
-                  <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--tinta)', display: 'inline-block', flexShrink: 0 }} />
-                ) : (
-                  <span aria-hidden="true" style={{ width: 5, height: 5, display: 'inline-block', flexShrink: 0 }} />
+                const pixel = (
+                  <span aria-hidden="true" style={{ width: 5, height: 5, background: on ? 'var(--brote)' : 'rgba(13,15,14,0.35)', display: 'inline-block', flexShrink: 0 }} />
                 );
                 return it.tab ? (
                   <button key={it.label} type="button" style={base} onClick={() => setActive(it.tab)} aria-current={on ? 'page' : undefined}>
@@ -348,10 +402,10 @@ export default function ProductWindow({ className = '', style, ...rest }) {
           ))}
         </nav>
         {/* Selector de cliente invertido */}
-        <div style={{ padding: 8 }}>
+        <div style={{ marginTop: 'auto' }}>
           <div
-            className="invertido flex items-center justify-between gap-2 rounded-md"
-            style={{ background: '#141414', padding: '8px 10px' }}
+            className="invertido flex items-center justify-between gap-2"
+            style={{ background: '#141414', padding: '10px 12px', borderRadius: 8 }}
           >
             <div className="min-w-0">
               <div style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--blanco-60)' }}>Cliente</div>
@@ -366,59 +420,29 @@ export default function ProductWindow({ className = '', style, ...rest }) {
 
       {/* Contenido */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="flex items-center justify-between gap-4 shrink-0" style={{ height: 48, padding: '0 20px', borderBottom: '1px solid var(--grafito)' }}>
+        <header className="flex items-center justify-between gap-3 shrink-0" style={{ height: 48, padding: '0 20px', borderBottom: '1px solid var(--borde-alfa)' }}>
           <nav aria-label="Ruta" className="min-w-0 truncate" style={{ color: 'var(--tinta-60)' }}>
             <span className="hidden sm:inline">Lomas del Valle Residencial</span>
             <span className="hidden sm:inline" aria-hidden="true">{'  /  '}</span>
             <span style={{ color: 'var(--tinta)', fontWeight: 500 }}>{current.label}</span>
           </nav>
-          <span className="inline-flex items-center gap-2 shrink-0" style={{ color: 'var(--tinta-60)', fontSize: 12 }}>
-            <span aria-hidden="true" style={{ width: 6, height: 6, background: 'var(--tinta-60)', display: 'inline-block' }} />
-            Motor · sin consultas todavía
+          <span className="inline-flex items-center gap-2 shrink-0 rounded-md" style={{ color: 'var(--tinta-60)', height: 28, padding: '0 10px', background: 'rgba(13,15,14,0.04)' }}>
+            <span aria-hidden="true" style={{ width: 5, height: 5, background: 'var(--tinta-60)', display: 'inline-block' }} />
+            <span style={{ color: 'var(--tinta)', fontWeight: 500 }}>Motor</span> · sin consultas todavía
           </span>
         </header>
-
-        <div role="tablist" aria-label="Vistas del panel" className="flex shrink-0 overflow-x-auto" style={{ height: 40, padding: '0 20px', gap: 20, borderBottom: '1px solid var(--borde-alfa)' }} onKeyDown={onKey}>
-          {TABS.map((t) => {
-            const on = t.id === active;
-            return (
-              <button
-                key={t.id}
-                ref={(el) => { tabRefs.current[t.id] = el; }}
-                role="tab"
-                type="button"
-                id={`${uid}-tab-${t.id}`}
-                aria-selected={on}
-                aria-controls={`${uid}-panel`}
-                tabIndex={on ? 0 : -1}
-                onClick={() => setActive(t.id)}
-                className="tab whitespace-nowrap"
-                style={{
-                  height: 40,
-                  fontSize: 13,
-                  fontWeight: on ? 500 : 400,
-                  color: on ? 'var(--tinta)' : 'var(--tinta-60)',
-                  borderBottom: on ? '2px solid var(--tinta)' : '2px solid transparent',
-                  marginBottom: -1,
-                }}
-                data-testid={`pw-tab-${t.id}`}
-              >
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
 
         <div
           role="tabpanel"
           id={`${uid}-panel`}
           aria-labelledby={`${uid}-tab-${active}`}
           className="flex-1 min-h-0 overflow-hidden"
-          style={{ padding: '16px 20px' }}
+          style={{ padding: '20px 22px 24px' }}
           data-testid={`pw-panel-${active}`}
         >
           <Panel />
         </div>
+      </div>
       </div>
     </div>
   );

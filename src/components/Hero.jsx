@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import LiveRow from './LiveRow';
 import HeroMosaic from './HeroMosaic';
 import ProductWindow from './ProductWindow';
 
+/**
+ * Hero · alineado a «Swaraya Home Bits v3» (referencia).
+ * Las garantías de arquitectura y el «↓ Continúa» viven ahora en
+ * <ModelosFrontera />, debajo de la franja de clientes, como en la referencia.
+ */
 export const Hero = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const heroRef = useRef(null);
@@ -20,105 +23,69 @@ export const Hero = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Stagger delays para el titular (bloque 7 · motion contenido)
-  const line1Delay = 100;
-  const line2Delay = 180;
-  const line3Delay = 260;
+  const enter = (delay) => ({
+    opacity: isLoaded ? 1 : 0,
+    transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
+    transition: `opacity 600ms cubic-bezier(0.2,0.6,0.2,1) ${delay}ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) ${delay}ms`,
+  });
 
   return (
     <section
-      className="hero relative min-h-screen overflow-hidden"
-      style={{ background: 'var(--blanco)', color: 'var(--tinta)' }}
+      className="hero relative overflow-hidden"
+      style={{ background: 'var(--blanco)', color: 'var(--tinta)', isolation: 'isolate', paddingBottom: 72 }}
       data-testid="hero-section"
       ref={heroRef}
     >
       {/* Mosaico de píxeles — detrás de todo, sin eventos de puntero */}
       <HeroMosaic targetRef={heroRef} />
 
-      {/* Content */}
       <div className="container-main relative z-10">
         <div
-          className="flex flex-col justify-center min-h-screen pt-24 md:pt-32 pb-24 md:pb-32"
+          className="flex flex-col"
+          style={{ paddingTop: 'calc(72px + clamp(56px, 8vw, 112px))', maxWidth: 900 }}
         >
           {/* Eyebrow */}
           <div
-            className="self-start flex items-center gap-3 mb-8 md:mb-12 reveal-motion"
-            style={{
-              fontSize: '0.75rem',
-              letterSpacing: '0.32em',
-              textTransform: 'uppercase',
-              color: 'var(--piedra)',
-              fontWeight: 500,
-              transitionDelay: '40ms',
-              opacity: isLoaded ? 1 : 0,
-              transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1), transform 600ms cubic-bezier(0.2,0.6,0.2,1)',
-            }}
+            className="self-start inline-flex items-center"
+            style={{ gap: 10, fontSize: 15, color: 'var(--tinta)', fontWeight: 500, ...enter(40) }}
             data-testid="hero-eyebrow"
             data-mosaic-avoid
           >
-            <span aria-hidden="true" style={{ width: 28, height: 1, background: 'var(--grafito)' }} />
+            <span aria-hidden="true" style={{ width: 7, height: 7, background: 'var(--brote)', flexShrink: 0 }} />
             Agencia de Inteligencia Aplicada
           </div>
 
-          {/* Headline · 3 líneas forzadas, tercera en brote */}
+          {/* Headline · 3 líneas forzadas */}
           <h1
-            className="m-0 max-w-[14ch] self-start"
+            className="self-start"
             style={{
+              margin: '28px 0 0',
               fontFamily: "'Cabinet Grotesk', sans-serif",
-              fontSize: 'clamp(2.5rem, 6.4vw, 5.75rem)',
-              lineHeight: 0.98,
-              letterSpacing: '-0.035em',
+              fontSize: 'clamp(44px, 7.5vw, 88px)',
+              lineHeight: 1.02,
+              letterSpacing: '-0.045em',
               fontWeight: 500,
               color: 'var(--tinta)',
             }}
             data-testid="hero-headline"
             data-mosaic-avoid
           >
-            <span
-              style={{
-                display: 'block',
-                opacity: isLoaded ? 1 : 0,
-                transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-                transition: `opacity 600ms cubic-bezier(0.2,0.6,0.2,1) ${line1Delay}ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) ${line1Delay}ms`,
-              }}
-            >
-              Tu mejor criterio,
-            </span>
-            <span
-              style={{
-                display: 'block',
-                opacity: isLoaded ? 1 : 0,
-                transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-                transition: `opacity 600ms cubic-bezier(0.2,0.6,0.2,1) ${line2Delay}ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) ${line2Delay}ms`,
-              }}
-            >
-              aplicado todos
-            </span>
-            <span
-              style={{
-                display: 'block',
-                opacity: isLoaded ? 1 : 0,
-                transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-                transition: `opacity 600ms cubic-bezier(0.2,0.6,0.2,1) ${line3Delay}ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) ${line3Delay}ms`,
-              }}
-            >
-              los días.
-            </span>
+            <span style={{ display: 'block', ...enter(100) }}>Tu mejor criterio,</span>
+            <span style={{ display: 'block', ...enter(180) }}>aplicado todos</span>
+            <span style={{ display: 'block', ...enter(260) }}>los días.</span>
           </h1>
 
           {/* Subhead */}
           <p
-            className="mt-10 md:mt-12 max-w-[820px]"
             style={{
-              fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
-              lineHeight: 1.55,
-              color: 'var(--tinta-60)',
+              margin: '28px 0 0',
+              maxWidth: 820,
+              fontSize: 'clamp(17px, 1.6vw, 22px)',
+              lineHeight: 1.4,
+              color: 'rgba(13, 15, 14, 0.72)',
               fontFamily: "'Inter', sans-serif",
               fontWeight: 400,
-              opacity: isLoaded ? 1 : 0,
-              transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1) 340ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) 340ms',
+              ...enter(340),
             }}
             data-testid="hero-subhead"
             data-mosaic-avoid
@@ -130,231 +97,72 @@ export const Hero = () => {
 
           {/* CTAs */}
           <div
-            className="mt-12 md:mt-14 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
-            style={{
-              opacity: isLoaded ? 1 : 0,
-              transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1) 420ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) 420ms',
-            }}
+            className="flex flex-wrap items-center"
+            data-ref="ctas"
+            style={{ marginTop: 36, gap: 12, ...enter(420) }}
           >
             <button
               onClick={() => scrollToSection('#contacto')}
               data-mosaic-avoid
-              className="btn inline-flex items-center justify-center gap-3 rounded-md transition-all duration-300"
+              className="btn inline-flex items-center justify-center rounded-lg"
               style={{
                 height: 48,
-                padding: '0 28px',
+                padding: '0 20px',
                 background: 'var(--brote)',
-                color: 'var(--tinta)',                     /* tinta oscura sobre miel · ≈7.8:1 ✓ */
+                color: 'var(--tinta)',
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
-                fontSize: '0.9375rem',
-                letterSpacing: '0.005em',
+                fontSize: 16,
+                transition: 'background-color 160ms ease',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'var(--brote-alto)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--brote)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--brote-alto)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--brote)'; }}
               data-testid="hero-cta-primary"
             >
               Agendar diagnóstico
-              <ArrowRight size={16} />
             </button>
             <button
               onClick={() => scrollToSection('#metodo')}
               data-mosaic-avoid
-              className="btn inline-flex items-center justify-center rounded-md transition-all duration-300"
+              className="btn inline-flex items-center justify-center rounded-lg"
               style={{
                 height: 48,
-                padding: '0 28px',
+                padding: '0 20px',
                 background: 'var(--blanco)',
                 color: 'var(--tinta)',
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
-                fontSize: '0.9375rem',
-                letterSpacing: '0.005em',
+                fontSize: 16,
                 border: '1px solid var(--grafito)',
+                transition: 'background-color 160ms ease',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'var(--niebla)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'var(--blanco)';
-              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--niebla)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--blanco)'; }}
               data-testid="hero-cta-secondary"
             >
               Ver el método
             </button>
           </div>
 
-          {/* Fila viva — momento signature (bajo el titular) */}
+          {/* Indicador vivo · píxel lima que parpadea */}
           <div
-            className="mt-8 md:mt-10 max-w-xl"
-            style={{
-              opacity: isLoaded ? 1 : 0,
-              transform: isLoaded ? 'translateY(0)' : 'translateY(12px)',
-              transition: 'opacity 600ms cubic-bezier(0.2,0.6,0.2,1) 500ms, transform 600ms cubic-bezier(0.2,0.6,0.2,1) 500ms',
-            }}
+            className="self-start inline-flex items-center"
+            style={{ gap: 10, marginTop: 20, fontSize: 14, color: 'rgba(13,15,14,0.68)', ...enter(500) }}
             data-testid="hero-signals"
             data-mosaic-avoid
           >
-            <LiveRow label="Agentes en producción" onDark={false} dotCount={6} />
-          </div>
-
-          {/* Ventana del producto — encima del mosaico, limpia; el mosaico
-              la rodea y corre ~40px por detrás de sus orillas. */}
-          <ProductWindow
-            style={{ marginTop: 56, zIndex: 1 }}
-            data-mosaic-window
-            data-testid="hero-product-window"
-          />
-
-          {/* Garantías de arquitectura — reemplaza la franja de logos.
-              Bloque autónomo: intro atenuada + 4 columnas con separadores
-              hairline. Mismo espaciado vertical que la franja anterior
-              (mt-20/28 + pt-8/10 + border-t). */}
-          <div
-            className="mt-20 md:mt-28 pt-8 md:pt-10 border-t max-w-[1100px]"
-            style={{ borderColor: 'var(--borde-alfa)' }}
-            data-testid="hero-guarantees"
-            data-mosaic-avoid
-          >
-            {/* Intro atenuada */}
-            <p
-              className="mb-5 md:mb-6 max-w-[62ch]"
-              style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: '0.8125rem',
-                lineHeight: 1.5,
-                color: 'var(--tinta-60)',
-                fontWeight: 400,
-              }}
-            >
-              Construimos sobre los modelos frontera de la industria, sin que
-              tu operación quede atada a ninguno de ellos.
-            </p>
-
-            {/* Grid de 4 garantías con hairlines internas */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  title: 'Modelos intercambiables',
-                  body: 'Cambiamos de proveedor sin rehacer tu sistema. La arquitectura no depende de una sola casa.',
-                },
-                {
-                  title: 'Tus datos, tu casa',
-                  body: 'Operación en tu infraestructura o en servidor dedicado, con residencia en México si la necesitas.',
-                },
-                {
-                  title: 'Decisiones trazables',
-                  body: 'Cada salida del sistema queda registrada con su origen y su regla. Auditable de principio a fin.',
-                },
-                {
-                  title: 'Reversible siempre',
-                  body: 'Ningún proceso queda sin control humano. Todo paso se aprueba, se corrige o se revierte.',
-                },
-              ].map((g, i, arr) => {
-                const isLast = i === arr.length - 1;
-                return (
-                  <div
-                    key={g.title}
-                    className="guarantee-cell"
-                    style={{
-                      padding: '14px 20px 14px 0',
-                      borderBottom: isLast
-                        ? 'none'
-                        : '1px solid var(--borde-alfa)',
-                    }}
-                    data-testid={`guarantee-${i + 1}`}
-                  >
-                    <h3
-                      style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: '0.8125rem',
-                        fontWeight: 500,
-                        letterSpacing: '-0.005em',
-                        color: 'var(--tinta)',
-                        marginBottom: 6,
-                      }}
-                    >
-                      {g.title}
-                    </h3>
-                    <p
-                      style={{
-                        fontFamily: "'Inter', sans-serif",
-                        fontSize: '0.75rem',
-                        lineHeight: 1.5,
-                        color: 'var(--tinta-60)',
-                        margin: 0,
-                        maxWidth: '32ch',
-                      }}
-                    >
-                      {g.body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Responsive borders — vertical en sm/lg, horizontal en móvil.
-                Móvil (<640): border-bottom entre celdas (excepto última) via inline style.
-                Tablet (640–1023): 2 cols. Borde izq. en cells pares (2,4). Borde inferior en fila 1 (cells 1,2).
-                Desktop (1024+): 4 cols. Borde izq. en cells 2,3,4. */}
-            <style jsx>{`
-              @media (min-width: 640px) and (max-width: 1023.98px) {
-                .guarantee-cell {
-                  padding: 14px 20px !important;
-                  border-bottom: none !important;
-                  border-left: none !important;
-                  min-height: 78px;
-                }
-                .guarantee-cell:nth-child(2n+1) {
-                  padding-left: 0 !important;
-                }
-                .guarantee-cell:nth-child(2n) {
-                  border-left: 1px solid var(--borde-alfa) !important;
-                }
-                .guarantee-cell:nth-child(-n+2) {
-                  border-bottom: 1px solid var(--borde-alfa) !important;
-                }
-              }
-              @media (min-width: 1024px) {
-                .guarantee-cell {
-                  padding: 6px 24px !important;
-                  border-bottom: none !important;
-                  border-left: 1px solid var(--borde-alfa) !important;
-                  min-height: 64px;
-                }
-                .guarantee-cell:first-child {
-                  border-left: none !important;
-                  padding-left: 0 !important;
-                }
-              }
-            `}</style>
+            <span aria-hidden="true" className="sw-blink" style={{ display: 'inline-block', width: 8, height: 8, background: 'var(--brote)' }} />
+            Agentes en producción
           </div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div
-        data-mosaic-avoid
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block"
-        style={{
-          opacity: isLoaded ? 1 : 0,
-          transition: 'opacity 1.2s ease 0.6s',
-          fontSize: '0.6875rem',
-          letterSpacing: '0.24em',
-          textTransform: 'uppercase',
-          color: 'var(--tinta-60)',
-        }}
-      >
-        ↓  Continúa
+        {/* Ventana del producto */}
+        <ProductWindow
+          style={{ marginTop: 'clamp(56px, 7vw, 88px)', zIndex: 1 }}
+          data-mosaic-window
+          data-testid="hero-product-window"
+        />
       </div>
-
     </section>
   );
 };

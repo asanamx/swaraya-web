@@ -107,9 +107,9 @@ export const Navbar = () => {
     ? 'var(--blanco-60)'
     : onDarkHero
       ? 'var(--blanco-60)'             // blanco al 60% sobre oscuro
-      : 'var(--tinta)';                // enlaces en tinta sobre blanco
+      : 'var(--tinta-60)';             // referencia: tinta al 60%, hover tinta
 
-  const navHoverColor = 'var(--tinta-60)';
+  const navHoverColor = 'var(--tinta)';
 
   // Background del navbar — cuatro estados posibles:
   //   1. Mobile menu abierto → dark sólido
@@ -170,23 +170,9 @@ export const Navbar = () => {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-9 xl:gap-10" data-mosaic-avoid>
+          <div className="hidden lg:flex items-center" style={{ gap: 'clamp(14px, 2.2vw, 28px)' }} data-mosaic-avoid>
             {navLinks.map((link, idx) => (
               <div key={link.name} className="flex items-center">
-                {/* Separador visual antes de Blog: destino distinto (no
-                    es una sección de la portada). */}
-                {link.separated ? (
-                  <span
-                    aria-hidden="true"
-                    className="hidden lg:inline-block mr-9 xl:mr-10"
-                    style={{
-                      width: 1,
-                      height: 14,
-                      background: navMutedColor,
-                      opacity: 0.35,
-                    }}
-                  />
-                ) : null}
                 {link.isRoute ? (
                   <Link
                     href={link.href}
@@ -195,7 +181,6 @@ export const Navbar = () => {
                       fontFamily: "'Inter', sans-serif",
                       fontSize: 15,
                       fontWeight: 500,
-                      letterSpacing: '0.005em',
                       color: 'var(--tinta)',
                       background: 'var(--blanco)',
                       border: '1px solid var(--grafito)',
@@ -218,7 +203,6 @@ export const Navbar = () => {
                       fontFamily: "'Inter', sans-serif",
                       fontSize: 15,
                       fontWeight: 400,
-                      letterSpacing: '0.005em',
                       color: navMutedColor,
                       transition: 'color 420ms cubic-bezier(0.22, 1, 0.36, 1)',
                     }}

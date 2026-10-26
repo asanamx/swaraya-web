@@ -61,7 +61,7 @@ const sstep = (a, b, v) => smooth(clamp01((v - a) / (b - a)));
 const VARIANTES = {
   hero: { tints: TINTS, solids: true },
   contacto: {
-    tints: ['rgba(13,15,14,.05)', 'rgba(13,15,14,.10)', 'rgba(13,15,14,.15)', 'rgba(13,15,14,.20)'],
+    tints: ['rgba(13,15,14,.05)', 'rgba(13,15,14,.09)', 'rgba(13,15,14,.14)', 'rgba(13,15,14,.20)'],
     solids: false,
   },
 };
