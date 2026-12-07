@@ -1,0 +1,9 @@
+export { default as Logo } from './Logo';
+export { default as Bit } from './Bit';
+export { default as Kicker } from './Kicker';
+export { default as Folio } from './Folio';
+export { default as Cota } from './Cota';
+export { default as Nota } from './Nota';
+export { default as Sello } from './Sello';
+export { default as PenMark } from './PenMark';
+export { default as Underline } from './Underline';

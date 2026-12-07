@@ -70,14 +70,14 @@ export const metadata = {
     images: [`${SITE_URL}/api/og`],
   },
   icons: {
+    // v10 · identidad noche: «s» marfil con bit lima sobre carbón.
     icon: [
-      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-192.png',   sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png',   sizes: '512x512', type: 'image/png' },
+      { url: '/favicon-noche-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-noche-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-noche-512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
-      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-touch-icon-noche.png', sizes: '180x180', type: 'image/png' },
     ],
     other: [
       { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#C8E824' }, // --brote
