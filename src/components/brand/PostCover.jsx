@@ -1,8 +1,12 @@
 /**
- * <PostCover src={url} seed="slug" ratio="16 / 10" /> · portada de post v10.
- * Foto en duotono carbón → marfil (gris + multiply marfil + lighten carbón)
- * con una capa de bits encima: rejilla 16×10, ~18% de celdas en carbón y una
- * sola en lima (con línea suave de 1 px por dentro: va sobre fondo claro).
+ * <PostCover src seed ratio cols tint animate fill side /> · portada de post.
+ * Foto en duotono (gris + multiply + lighten carbón) con capa de bits encima.
+ *  - tint:    'lima' (luces en lima #C8E824) | 'marfil' (luces en marfil)
+ *  - cols:    columnas de la rejilla de bits (más columnas = bits más chicos)
+ *  - animate: los bits se encienden una sola vez, en orden (sin bucle);
+ *             con prefers-reduced-motion aparecen ya en su estado final
+ *  - fill:    ocupa todo el contenedor (para usarla como fondo)
+ *  - side:    'izq' | 'der' fuerza el lado donde se agrupan los bits
  * Determinista por semilla (igual en servidor y cliente). Sin foto → BitCover.
  */
 import BitCover from './BitCover';
@@ -19,45 +23,61 @@ const rng = (seed) => {
   };
 };
 
-const COLS = 16;
+const CSS = `
+@keyframes pcvIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.pcv-anim .pcv-b{opacity:0;transform-box:fill-box;transform-origin:center;animation:pcvIn .32s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 14ms + 200ms)}
+@media (prefers-reduced-motion:reduce){.pcv-anim .pcv-b{animation:none;opacity:1;transform:none}}
+`;
 
-const PostCover = ({ src, seed = 'swaraya', ratio = '16 / 10', alt = '', width = 900, className, priority = false }) => {
-  if (!src) return <BitCover seed={seed} ratio={ratio} />;
+const PostCover = ({
+  src, seed = 'swaraya', ratio = '16 / 10', alt = '', width = 900, className, priority = false,
+  cols = 24, tint = 'lima', animate = false, fill = false, side, style,
+}) => {
+  if (!src) return fill ? null : <BitCover seed={seed} ratio={ratio} />;
   const [rw, rh] = ratio.split('/').map((n) => parseFloat(n));
-  const rows = Math.max(4, Math.round((COLS * rh) / rw));
+  const rows = Math.max(4, Math.round((cols * rh) / rw));
   const r = rng(String(seed));
-  // Los bits se concentran en una franja (izquierda o derecha) para dejar ver la foto.
-  const side = r() < 0.5 ? 0 : 1;
+  const ladoAzar = r() < 0.5 ? 'izq' : 'der';
+  const lado = side || ladoAzar;
   const cells = [];
   for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < COLS; x++) {
-      const bias = side === 0 ? 1 - x / COLS : x / COLS;
-      if (r() < 0.34 * bias * bias) cells.push([x, y]);
+    for (let x = 0; x < cols; x++) {
+      const bias = lado === 'izq' ? 1 - x / cols : x / cols;
+      if (r() < 0.3 * bias * bias) cells.push([x, y]);
     }
   }
   const sig = cells.length ? Math.floor(r() * cells.length) : -1;
+  // Orden de encendido: barrido desde el lado de los bits hacia el centro.
+  const orden = cells.map(([x, y], i) => ({ i, d: (lado === 'izq' ? x : cols - x) + y * 0.35 }))
+    .sort((a, b) => a.d - b.d).reduce((m, o, n) => { m[o.i] = n; return m; }, {});
   const url = src.includes('cdn.sanity.io') ? `${src}?w=${width}&auto=format&q=80` : src;
+  const luz = tint === 'lima' ? '#C8E824' : '#F2F1EB';
+
+  const box = fill
+    ? { position: 'absolute', inset: 0 }
+    : { position: 'relative', aspectRatio: ratio };
 
   return (
-    <div className={className} style={{ position: 'relative', aspectRatio: ratio, overflow: 'hidden', background: '#101010', isolation: 'isolate' }}>
+    <div className={`${animate ? 'pcv-anim ' : ''}${className || ''}`} style={{ ...box, overflow: 'hidden', background: '#101010', isolation: 'isolate', ...style }}>
+      {animate && <style dangerouslySetInnerHTML={{ __html: CSS }} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={url}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.08)' }}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.1)' }}
       />
-      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#F2F1EB', mixBlendMode: 'multiply' }} />
+      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: luz, mixBlendMode: 'multiply' }} />
       <span aria-hidden="true" style={{ position: 'absolute', inset: 0, background: '#101010', mixBlendMode: 'lighten' }} />
-      <svg viewBox={`0 0 ${COLS * 10} ${rows * 10}`} preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+      <svg viewBox={`0 0 ${cols * 10} ${rows * 10}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
         {cells.map(([x, y], i) => (
           i === sig ? (
-            <g key={i}>
-              <rect x={x * 10 + 1.5} y={y * 10 + 1.5} width="7" height="7" fill="var(--signal)" />
-              <rect x={x * 10 + 1.7} y={y * 10 + 1.7} width="6.6" height="6.6" fill="none" stroke="rgba(16,16,16,.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <g key={i} className="pcv-b" style={{ '--i': orden[i] }}>
+              <rect x={x * 10 + 2} y={y * 10 + 2} width="6" height="6" fill="#C8E824" />
+              <rect x={x * 10 + 2.2} y={y * 10 + 2.2} width="5.6" height="5.6" fill="none" stroke="rgba(16,16,16,.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             </g>
           ) : (
-            <rect key={i} x={x * 10 + 1.5} y={y * 10 + 1.5} width="7" height="7" fill="#101010" fillOpacity=".88" />
+            <rect key={i} className="pcv-b" style={{ '--i': orden[i] }} x={x * 10 + 2} y={y * 10 + 2} width="6" height="6" fill="#101010" fillOpacity=".9" />
           )
         ))}
       </svg>

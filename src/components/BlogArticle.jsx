@@ -91,6 +91,10 @@ const CSS = `
 .ba-tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
 .ba-tags a{color:var(--text-3);transition:color .15s}
 .ba-tags a:hover{color:var(--text)}
+.ba-hd{position:relative;overflow:hidden}
+.ba-hd.has-img{padding:120px 0 112px}
+.ba-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(16,16,16,.94) 0%,rgba(16,16,16,.86) 45%,rgba(16,16,16,.42) 100%)}
+@media (max-width:900px){.ba-hd.has-img{padding:64px 0 64px}.ba-scrim{background:rgba(16,16,16,.84)}}
 .ba-cover{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
 .ba-wrap{max-width:720px;margin:72px auto 0}
 .v10-prose{font-size:17px;line-height:1.8;color:var(--text-2)}
@@ -170,7 +174,14 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
       {/* Cabecera */}
-      <section data-theme="noche" className="sx-hd grain" data-screen-label="Artículo · cabecera">
+      <section data-theme="noche" className={`sx-hd ba-hd ${post.coverImage ? 'has-img' : 'grain'}`} data-screen-label="Artículo · cabecera">
+        {/* Fondo: la foto del post en tono lima con bits que se encienden una vez. */}
+        {post.coverImage && (
+          <>
+            <PostCover fill src={post.coverImage} seed={post.slug || post.title || ''} ratio="21 / 9" cols={42} side="der" tint="lima" animate width={2000} alt="" priority />
+            <span className="ba-scrim" aria-hidden="true" />
+          </>
+        )}
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Link href="/blog" className="v-back mono-label" data-testid="article-back">
             <span aria-hidden="true">←</span> Todos los artículos
@@ -196,9 +207,9 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       {/* Lectura */}
       <article data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
         <div className="sx-in">
-          <div className="ba-cover"><PostCover src={post.coverImage} seed={post.slug || post.title || ''} ratio="21 / 9" width={1600} alt="" priority /></div>
+          {!post.coverImage && <div className="ba-cover"><PostCover src={post.coverImage} seed={post.slug || post.title || ''} ratio="21 / 9" /></div>}
 
-          <div className="ba-wrap">
+          <div className="ba-wrap" style={post.coverImage ? { marginTop: 0 } : undefined}>
             {segments.map((segment, index) => (
               segment.type === 'video'
                 ? <YouTubeEmbed key={`video-${index}`} videoId={segment.videoId} title={segment.title} />

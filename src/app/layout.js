@@ -92,6 +92,14 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${archivo.variable} ${manrope.variable} ${plex.variable}`}>
+      <head>
+        {/* Fuentes del hero de glifos (GlyphHero): Cabinet Grotesk 500 (Fontshare) e Inter 400/500 (Google). */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
+      </head>
       <body>
         {children}
         <ChatWidget />

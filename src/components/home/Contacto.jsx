@@ -18,7 +18,7 @@ const CSS = `
 .ct-datos b{display:block;font-family:var(--f-ui);font-size:19px;font-weight:700;margin-top:10px}
 .home-bits .ct-mail{display:inline-block;font-size:26px;margin-top:56px;color:#101010}
 .home-bits .ct-mail:hover{color:#101010;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.ct-form{background:#101010;color:#F2F1EB;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.ct-form{scroll-margin-top:100px;background:#101010;color:#F2F1EB;border-radius:12px;padding:32px;display:flex;flex-direction:column;gap:16px}
 .ct-form label{display:flex;flex-direction:column;gap:10px;font-family:var(--f-ui);font-size:14px;font-weight:500}
 .ct-form input,.ct-form textarea{height:46px;padding:0 14px;background:transparent;color:#F2F1EB;border:1px solid rgba(242,241,235,.2);border-radius:6px;font-family:var(--f-ui);font-size:15px;transition:border-color .15s}
 .ct-form textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
@@ -49,7 +49,7 @@ export default function Contacto() {
           <a href="mailto:hola@swaraya.ai" className="display ct-mail">hola@swaraya.ai</a>
         </div>
 
-        <form className="ct-form" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
+        <form id="demo" className="ct-form" onSubmit={(e) => e.preventDefault()} data-testid="contact-form">
           <span className="mono-label" style={{ color: 'rgba(242,241,235,.5)', marginBottom: 4 }}>O déjanos tus datos</span>
           <label>Nombre<input type="text" name="nombre" autoComplete="name" /></label>
           <label>Correo electrónico<input type="email" name="correo" autoComplete="email" /></label>

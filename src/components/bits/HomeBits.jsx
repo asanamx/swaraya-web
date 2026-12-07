@@ -13,7 +13,7 @@ import React, { useEffect, useReducer, useRef } from 'react';
 import { HomeBitsLogic } from './homeBitsLogic';
 import { HOVER_CSS } from './HomeBitsMarkup';
 import SiteNav from '@/components/home/SiteNav';
-import Hero from '@/components/home/Hero';
+import GlyphHero from '@/components/GlyphHero';
 import Logos from '@/components/home/Logos';
 import Arquitectura from '@/components/home/Arquitectura';
 import Problema from '@/components/home/Problema';
@@ -73,7 +73,7 @@ export default function HomeBits() {
     <div className="home-bits" data-theme="dia">
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
       <SiteNav />
-      <Hero />
+      <GlyphHero />
       <Logos />
       <Arquitectura />
       <Problema />
