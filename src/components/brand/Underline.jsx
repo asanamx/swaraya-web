@@ -21,17 +21,19 @@ export const underPath = (width, seed = 1) => {
   return d;
 };
 
-const Underline = ({ width = 200, seed = 1, style, className, pathClassName, pathStyle }) => (
+// fluid: el SVG se estira al 100% del contenedor (la palabra) sin engrosar el trazo.
+const Underline = ({ width = 200, seed = 1, fluid = false, style, className, pathClassName, pathStyle }) => (
   <svg
-    width={width}
+    width={fluid ? '100%' : width}
     height={H}
+    preserveAspectRatio={fluid ? 'none' : undefined}
     viewBox={`0 0 ${width} ${H}`}
     fill="none"
     aria-hidden="true"
     className={className}
     style={{ overflow: 'visible', display: 'block', ...style }}
   >
-    <path d={underPath(width, seed)} pathLength={1} className={pathClassName} style={pathStyle} stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <path d={underPath(width, seed)} pathLength={1} className={pathClassName} style={pathStyle} stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" vectorEffect={fluid ? 'non-scaling-stroke' : undefined} />
   </svg>
 );
 

@@ -182,9 +182,9 @@ export default function Hero() {
             <span className="hx-line" style={{ transitionDelay: '0ms' }}>
               Tu mejor{' '}
               <span className="hx-crit">
-                criterio,
-                <Underline width={420} seed={7} className="hx-u" pathClassName="hx-upath" />
-              </span>
+                criterio
+                <Underline width={340} seed={7} fluid className="hx-u" pathClassName="hx-upath" />
+              </span>,
             </span>
             <span className="hx-line" style={{ transitionDelay: '60ms' }}>aplicado todos</span>
             <span className="hx-line" style={{ transitionDelay: '120ms' }}>los días.</span>
@@ -194,9 +194,9 @@ export default function Hero() {
             <span className="hx-line" style={{ transitionDelay: '0ms' }}>Tu mejor</span>
             <span className="hx-line" style={{ transitionDelay: '60ms' }}>
               <span className="hx-crit">
-                criterio,
-                <Underline width={180} seed={7} className="hx-u" pathClassName="hx-upath" style={{ bottom: -4 }} />
-              </span>
+                criterio
+                <Underline width={150} seed={7} fluid className="hx-u" pathClassName="hx-upath" style={{ bottom: -4 }} />
+              </span>,
             </span>
             <span className="hx-line" style={{ transitionDelay: '120ms' }}>aplicado</span>
             <span className="hx-line" style={{ transitionDelay: '180ms' }}>todos los días.</span>
