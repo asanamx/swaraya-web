@@ -7,11 +7,11 @@
  * disparado por useReveal (único hook de entradas del sitio) ·
  * consola sube 40px + parallax máx. 8%. Todo se apaga con reduced-motion.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bit, Underline } from '@/components/brand';
 import { seeded } from '@/components/brand/seed';
 import useReveal from '@/hooks/useReveal';
-import CampoBits from './CampoBits';
+import CampoBits, { LIMA_DELAY_MS } from './CampoBits';
 import Bitacora from './Bitacora';
 import Cota from '@/components/brand/Cota';
 
@@ -80,9 +80,10 @@ const CSS = `
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
 @keyframes hx-pa{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
 @keyframes hx-pb{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
-.hx-campo[data-p="a"] .hx-cell[data-v="2"]{animation:hx-pa .9s steps(1,end)}
-.hx-campo[data-p="b"] .hx-cell[data-v="2"]{animation:hx-pb .9s steps(1,end)}
-@media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}.hx-aside .bt{display:none}}
+@keyframes hx-ca{0%{opacity:.15}100%{opacity:.15}}
+@keyframes hx-cb{0%{opacity:.15}100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.hx-cell{animation:none !important}}
+@media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}}
 .hx-top{position:relative}
 @media (max-width:900px){
   .hx{height:auto;min-height:calc(100svh - 64px)}
@@ -124,8 +125,22 @@ const Campo = ({ rows = 6, className }) => (
 export default function Hero() {
   const [sec, go] = useReveal();
   const [done, setDone] = useState(false);
-  const [pulso, setPulso] = useState(0);
-  const onDecision = useCallback(() => setPulso((p) => p + 1), []);
+  // Ciclo del campo: cada 3.6 s entra un dato (cadena de bits) y sale una
+  // decisión (parpadea el lima); al terminar cambia la línea de abajo.
+  const [paso, setPaso] = useState(0);
+  const [linea, setLinea] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let t;
+    const id = setInterval(() => {
+      setPaso((p) => {
+        const nx = p + 1;
+        t = setTimeout(() => setLinea(nx), LIMA_DELAY_MS + 640);
+        return nx;
+      });
+    }, 3600);
+    return () => { clearInterval(id); clearTimeout(t); };
+  }, []);
   const shot = useRef(null);
 
   // Al terminar la entrada, la consola pasa a seguir el parallax sin transición.
@@ -178,12 +193,12 @@ export default function Hero() {
           </p>
           {/* Campo de bits original (entrada en tinta, salida en lima) + bitácora:
               cada decisión nueva hace parpadear el bit lima. */}
-          <div data-p={pulso ? (pulso % 2 ? 'a' : 'b') : undefined} className="hx-campo"><CampoBits className="hx-grid" /></div>
-          <Bitacora onDecision={onDecision} />
+          <CampoBits className="hx-grid" paso={paso} />
+          <Bitacora n={linea} />
         </aside>
         <div className="hx-top">
         {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
-        <div className="hx-m hx-mgly"><CampoBits rows={6} className="hx-mgrid" /></div>
+        <div className="hx-m hx-mgly"><CampoBits rows={6} className="hx-mgrid" paso={paso} /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
