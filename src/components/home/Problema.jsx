@@ -18,7 +18,7 @@ const FILAS = [
 const CSS = `
 .pb{border-top:1px solid var(--line)}
 .pb-grid{display:grid;grid-template-columns:520px 1fr;gap:80px;align-items:start}
-.pb-h2{font-size:50px;margin:22px 0 0}
+.pb-h2{font-size:56px;margin:22px 0 0}
 .pb-lead{font-family:var(--f-ui);font-size:17px;line-height:1.65;color:var(--text-2);margin:36px 0 0;max-width:520px}
 .pb-tab{padding-top:30px}
 .pb-2{display:grid;grid-template-columns:1fr 1fr;gap:40px}

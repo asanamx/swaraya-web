@@ -15,7 +15,7 @@ const ITEMS = [
 
 const CSS = `
 .cp-grid{display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:start}
-.cp-h2{font-size:40px;margin:22px 0 0;line-height:1.05}
+.cp-h2{font-size:44px;margin:22px 0 0;line-height:1.05}
 .cp-lead{font-family:var(--f-ui);font-size:15px;line-height:1.65;color:var(--text-2);margin:24px 0 0;max-width:360px}
 .cp-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line-2)}
 .cp-row{display:grid;grid-template-columns:50px 1fr 280px;gap:0;padding:26px 0 24px;border-top:1px solid var(--line-2)}
