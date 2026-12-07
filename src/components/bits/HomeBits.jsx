@@ -2,14 +2,16 @@
 
 /**
  * HomeBits — home completo según «Swaraya Home Bits v3.dc.html».
- * El markup (HomeBitsMarkup.jsx) es la conversión literal del <x-dc> de la
+ * Paso 8 v10: todas las secciones son componentes de /components/home; el
+ * markup antiguo (HomeBitsMarkup.jsx) ya no se renderiza, solo se usa HOVER_CSS.
+ * Origen: conversión literal del <x-dc> de la
  * referencia; la lógica (homeBitsLogic.js) es la clase Component portada tal
  * cual. Aquí solo se monta la instancia y se fuerza el render en setState.
  * Ajustes de sitio (rutas reales): ver ROUTES más abajo.
  */
 import React, { useEffect, useReducer, useRef } from 'react';
 import { HomeBitsLogic } from './homeBitsLogic';
-import HomeBitsMarkup, { HOVER_CSS } from './HomeBitsMarkup';
+import { HOVER_CSS } from './HomeBitsMarkup';
 import SiteNav from '@/components/home/SiteNav';
 import Hero from '@/components/home/Hero';
 import Logos from '@/components/home/Logos';
@@ -20,6 +22,10 @@ import Agentes from '@/components/home/Agentes';
 import Metodo from '@/components/home/Metodo';
 import Compromisos from '@/components/home/Compromisos';
 import Panel from '@/components/home/Panel';
+import Iniciativas from '@/components/home/Iniciativas';
+import Insights from '@/components/home/Insights';
+import Contacto from '@/components/home/Contacto';
+import SiteFooter from '@/components/home/SiteFooter';
 
 // Estilos globales del <helmet> de la referencia, acotados a .home-bits.
 const HELMET_CSS = `
@@ -62,7 +68,6 @@ export default function HomeBits() {
     };
   }, []);
 
-  const v = inst.current.renderVals();
 
   return (
     <div className="home-bits" data-theme="dia">
@@ -77,7 +82,10 @@ export default function HomeBits() {
       <Metodo />
       <Compromisos />
       <Panel />
-      <HomeBitsMarkup v={v} />
+      <Iniciativas />
+      <Insights />
+      <Contacto />
+      <SiteFooter />
     </div>
   );
 }
