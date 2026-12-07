@@ -20,8 +20,16 @@ const CSS = `
 .ft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .home-bits .ft ul a{font-family:var(--f-ui);font-size:15px;color:var(--text)}
 .home-bits .ft ul a:hover{color:var(--bit)}
-.ft-cota{margin-top:72px}
-.ft-logo{margin-top:56px;color:var(--text)}
+.ft-mark{--w:560px;--h:calc(var(--w) * 968 / 4835);--l:64px;position:relative;margin-top:88px;padding:118px 0 0 var(--l)}
+.ft-logo{width:var(--w);color:var(--text)}
+.ft-out{position:absolute;top:0;left:var(--l);display:flex;flex-direction:column;gap:6px;color:var(--text-2)}
+.ft-out .nota,.ft-in .nota{text-transform:lowercase;letter-spacing:.04em}
+.ft-lead{position:absolute;left:calc(var(--l) + var(--w) * 650 / 4835);top:46px;height:calc(118px - 46px + var(--h) * 140 / 968);width:1px;background:var(--text-3)}
+.ft-hc{position:absolute;top:66px;left:var(--l);width:var(--w);color:var(--text-3)}
+.ft-vc{position:absolute;left:0;top:118px;width:16px;height:var(--h);border-top:1px solid var(--text-3);border-bottom:1px solid var(--text-3)}
+.ft-vc::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--text-3)}
+.ft-in{margin-top:36px;color:var(--text-2)}
+@media (max-width:700px){.ft-mark{--w:calc(100vw - 44px - var(--l));--l:28px}.ft-hc{display:none}.ft-vc{width:12px}}
 .ft-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:96px;color:var(--text-3)}
 .ft-z{position:relative;z-index:2}
 @media (max-width:1000px){.ft-cols{grid-template-columns:1fr 1fr}.ft-cols>div:first-child{grid-column:1/-1}}
@@ -52,8 +60,16 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <Cota label="1280" className="ft-cota" />
-        <div className="ft-logo"><Logo style={{ width: '100%', height: 'auto' }} /></div>
+        {/* Wordmark anotado (como la lámina de marca): cota de ancho, cota de alto
+            y notas del bit de salida (la decisión) y del bit de entrada (el dato). */}
+        <div className="ft-mark" aria-label="swaraya">
+          <div className="ft-out mono-label"><span>Bit de salida</span><span className="nota">la decisión</span></div>
+          <span className="ft-lead" aria-hidden="true" />
+          <div className="ft-hc" aria-hidden="true"><Cota label="560" /></div>
+          <span className="ft-vc" aria-hidden="true" />
+          <div className="ft-logo"><Logo style={{ width: '100%', height: 'auto', display: 'block' }} /></div>
+          <div className="ft-in mono-label">Bit de entrada <span className="nota">· el dato</span></div>
+        </div>
         <div className="ft-base mono-label">
           <span>© 2026 swaraya, S. de R. L. de C. V.</span>
           <span>entra un dato, sale una decisión</span>
