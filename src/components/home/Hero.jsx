@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Bit, Underline } from '@/components/brand';
 import { seeded } from '@/components/brand/seed';
 import useReveal from '@/hooks/useReveal';
-import GlyphRotator from './GlyphRotator';
+import PersonajeRotator from './PersonajeRotator';
 import Cota from '@/components/brand/Cota';
 
 const CONSOLA = 'https://customer-assets-jai6qajn.emergentagent.net/job_nextjs-swaraya/artifacts/4a02af3c756a5423_consola-resumen.webp';
@@ -168,12 +168,12 @@ export default function Hero() {
           <p className="nota" style={{ margin: 0, textAlign: 'right' }}>
             <b>Glifo de agente</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
           </p>
-          {/* Un glifo a la vez, rotando por familia (antes: campo de bits al azar). */}
-          <GlyphRotator size={12} />
+          {/* Un personaje de agente a la vez (antes: glifos por familia). */}
+          <PersonajeRotator size={4} />
         </aside>
         <div className="hx-top">
         {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
-        <div className="hx-m hx-mgly"><GlyphRotator size={10} /></div>
+        <div className="hx-m hx-mgly"><PersonajeRotator size={3} /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
