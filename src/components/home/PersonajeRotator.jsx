@@ -4,12 +4,12 @@
  * PersonajeRotator · un personaje de agente a la vez (nueve de los doce de
  * swaraya-personajes-v7.json), en el lugar donde antes rotaba el glifo.
  *
- * Versión sobria: el personaje trabaja en su lugar, sobre el piso (línea de
- * 1 px, como las cotas), rebota y enciende su piloto lima; al terminar su
- * turno se cambia por el siguiente con un corte seco (sin caminar ni
- * desvanecer). Caminar queda reservado al Bit que llega a Contacto, para que
- * el movimiento cuente una sola historia. El texto tiene caja fija.
- * Un solo bit lima a la vez. Con prefers-reduced-motion queda fijo el primero.
+ * Versión sobria: sin piso y sin caminar. El personaje está quieto; lo único
+ * que se mueve es su piloto lima, que parpadea. Al terminar su turno se
+ * desvanece y aparece el siguiente (fade out / fade in). Caminar queda
+ * reservado al Bit que llega a Contacto. El texto tiene caja fija.
+ * Un solo bit lima a la vez. Con prefers-reduced-motion queda fijo el primero,
+ * con el piloto encendido y sin parpadeo.
  */
 import { useEffect, useState } from 'react';
 import { AgentCharacter, LISTA } from '@/components/personajes/personajes';
@@ -19,13 +19,19 @@ const OMITIDOS = ['medicina', 'cocina', 'bit'];
 const ROTA = LISTA.filter((p) => !OMITIDOS.includes(p.id));
 
 const TURNO_MS = 3200;
+const FADE_MS = 450;
 
-export default function PersonajeRotator({ size = 5, stage = 240, label = 260, lines = 2, align = 'right' }) {
+// Parpadeo del piloto (mismo ritmo que sw-parpadeo de personajes.css).
+const CSS = `
+@keyframes pr-blink{0%,49.9%{opacity:1}50%,100%{opacity:.2}}
+.pr-fig .sw-personaje>svg:last-child rect{animation:pr-blink 1s linear infinite}
+@media (prefers-reduced-motion:reduce){.pr-fig .sw-personaje>svg:last-child rect{animation:none}}
+`;
+
+export default function PersonajeRotator({ size = 5, label = 260, lines = 2, align = 'right' }) {
   const [quieto, setQuieto] = useState(false);
   const [i, setI] = useState(0);
-
-  const gap = Math.max(1, Math.round(size * 0.28));
-  const S = 20 * size - gap;
+  const [saliendo, setSaliendo] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,21 +42,25 @@ export default function PersonajeRotator({ size = 5, stage = 240, label = 260, l
   }, []);
 
   useEffect(() => {
-    if (quieto) { setI(0); return undefined; }
-    const id = setInterval(() => setI((n) => (n + 1) % ROTA.length), TURNO_MS);
-    return () => clearInterval(id);
+    if (quieto) { setI(0); setSaliendo(false); return undefined; }
+    let t;
+    const id = setInterval(() => {
+      setSaliendo(true);
+      t = setTimeout(() => { setI((n) => (n + 1) % ROTA.length); setSaliendo(false); }, FADE_MS);
+    }, TURNO_MS);
+    return () => { clearInterval(id); clearTimeout(t); };
   }, [quieto]);
 
   const p = ROTA[i % ROTA.length];
+  const fade = { opacity: saliendo ? 0 : 1, transition: `opacity ${FADE_MS}ms cubic-bezier(.2,.7,.2,1)` };
 
   return (
     <div aria-live="off" style={{ display: 'flex', flexDirection: 'column', alignItems: align === 'right' ? 'flex-end' : 'flex-start', gap: 14 }}>
-      <div style={{ position: 'relative', width: stage, height: S, borderBottom: '1px solid var(--text-3)' }}>
-        <div key={p.id} style={{ position: 'absolute', right: 0, bottom: 0, lineHeight: 0 }}>
-          <AgentCharacter id={p.id} size={size} tema="noche" animado={!quieto} estado="produccion" title={p.nombre} />
-        </div>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="pr-fig" style={{ lineHeight: 0, ...fade }}>
+        <AgentCharacter key={p.id} id={p.id} size={size} tema="noche" estado="produccion" title={p.nombre} />
       </div>
-      <p className="nota" style={{ margin: 0, width: label, maxWidth: '100%', minHeight: `${lines * 1.5}em`, textAlign: align }}>
+      <p className="nota" style={{ margin: 0, width: label, maxWidth: '100%', minHeight: `${lines * 1.5}em`, textAlign: align, ...fade }}>
         <b>{p.nombre}</b><br />{p.cubre.toLowerCase()}
       </p>
     </div>
