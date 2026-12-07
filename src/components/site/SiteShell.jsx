@@ -19,7 +19,7 @@ const CSS = `
 
 export default function SiteShell({ children, testId }) {
   return (
-    <div className="v10 home-bits" data-testid={testId}>
+    <div className="v10 home-bits" data-theme="dia" data-testid={testId}>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <SiteNav />
       <main>{children}</main>

@@ -30,11 +30,13 @@ import SiteFooter from '@/components/home/SiteFooter';
 // Estilos globales del <helmet> de la referencia, acotados a .home-bits.
 const HELMET_CSS = `
 .home-bits { line-height: normal; font-size: 16px; }
-.home-bits a { color: inherit; text-decoration: none; border-bottom: 0; }
+.home-bits a { color: #0d0f0e; text-decoration: none; border-bottom: 0; }
+.home-bits a:hover { color: #6e6d6b; }
 .home-bits :focus { outline: none; }
-.home-bits :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.home-bits :focus-visible { outline: 2px solid #0d0f0e; outline-offset: 2px; }
+.home-bits [data-inv] :focus-visible { outline-color: #ffffff; }
 .home-bits button, .home-bits input, .home-bits textarea { font-family: inherit; }
-.home-bits input::placeholder, .home-bits textarea::placeholder { color: var(--text-3); }
+.home-bits input::placeholder, .home-bits textarea::placeholder { color: rgba(13,15,14,0.5); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .home-bits *, .home-bits *::before, .home-bits *::after { animation: none !important; transition: none !important; }
@@ -68,7 +70,7 @@ export default function HomeBits() {
 
 
   return (
-    <div className="home-bits">
+    <div className="home-bits" data-theme="dia">
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
       <SiteNav />
       <Hero />

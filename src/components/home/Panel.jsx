@@ -39,7 +39,7 @@ const CSS = `
 
 export default function Panel() {
   return (
-    <section id="panel" data-screen-label="Panel" className="sx" data-testid="panel-section">
+    <section data-theme="noche" id="panel" data-screen-label="Panel" className="sx" data-testid="panel-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="08" total="11" label="Panel" className="sx-folio" />
       <div className="sx-in">

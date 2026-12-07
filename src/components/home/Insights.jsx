@@ -43,7 +43,7 @@ export default function Insights() {
   }, []);
 
   return (
-    <section data-screen-label="Insights" className="sx" data-testid="insights-section">
+    <section data-theme="dia" data-screen-label="Insights" className="sx" data-testid="insights-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="10" total="11" label="Insights" className="sx-folio" />
       <div className="sx-in">

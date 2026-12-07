@@ -970,12 +970,20 @@ main section .prose-legal p { max-width: none; }
    Fuentes vía next/font en layout.js → --f-archivo · --f-manrope · --f-plex
    Termina no se carga: queda primero en la pila por si se licencia.
    ========================================================================== */
+:root{--f-display:"Termina",var(--f-archivo),sans-serif;--f-ui:var(--f-manrope),sans-serif;--f-mono:var(--f-plex),monospace}
+[data-theme=noche]{--bg:#101010;--surface:#161616;--surface-2:#272727;--line:rgba(242,241,235,.10);--line-2:rgba(242,241,235,.20);--text:#F2F1EB;--text-2:rgba(242,241,235,.64);--text-3:rgba(242,241,235,.52);--bit:#C8E824;--bit-line:#F2F1EB;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C8E824;--grain-o:.05}
+[data-theme=dia]{--bg:#F2F1EB;--surface:#FBFAF6;--surface-2:#E4E3DC;--line:rgba(16,16,16,.10);--line-2:rgba(16,16,16,.22);--text:#101010;--text-2:rgba(16,16,16,.64);--text-3:rgba(16,16,16,.62);--bit:#101010;--bit-line:#101010;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C2410C;--grain-o:.07}
 
 /* Cada sección pinta su fondo y su texto con el tema que declara. */
 section[data-theme],[data-theme]{background:var(--bg);color:var(--text)}
 
 /* Cifras tabulares en todo el sitio */
+html,body{font-feature-settings:"tnum" 1}
 
+.display{font-family:var(--f-display);font-stretch:125%;font-weight:500;letter-spacing:-.025em;line-height:1.02}
+.mono-label{font-family:var(--f-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em}
+.nota{font-family:var(--f-mono);font-size:10.5px;text-transform:lowercase;letter-spacing:.06em;color:var(--text-3);line-height:1.55}
+.nota b{text-transform:uppercase;color:var(--text-2);font-weight:500}
 
 /* Grano: ruido fractal SVG encima de la superficie */
 .grain{position:relative;isolation:isolate}
@@ -988,6 +996,7 @@ section[data-theme],[data-theme]{background:var(--bg);color:var(--text)}
 @media (max-width:900px){.sx{padding:72px 0}.sx .sx-folio{top:24px !important;right:22px !important}}
 
 /* v10 · Paso 9 · movimiento único (useReveal). Easing de entradas y de trazos. */
+:root{--ease-in:cubic-bezier(.2,.7,.2,1);--ease-stroke:cubic-bezier(.65,0,.35,1)}
 .rv-l{display:block}
 [data-rv] .rv-l{opacity:0;transform:translateY(14px)}
 [data-rv="in"] .rv-l{opacity:1;transform:none;transition:opacity .6s var(--ease-in),transform .6s var(--ease-in);transition-delay:calc(var(--i,0) * 80ms)}

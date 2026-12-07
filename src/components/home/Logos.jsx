@@ -37,7 +37,7 @@ const Set = ({ hidden }) => (
 
 export default function Logos() {
   return (
-    <section data-screen-label="Modelos frontera" className="lg" data-testid="client-strip">
+    <section data-theme="noche" data-screen-label="Modelos frontera" className="lg" data-testid="client-strip">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="lg-in">
         <p className="mono-label lg-label" style={{ margin: 0 }}>Equipos que ya deciden<br />con su propio criterio</p>

@@ -38,7 +38,7 @@ const CSS = `
 export default function Problema() {
   const [tabRef, tabOn] = useReveal();
   return (
-    <section id="criterio" data-screen-label="El problema" className="sx pb" data-testid="positioning-section">
+    <section data-theme="dia" id="criterio" data-screen-label="El problema" className="sx pb" data-testid="positioning-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="03" total="11" label="El problema" className="sx-folio" />
       <div className="sx-in pb-grid">

@@ -42,7 +42,7 @@ const CSS = `
 
 export default function Destilacion() {
   return (
-    <section data-screen-label="Destilación de Criterio" className="sx grain" data-testid="research-domains-section">
+    <section data-theme="noche" data-screen-label="Destilación de Criterio" className="sx grain" data-testid="research-domains-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="04" total="11" label="Destilación" className="sx-folio" />
       <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>

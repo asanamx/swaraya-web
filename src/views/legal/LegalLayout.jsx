@@ -42,7 +42,7 @@ export default function LegalLayout({
     <SiteShell testId="legal-page">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      <section className="sx-hd grain" data-screen-label="Legal · cabecera">
+      <section data-theme="noche" className="sx-hd grain" data-screen-label="Legal · cabecera">
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Link href="/" className="v-back mono-label lg-back" data-testid="back-to-home">
             <span aria-hidden="true">←</span> Volver al inicio
@@ -54,11 +54,11 @@ export default function LegalLayout({
         </div>
       </section>
 
-      <div className="sx" style={{ paddingTop: 72 }}>
+      <div data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
         <div className="sx-in lg-list">
           {sections.map((s, i) => (
             <section
-             
+              data-theme="dia"
               key={s.id || i}
               id={s.id}
               className="lg-sec"

@@ -31,7 +31,7 @@ const CSS = `
 
 export default function Iniciativas() {
   return (
-    <section data-screen-label="Iniciativas" className="sx" data-testid="iniciativas-section">
+    <section data-theme="dia" data-screen-label="Iniciativas" className="sx" data-testid="iniciativas-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="09" total="11" label="Iniciativas" className="sx-folio" />
       <div className="sx-in">

@@ -30,7 +30,7 @@ const CSS = `
 
 export default function SiteFooter() {
   return (
-    <footer data-screen-label="Footer" className="ft grain" data-testid="site-footer">
+    <footer data-theme="noche" data-screen-label="Footer" className="ft grain" data-testid="site-footer">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="sx-in ft-z">
         <div className="ft-cols">
@@ -57,7 +57,7 @@ export default function SiteFooter() {
         <div className="ft-base mono-label">
           <span>© 2026 swaraya, S. de R. L. de C. V.</span>
           <span>entra un dato, sale una decisión</span>
-          <span>Nada cambia en silencio.</span>
+          <span>Nada cambia en silencio</span>
         </div>
       </div>
     </footer>

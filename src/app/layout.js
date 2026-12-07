@@ -1,12 +1,16 @@
 import './globals.css';
-// Identidad v10 (misma que console.swaraya.ai): fuentes self-hosted y tokens.
-// Va DESPUÉS de globals.css para que su base prevalezca. Sustituye a v3.1.
-import '../styles/v10.css';
+// Sistema v3.1 — fuente única de tokens. Va DESPUÉS de globals.css para
+// que su base (body, enlaces, foco) prevalezca sobre el preflight.
+import '../styles/tokens-v3.1.css';
 import ChatWidget from '@/components/ChatWidget';
 import BadgeRemover from '@/components/BadgeRemover';
-// Tema: <html data-theme="noche|dia">. Primera visita → prefers-color-scheme;
-// después, la cookie «tema». Se resuelve en <head> antes de pintar (sin parpadeo).
-const TEMA_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|; )tema=(noche|dia)/);var t=m?m[1]:(window.matchMedia('(prefers-color-scheme: light)').matches?'dia':'noche');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+import { Archivo, Manrope, IBM_Plex_Mono } from 'next/font/google';
+
+// v10 · tipografía. Display = Archivo (eje wdth; se usa a font-stretch 125%
+// y peso 500) · interfaz/cuerpo = Manrope · etiquetas/notas = IBM Plex Mono.
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-archivo', display: 'swap' });
+const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--f-manrope', display: 'swap' });
+const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-plex', display: 'swap' });
 
 /**
  * URL canónica del sitio.
@@ -87,12 +91,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es-MX" data-theme="noche" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: TEMA_SCRIPT }} />
-        <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
-      </head>
+    <html lang="es" className={`${archivo.variable} ${manrope.variable} ${plex.variable}`}>
       <body>
         {children}
         <ChatWidget />

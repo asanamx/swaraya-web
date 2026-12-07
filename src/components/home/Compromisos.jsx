@@ -30,7 +30,7 @@ const CSS = `
 
 export default function Compromisos() {
   return (
-    <section data-screen-label="Principios" className="sx" data-testid="compromisos-section">
+    <section data-theme="dia" data-screen-label="Principios" className="sx" data-testid="compromisos-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="07" total="11" label="Compromisos" className="sx-folio" />
       <div className="sx-in cp-grid">

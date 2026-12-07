@@ -24,25 +24,27 @@ module.exports = {
   },
   theme: {
     /* ─────────────────────────────────────────────────────────
-       Identidad v10 · tema BASE (tokens en src/styles/v10.css)
-       Radios: 6 controles · 10 tarjetas · píldora solo en chips.
+       v3.1 Addendum · Tema BASE (sustituye al de Tailwind)
        ───────────────────────────────────────────────────────── */
+
+
+    // Radios v3.1: 4 chips/etiquetas · 6 botones/inputs · 8 iconos/popovers
+    // · 12 tarjetas/paneles/modales. `full` solo avatares y barras de progreso.
     borderRadius: {
       none:    '0',
-      DEFAULT: 'var(--r-ctrl)',
-      sm:      'var(--r-ctrl)',
-      md:      'var(--r-ctrl)',
-      lg:      'var(--r-card)',
-      xl:      'var(--r-card)',
-      full:    'var(--r-chip)',
+      DEFAULT: 'var(--r-sm)',
+      sm:      'var(--r-sm)',
+      md:      'var(--r-md)',
+      lg:      'var(--r-lg)',
+      xl:      'var(--r-xl)',
+      full:    'var(--r-full)',
     },
 
-    // Manrope 400/500/600/700 · display 500.
+    // Pesos v3.1: display siempre 500 · Inter 400/500 · 600 solo cifras de dato.
     fontWeight: {
       normal:   '400',
       medium:   '500',
       semibold: '600',
-      bold:     '700',
     },
 
     // Breakpoints: alineados con los que usan los componentes.
@@ -55,37 +57,44 @@ module.exports = {
     },
 
     extend: {
-      fontFamily: {
-        display: ['var(--f-display)'],
-        ui: ['var(--f-ui)'],
-        mono: ['var(--f-mono)'],
-      },
       colors: {
-        // ── Tokens v10 ────────────────────────────────────────
-        bg: 'var(--bg)',
-        surface: 'var(--surface)',
-        'surface-2': 'var(--surface-2)',
-        line: 'var(--line)',
-        'line-2': 'var(--line-2)',
-        text: 'var(--text)',
-        'text-2': 'var(--text-2)',
-        'text-3': 'var(--text-3)',
-        bit: 'var(--bit)',
-        signal: 'var(--signal)',
-        'on-signal': 'var(--on-signal)',
-        error: 'var(--error)',
-        pending: 'var(--pending)',
-        mark: 'var(--mark)',
-        // Alias heredados (v3.1) → tokens v10, para componentes aún no migrados.
-        texto: 'var(--text)',
-        'texto-apoyo': 'var(--text-2)',
-        superficie: 'var(--surface)',
-        borde: 'var(--line)',
-        blanco: 'var(--bg)',
-        carbon: 'var(--surface)',
-        tinta: 'var(--text)',
-        brote: 'var(--signal)',
-        cinabrio: 'var(--error)',
+        // ── Tokens v3.1 (src/styles/tokens-v3.1.css) ───────────
+        // Roles con alfa dinámico vía canales RGB: text-texto/60, bg-texto/10.
+        texto: 'rgb(var(--texto-rgb) / <alpha-value>)',
+        tema:  'rgb(var(--tema-rgb)  / <alpha-value>)',
+        'texto-apoyo':       'var(--texto-apoyo)',
+        superficie:          'var(--superficie)',
+        'superficie-solida': 'var(--superficie-solida)',
+        borde:               'var(--borde)',
+        'borde-alfa':        'var(--borde-alfa)',
+        punto:               'var(--punto)',
+        // Escala neutra
+        blanco:  'var(--blanco)',
+        niebla:  'var(--niebla)',
+        grafito: 'var(--grafito)',
+        piedra:  'var(--piedra)',
+        carbon:  'var(--carbon)',
+        tinta:   'rgb(13 15 14 / <alpha-value>)',
+        // Rampas de opacidad
+        'tinta-04':  'var(--tinta-04)',
+        'tinta-06':  'var(--tinta-06)',
+        'tinta-10':  'var(--tinta-10)',
+        'tinta-60':  'var(--tinta-60)',
+        'blanco-05': 'var(--blanco-05)',
+        'blanco-14': 'var(--blanco-14)',
+        'blanco-60': 'var(--blanco-60)',
+        // Acento
+        brote:               'rgb(200 232 36 / <alpha-value>)',
+        'brote-alto':        'var(--brote-alto)',
+        'sobre-brote':       'var(--sobre-brote)',
+        'sobre-brote-hover': 'var(--sobre-brote-hover)',
+        // Iconografía y estados
+        pizarra:          'var(--pizarra)',
+        'pizarra-tenue':  'var(--pizarra-tenue)',
+        jade:             'var(--jade)',
+        'jade-tenue':     'var(--jade-tenue)',
+        cinabrio:         'var(--cinabrio)',
+        'cinabrio-tenue': 'var(--cinabrio-tenue)',
 
         // Tokens shadcn/ui (se usan en primitives aunque no en el sitio).
         border: "hsl(var(--border))",

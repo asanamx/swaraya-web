@@ -1,6 +1,5 @@
 'use client';
 
-import { Logo } from '@/components/brand';
 import { useState, useRef, useEffect } from 'react';
 import { X, Send, Loader2, User, Bot, Minimize2 } from 'lucide-react';
 
@@ -77,12 +76,26 @@ const ChatWidget = () => {
       {/* Chat Button — FAB con ícono de marca "s" */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-lg bg-text text-bg flex items-center justify-center transition-all duration-300 hover:opacity-90 ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-[26px] right-[26px] z-50 w-11 h-11 rounded-lg bg-tinta text-blanco flex items-center justify-center transition-all duration-300 hover:bg-[color:var(--sobre-brote-hover)] ${isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}`}
         aria-label="Abrir chat con swaraya"
         data-testid="chat-open-button"
       >
-        {/* Monograma SVG (el logo nunca se escribe con texto). */}
-        <Logo variant="monograma" height={26} title="swaraya" />
+        <span
+          aria-hidden="true"
+          style={{
+            fontFamily: "var(--f-display)",
+            fontWeight: 500,
+            fontSize: 22,
+            lineHeight: 1,
+            letterSpacing: '-0.04em',
+            color: 'var(--blanco)',
+            display: 'inline-flex',
+            alignItems: 'baseline',
+          }}
+        >
+          s
+          <span aria-hidden="true" style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--brote)' }} />
+        </span>
       </button>
 
       {/* Chat Window */}
@@ -93,21 +106,21 @@ const ChatWidget = () => {
           isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'
         }`}
       >
-        <div className="rounded-xl border border-line bg-surface text-text overflow-hidden flex flex-col h-[520px] max-h-[calc(100vh-6rem)]" style={{ background: 'var(--surface)', borderColor: 'var(--line)' }}>
+        <div className="invertido rounded-xl border overflow-hidden flex flex-col h-[520px] max-h-[calc(100vh-6rem)]" style={{ background: 'var(--carbon)', borderColor: 'var(--borde)' }}>
           {/* Header */}
-          <div className="px-5 py-4 bg-surface border-b border-[color:var(--line-2)] flex items-center justify-between">
+          <div className="px-5 py-4 bg-gradient-to-r from-tinta to-tinta border-b border-[color:var(--blanco-14)] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[color:var(--line-2)] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[color:var(--blanco-14)] flex items-center justify-center">
                 <Bot className="w-5 h-5 text-tinta" />
               </div>
               <div>
-                <h3 className="text-sm font-medium text-text">Asistente swaraya</h3>
-                <p className="text-[0.6875rem] text-[color:var(--text-2)]">Powered by AI</p>
+                <h3 className="text-sm font-medium text-blanco">Asistente swaraya</h3>
+                <p className="text-[0.6875rem] text-[color:var(--blanco-60)]">Powered by AI</p>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center text-[color:var(--text-2)] hover:text-text hover:bg-surface-2 transition-colors"
+              className="w-8 h-8 rounded-lg bg-[rgba(255,255,255,0.04)] flex items-center justify-center text-[color:var(--blanco-60)] hover:text-blanco hover:bg-[rgba(255,255,255,0.08)] transition-colors"
               aria-label="Cerrar chat"
               data-testid="chat-close-button"
             >
@@ -116,7 +129,7 @@ const ChatWidget = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-line-2 scrollbar-track-transparent">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-[rgba(255,255,255,0.1)] scrollbar-track-transparent">
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -125,12 +138,12 @@ const ChatWidget = () => {
                 {/* Avatar */}
                 <div className={`w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center ${
                   msg.role === 'user' 
-                    ? 'bg-surface-2' 
-                    : 'bg-[color:var(--line-2)]'
+                    ? 'bg-[rgba(255,255,255,0.08)]' 
+                    : 'bg-[color:var(--blanco-14)]'
                 }`}>
                   {msg.role === 'user' 
-                    ? <User className="w-3.5 h-3.5 text-[color:var(--text-2)]" />
-                    : <Bot className="w-3.5 h-3.5 text-text" />
+                    ? <User className="w-3.5 h-3.5 text-[color:var(--blanco-60)]" />
+                    : <Bot className="w-3.5 h-3.5 text-blanco" />
                   }
                 </div>
                 
@@ -138,7 +151,7 @@ const ChatWidget = () => {
                 <div className={`max-w-[75%] px-4 py-3 rounded-xl text-sm leading-relaxed ${
                   msg.role === 'user'
                     ? 'bg-blanco text-tinta rounded-tr-sm'
-                    : 'bg-surface-2 text-text rounded-tl-sm'
+                    : 'bg-[rgba(255,255,255,0.05)] text-blanco rounded-tl-sm'
                 }`}>
                   {msg.content}
                 </div>
@@ -148,14 +161,14 @@ const ChatWidget = () => {
             {/* Loading indicator */}
             {isLoading && (
               <div className="flex gap-3">
-                <div className="w-7 h-7 rounded-full bg-[color:var(--line-2)] flex items-center justify-center">
-                  <Bot className="w-3.5 h-3.5 text-text" />
+                <div className="w-7 h-7 rounded-full bg-[color:var(--blanco-14)] flex items-center justify-center">
+                  <Bot className="w-3.5 h-3.5 text-blanco" />
                 </div>
-                <div className="px-4 py-3 rounded-xl rounded-tl-sm bg-surface-2">
+                <div className="px-4 py-3 rounded-xl rounded-tl-sm bg-[rgba(255,255,255,0.05)]">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 rounded-none bg-[color:var(--text-2)] animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-2 h-2 rounded-none bg-[color:var(--text-2)] animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-2 h-2 rounded-none bg-[color:var(--text-2)] animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-2 h-2 rounded-none bg-[color:var(--blanco-60)] animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               </div>
@@ -165,7 +178,7 @@ const ChatWidget = () => {
           </div>
 
           {/* Input */}
-          <form onSubmit={sendMessage} className="p-4 border-t border-[color:var(--line-2)]">
+          <form onSubmit={sendMessage} className="p-4 border-t border-[color:var(--blanco-14)]">
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -174,7 +187,7 @@ const ChatWidget = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Escribe tu mensaje..."
                 disabled={isLoading}
-                className="flex-1 px-4 py-3 bg-surface-2 border border-[color:var(--line-2)] rounded-md text-sm text-text placeholder:text-[color:var(--text-2)] focus:border-blanco transition-colors disabled:opacity-50"
+                className="flex-1 px-4 py-3 bg-[rgba(255,255,255,0.04)] border border-[color:var(--blanco-14)] rounded-md text-sm text-blanco placeholder:text-[color:var(--blanco-60)] focus:border-blanco transition-colors disabled:opacity-50"
                 data-testid="chat-input"
               />
               <button

@@ -33,7 +33,7 @@ const CSS = `
 export default function Arquitectura() {
   const [gridRef, gridOn] = useReveal();
   return (
-    <section data-screen-label="Arquitectura" className="sx" data-testid="hero-guarantees">
+    <section data-theme="dia" data-screen-label="Arquitectura" className="sx" data-testid="hero-guarantees">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="02" total="11" label="Arquitectura" className="sx-folio" />
       <div className="sx-in">
