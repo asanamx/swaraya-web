@@ -27,20 +27,14 @@ const CSS = `
 .ct-form button:hover{background:#F2F1EB}
 .ct-form .home-bits :focus-visible,.ct-form button:focus-visible{outline:2px solid #C8E824;outline-offset:2px}
 .ct-fine{font-family:var(--f-ui);font-size:12px;color:rgba(242,241,235,.5);margin:0}
-.ct .sx-in{position:relative;z-index:1}
-.ct .ct-bitwrap{position:absolute;left:0;right:0;bottom:40px;z-index:1;pointer-events:none;display:flex;justify-content:flex-end}
-.ct-bit{display:block;width:20px;height:20px;background:#101010}
 @media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}}
-@media (max-width:900px){.ct-h2{font-size:40px}.ct .ct-bitwrap{bottom:24px}.ct-bit{width:14px;height:14px}}
+@media (max-width:900px){.ct-h2{font-size:40px}}
 `;
 
 export default function Contacto() {
   return (
     <section id="contacto" data-theme="dia" data-screen-label="Contacto" className="sx ct" data-testid="contacto-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      {/* Bit de salida: un solo bit sólido en la esquina inferior derecha,
-          alineado al borde derecho del contenido. */}
-      <div className="sx-in ct-bitwrap" aria-hidden="true"><span className="ct-bit" data-testid="contacto-bit" /></div>
       <Folio n="11" total="11" label="Primera etapa" className="sx-folio" />
       <div className="sx-in ct-grid">
         <div>
