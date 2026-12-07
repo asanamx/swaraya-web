@@ -24,7 +24,7 @@ const CSS = `
 .snav .snav-link{font-family:var(--f-ui);font-size:15px;font-weight:500;color:var(--text-2);transition:color .16s ease}
 .snav .snav-link:hover{color:var(--text)}
 .snav .btn-signal{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 17px;border-radius:6px;background:var(--signal);color:var(--on-signal);font-family:var(--f-ui);font-size:15px;font-weight:600;transition:filter .16s ease}
-.snav .btn-signal:hover{filter:brightness(1.06);color:var(--on-signal)}
+.snav .btn-signal:hover{background:var(--text);color:var(--bg)}
 .snav-burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;color:var(--text);align-items:center;justify-content:center}
 .snav-logo-m{display:none}
 .snav-panel{position:fixed;inset:0;z-index:70;background:#101010;color:#F2F1EB;display:flex;flex-direction:column;padding:0 24px 32px}

@@ -1,9 +1,13 @@
+'use client';
+
 /**
  * Problema · v10 (04-problema.png) · día, hairline superior --line.
  * Grid 520px / 1fr, gap 80. Tabla «El modelo» (--text-3) contra
  * «Tu operación» (700, bit lima de 9px). Nota alineada con la 2.ª columna.
  */
 import { Bit, Folio, Kicker, Nota } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
+import useReveal from '@/hooks/useReveal';
 
 const FILAS = [
   { q: '¿Se autoriza un descuento de 12%?', m: 'Depende de tu política comercial.', o: 'Hasta 8% sí. Arriba de 8%, se escala a dirección comercial.' },
@@ -32,6 +36,7 @@ const CSS = `
 `;
 
 export default function Problema() {
+  const [tabRef, tabOn] = useReveal();
   return (
     <section data-theme="dia" id="criterio" data-screen-label="El problema" className="sx pb" data-testid="positioning-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -39,14 +44,12 @@ export default function Problema() {
       <div className="sx-in pb-grid">
         <div>
           <Kicker>El problema</Kicker>
-          <h2 className="display pb-h2" data-testid="positioning-headline">
-            El modelo sabe razonar. Lo que no sabe es cómo decide tu negocio, y eso no lo va a aprender solo.
-          </h2>
+          <RevealTitle className="display pb-h2" data-testid="positioning-headline" lines={['El modelo sabe razonar.', 'Lo que no sabe es cómo decide tu negocio,', 'y eso no lo va a aprender solo.']} />
           <p className="pb-lead" data-testid="positioning-body">
             Qué descuento se autoriza y cuál se escala. Qué prospecto merece una llamada hoy. Qué desviación de obra es tolerable y cuál enciende alarmas. Ese juicio está probado por años de operación, casi nunca está escrito, y se va de la empresa el día que se va la persona que lo tiene.
           </p>
         </div>
-        <div className="pb-tab">
+        <div className="pb-tab" ref={tabRef} data-rv={tabOn ? 'in' : ''}>
           <div className="pb-head mono-label">
             <div className="pb-2">
               <span>El modelo</span>
@@ -55,13 +58,13 @@ export default function Problema() {
               </span>
             </div>
           </div>
-          {FILAS.map((f) => (
+          {FILAS.map((f, i) => (
             <div key={f.q} className="pb-row">
               <p className="pb-q">{f.q}</p>
               <div className="pb-2">
                 <span className="pb-m">{f.m}</span>
                 <span className="pb-o">
-                  <Bit state="on" size={9} className="pb-bit" style={{ background: 'var(--signal)' }} />
+                  <span className="rv-bit pb-bit" style={{ '--i': i, display: 'inline-flex' }}><Bit state="on" size={9} style={{ background: 'var(--signal)' }} /></span>
                   <span>{f.o}</span>
                 </span>
               </div>

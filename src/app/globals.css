@@ -906,20 +906,7 @@ main section .prose-legal p { max-width: none; }
 .section-depth-2 { background-color: var(--surface-2); }
 .section-depth-3 { background-color: var(--surface-3); }
 
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(14,15,17,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14,15,17,0.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.invertido .grid-pattern,
-.dark-mode .grid-pattern {
-  background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-}
-
+/* v10 · Paso 9: retirada la retícula .grid-pattern (sin uso; el sistema no lleva retículas). */
 
 /* Editorial image treatment — unifies blog imagery with the indigo/cream palette */
 .prose img {
@@ -984,8 +971,8 @@ main section .prose-legal p { max-width: none; }
    Termina no se carga: queda primero en la pila por si se licencia.
    ========================================================================== */
 :root{--f-display:"Termina",var(--f-archivo),sans-serif;--f-ui:var(--f-manrope),sans-serif;--f-mono:var(--f-plex),monospace}
-[data-theme=noche]{--bg:#101010;--surface:#161616;--surface-2:#272727;--line:rgba(242,241,235,.10);--line-2:rgba(242,241,235,.20);--text:#F2F1EB;--text-2:rgba(242,241,235,.64);--text-3:rgba(242,241,235,.42);--bit:#C8E824;--bit-line:#F2F1EB;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C8E824;--grain-o:.05}
-[data-theme=dia]{--bg:#F2F1EB;--surface:#FBFAF6;--surface-2:#E4E3DC;--line:rgba(16,16,16,.10);--line-2:rgba(16,16,16,.22);--text:#101010;--text-2:rgba(16,16,16,.64);--text-3:rgba(16,16,16,.46);--bit:#101010;--bit-line:#101010;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C2410C;--grain-o:.07}
+[data-theme=noche]{--bg:#101010;--surface:#161616;--surface-2:#272727;--line:rgba(242,241,235,.10);--line-2:rgba(242,241,235,.20);--text:#F2F1EB;--text-2:rgba(242,241,235,.64);--text-3:rgba(242,241,235,.52);--bit:#C8E824;--bit-line:#F2F1EB;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C8E824;--grain-o:.05}
+[data-theme=dia]{--bg:#F2F1EB;--surface:#FBFAF6;--surface-2:#E4E3DC;--line:rgba(16,16,16,.10);--line-2:rgba(16,16,16,.22);--text:#101010;--text-2:rgba(16,16,16,.64);--text-3:rgba(16,16,16,.62);--bit:#101010;--bit-line:#101010;--signal:#C8E824;--on-signal:#101010;--error:#C2410C;--mark:#C2410C;--grain-o:.07}
 
 /* Cada sección pinta su fondo y su texto con el tema que declara. */
 section[data-theme],[data-theme]{background:var(--bg);color:var(--text)}
@@ -1007,3 +994,30 @@ html,body{font-feature-settings:"tnum" 1}
 .sx-in{width:min(1280px,calc(100% - 48px));margin:0 auto}
 @media (max-width:1439px){.sx .sx-folio{right:max(24px,calc((100% - 1280px) / 2)) !important}}
 @media (max-width:900px){.sx{padding:72px 0}.sx .sx-folio{top:24px !important;right:22px !important}}
+
+/* v10 · Paso 9 · movimiento único (useReveal). Easing de entradas y de trazos. */
+:root{--ease-in:cubic-bezier(.2,.7,.2,1);--ease-stroke:cubic-bezier(.65,0,.35,1)}
+.rv-l{display:block}
+[data-rv] .rv-l{opacity:0;transform:translateY(14px)}
+[data-rv="in"] .rv-l{opacity:1;transform:none;transition:opacity .6s var(--ease-in),transform .6s var(--ease-in);transition-delay:calc(var(--i,0) * 80ms)}
+[data-rv] .rv-stroke{stroke-dasharray:1;stroke-dashoffset:1}
+[data-rv="in"] .rv-stroke{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease-stroke) var(--d,0s)}
+[data-rv] .rv-bit{opacity:0;transform:scale(.4)}
+[data-rv="in"] .rv-bit{opacity:1;transform:none;transition:opacity .3s var(--ease-in),transform .3s var(--ease-in);transition-delay:calc(var(--i,0) * 60ms + 150ms)}
+[data-rv] .rv-cota{clip-path:inset(0 100% 0 0)}
+[data-rv="in"] .rv-cota{clip-path:inset(0 0 0 0);transition:clip-path .5s var(--ease-stroke);transition-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){
+  [data-rv] .rv-l,[data-rv] .rv-bit{opacity:1 !important;transform:none !important;transition:none !important}
+  [data-rv] .rv-stroke{stroke-dashoffset:0 !important;transition:none !important}
+  [data-rv] .rv-cota{clip-path:none !important;transition:none !important}
+}
+
+/* v10 · Paso 9 · tipografía responsive común (H2 34px y Contacto 40px en móvil) */
+@media (max-width:900px){
+  .home-bits .sx h2.display{font-size:40px}
+  .home-bits .sx h2.display.ct-h2{font-size:56px}
+}
+@media (max-width:640px){
+  .home-bits .sx h2.display{font-size:34px;line-height:1.06}
+  .home-bits .sx h2.display.ct-h2{font-size:40px}
+}

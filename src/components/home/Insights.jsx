@@ -6,6 +6,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Folio, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 import { getRecentPosts } from '@/lib/sanity';
 
 const SITE_DOMAIN = 'swaraya.ai';
@@ -74,7 +75,7 @@ export default function Insights() {
         <div className="is-top">
           <div>
             <Kicker>Insights</Kicker>
-            <h2 className="display is-h2">Perspectivas sobre inteligencia aplicada</h2>
+            <RevealTitle className="display is-h2" lines={['Perspectivas sobre inteligencia aplicada']} />
           </div>
           <a href="/blog" className="is-all" data-testid="insights-ver-todos">Ver todos los artículos <span aria-hidden="true">→</span></a>
         </div>

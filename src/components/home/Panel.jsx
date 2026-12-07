@@ -4,6 +4,7 @@
  * En móvil, las notas pasan a una lista numerada bajo la imagen.
  */
 import { Folio, Kicker, Nota } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const CONSOLA = 'https://customer-assets-jai6qajn.emergentagent.net/job_nextjs-swaraya/artifacts/dc18524efa926429_consola-resumen-dia.webp';
 
@@ -45,7 +46,7 @@ export default function Panel() {
         <div className="pn-top">
           <div>
             <Kicker>Lo que recibes</Kicker>
-            <h2 className="display pn-h2">Un solo lugar<br />donde ver y mandar.</h2>
+            <RevealTitle className="display pn-h2" lines={['Un solo lugar', 'donde ver y mandar.']} />
           </div>
           <p className="pn-lead">No entregamos flujos técnicos que solo nosotros entendemos. Entregamos un panel donde tu equipo ve qué pasó, aprueba lo dudoso y cambia las reglas cuando cambia el negocio.</p>
         </div>

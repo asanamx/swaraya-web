@@ -122,7 +122,8 @@ const formatDate = (dateString) => {
 const BlogArticle = ({ post, relatedPosts = [] }) => {
   const [copied, setCopied] = useState(false);
 
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : `https://swaraya.ai/blog/${post.slug}`;
+  // URL canónica (igual en servidor y cliente: evita el desajuste de hidratación).
+  const shareUrl = `https://swaraya.ai/blog/${post.slug}`;
   const shareText = `${post.title} | swaraya Insights`;
 
   const shareLinks = {

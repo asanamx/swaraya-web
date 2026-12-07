@@ -4,11 +4,13 @@
  * Hero · v10 (01-hero.png / 13-movil.png) · tema noche + grano.
  * Movimiento: líneas del H1 escalonadas (60ms, 12px, 500ms) → subrayado
  * (dashoffset 700ms) · bits en orden fijo (15ms/bit, lima al final) ·
+ * disparado por useReveal (único hook de entradas del sitio) ·
  * consola sube 40px + parallax máx. 8%. Todo se apaga con reduced-motion.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Bit, Underline } from '@/components/brand';
 import { seeded } from '@/components/brand/seed';
+import useReveal from '@/hooks/useReveal';
 import Cota from '@/components/brand/Cota';
 
 const CONSOLA = 'https://customer-assets-jai6qajn.emergentagent.net/job_nextjs-swaraya/artifacts/4a02af3c756a5423_consola-resumen.webp';
@@ -47,9 +49,9 @@ const CSS = `
 .hx-row{display:flex;gap:80px;align-items:flex-start;margin-top:56px}
 .hx-lead{max-width:560px;font-family:var(--f-ui);font-size:19px;line-height:1.6;color:var(--text-2);margin:0}
 .hx-btns{display:flex;gap:12px;flex-wrap:wrap}
-.hx-b{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;border-radius:6px;font-family:var(--f-ui);font-size:16px;font-weight:600;transition:filter .16s ease,background-color .16s ease}
+.hx-b{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;border-radius:6px;font-family:var(--f-ui);font-size:16px;font-weight:600;transition:background-color .16s ease,color .16s ease}
 .hx .hx-b1{background:var(--signal);color:var(--on-signal)}
-.hx .hx-b1:hover{filter:brightness(1.06);color:var(--on-signal)}
+.hx .hx-b1:hover{background:var(--text);color:var(--bg)}
 .hx .hx-b2{border:1px solid var(--line-2);color:var(--text)}
 .hx .hx-b2:hover{background:var(--surface);color:var(--text)}
 .hx-live{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--text-3)}
@@ -65,14 +67,14 @@ const CSS = `
 .hx-m{display:none}
 /* movimiento */
 .hx-anim .hx-line{opacity:0;transform:translateY(12px)}
-.hx-anim.hx-go .hx-line{opacity:1;transform:none;transition:opacity .5s cubic-bezier(.2,.6,.2,1),transform .5s cubic-bezier(.2,.6,.2,1)}
+.hx-anim.hx-go .hx-line{opacity:1;transform:none;transition:opacity .6s var(--ease-in),transform .6s var(--ease-in)}
 .hx-anim .hx-upath{stroke-dasharray:1;stroke-dashoffset:1}
-.hx-anim.hx-go .hx-upath{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1) .68s}
+.hx-anim.hx-go .hx-upath{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease-stroke) .68s}
 .hx-anim .hx-cell[data-v="1"],.hx-anim .hx-cell[data-v="2"]{background:transparent;border-color:var(--line-2)}
 .hx-anim.hx-go .hx-cell[data-v="1"]{background:var(--text);border-color:var(--text);transition:background-color .12s,border-color .12s}
 .hx-anim.hx-go .hx-cell[data-v="2"]{background:var(--bit);border-color:var(--bit);transition:background-color .12s,border-color .12s}
 .hx-anim .hx-shot{opacity:0;transform:translateY(40px)}
-.hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s ease .3s,transform .8s cubic-bezier(.2,.6,.2,1) .3s}
+.hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s var(--ease-in) .3s,transform .8s var(--ease-in) .3s}
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
 @media (max-width:1100px){.hx-h1{font-size:80px}.hx-aside{right:24px}.hx-row{gap:48px}}
 @media (max-width:900px){
@@ -81,14 +83,15 @@ const CSS = `
   .hx-d{display:none !important}
   .hx-m{display:block}
   .hx-in{width:calc(100% - 44px)}
-  .hx-h1{font-size:min(44px,10.6vw);margin-top:18px}
+  .hx-h1{font-size:min(44px,11.28vw);margin-top:18px}
   .hx-row>div{width:100%}
   .hx-row{flex-direction:column;gap:28px;margin-top:22px}
   .hx-lead{font-size:16px;line-height:1.6}
   .hx-btns{flex-direction:column;width:100%;gap:10px}
   .hx-b{width:100%}
   .hx-aside,.hx-cota,.hx-shot,.hx-live{display:none}
-  .hx-mgrid{display:grid;grid-template-columns:repeat(8,12px);gap:6px;margin-top:40px}
+  .hx-mgrid{display:grid;grid-template-columns:repeat(8,10px);gap:5px;margin-top:40px}
+  .hx-mgrid .hx-cell{width:10px;height:10px}
   .hx-foot{margin-top:120px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -107,16 +110,19 @@ const Campo = ({ rows = 6, className }) => (
 );
 
 export default function Hero() {
-  const [go, setGo] = useState(false);
+  const [sec, go] = useReveal();
   const [done, setDone] = useState(false);
   const shot = useRef(null);
-  const sec = useRef(null);
+
+  // Al terminar la entrada, la consola pasa a seguir el parallax sin transición.
+  useEffect(() => {
+    if (!go) return undefined;
+    const t = setTimeout(() => setDone(true), 1200);
+    return () => clearTimeout(t);
+  }, [go]);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const raf = requestAnimationFrame(() => setGo(true));
-    const t = setTimeout(() => setDone(true), 1200);
-    if (reduce) return () => { cancelAnimationFrame(raf); clearTimeout(t); };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     // Parallax: la consola se desplaza hasta un 8% de su alto al hacer scroll.
     let ticking = false;
     const onScroll = () => {
@@ -131,8 +137,8 @@ export default function Hero() {
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); clearTimeout(t); window.removeEventListener('scroll', onScroll); };
-  }, []);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [sec]);
 
   const goTo = (e, id) => {
     const el = document.querySelector(id);

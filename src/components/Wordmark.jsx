@@ -18,6 +18,7 @@
  */
 
 import { forwardRef } from 'react';
+import Logo from '@/components/brand/Logo';
 
 /**
  * Wordmark v3.1 — "swaraya" + PÍXEL cuadrado lima (no el carácter ".").
@@ -40,8 +41,9 @@ const Wordmark = forwardRef(function Wordmark(
   ref,
 ) {
   return (
-    <Comp ref={ref} className={`wordmark ${className}`} style={style} {...rest}>
-      swaraya<span className="pixel" aria-hidden="true"></span>
+    <Comp ref={ref} className={`wordmark ${className}`} style={{ display: 'inline-flex', alignItems: 'center', ...style }} {...rest}>
+      {/* v10 · Paso 9: el logo es siempre el SVG, nunca texto. */}
+      <Logo height={24} />
     </Comp>
   );
 });

@@ -1,9 +1,13 @@
+'use client';
+
 /**
  * Arquitectura · v10 (03-principios.png) · día.
  * Rejilla de 4 columnas: borde superior --line-2, separadores --line.
  * Bits de estado en orden off → ink → ink → on: la progresión cuenta la historia.
  */
 import { Bit, Folio, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
+import useReveal from '@/hooks/useReveal';
 
 const COLS = [
   { t: 'Modelos intercambiables', b: 'Cambiamos de proveedor sin rehacer tu sistema. La arquitectura no depende de una sola casa.', s: 'off' },
@@ -27,21 +31,20 @@ const CSS = `
 `;
 
 export default function Arquitectura() {
+  const [gridRef, gridOn] = useReveal();
   return (
     <section data-theme="dia" data-screen-label="Arquitectura" className="sx" data-testid="hero-guarantees">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="02" total="11" label="Arquitectura" className="sx-folio" />
       <div className="sx-in">
         <Kicker>Arquitectura</Kicker>
-        <h2 className="display ar-h2">
-          Construimos sobre los modelos frontera de la industria, sin que tu operación quede atada a ninguno de ellos.
-        </h2>
-        <div className="ar-grid">
+        <RevealTitle className="display ar-h2" lines={['Construimos sobre los modelos frontera', 'de la industria, sin que tu operación', 'quede atada a ninguno de ellos.']} />
+        <div className="ar-grid" ref={gridRef} data-rv={gridOn ? 'in' : ''}>
           {COLS.map((c, i) => (
             <div key={c.t} className="ar-col" data-testid={`guarantee-${i + 1}`}>
               <div className="ar-top">
                 <span className="ar-n">{String(i + 1).padStart(2, '0')}</span>
-                <Bit state={c.s} size={10} />
+                <span className="rv-bit" style={{ '--i': i, display: 'inline-flex' }}><Bit state={c.s} size={10} /></span>
               </div>
               <h3 className="ar-t">{c.t}</h3>
               <p className="ar-b">{c.b}</p>

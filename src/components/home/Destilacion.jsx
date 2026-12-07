@@ -3,6 +3,7 @@
  * Grid 1fr / 560px: tres niveles a la izquierda; tarjeta «Nivel 01» a la derecha.
  */
 import { Bit, Folio, Kicker, Nota } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const NIVELES = [
   ['01', 'Lo que tu empresa sabe', 'Catálogos, precios, políticas, contratos y el historial de casos resueltos. Consultable al instante, actualizable por tu equipo.'],
@@ -46,7 +47,7 @@ export default function Destilacion() {
       <Folio n="04" total="11" label="Destilación" className="sx-folio" />
       <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
         <Kicker>Destilación de criterio</Kicker>
-        <h2 className="display ds-h2" data-testid="research-headline">Tres niveles para convertir oficio en sistema.</h2>
+        <RevealTitle className="display ds-h2" data-testid="research-headline" lines={['Tres niveles para convertir', 'oficio en sistema.']} />
         <p className="ds-lead" data-testid="research-subtext">
           Separar estos tres niveles es lo que permite que tu gente lea sus propias reglas, las cambie cuando quiera, y que el sistema no sea una caja cerrada.
         </p>

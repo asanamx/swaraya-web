@@ -5,8 +5,10 @@
  * Pestañas → columnas 1 (ficha) y 2 (chat). La tarjeta lima es fija.
  * La pluma (cinabrio en día) se dibuja una vez al entrar en pantalla.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import useReveal from '@/hooks/useReveal';
 import { Bit, Folio, Kicker, PenMark } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const AGENTES = [
   { n: '01', tab: 'Inmobiliario residencial', t: 'Califica y prioriza prospectos', p: 'Entran solicitudes por todos lados y nadie alcanza a contestarlas a tiempo.', h: 'Responde en segundos, califica con tu criterio y entrega al vendedor solo lo que vale su tiempo.', c: 'Perfilado automático operando en un desarrollo residencial.', s: 'En producción', ch: 'WhatsApp · prospecto',
@@ -40,7 +42,7 @@ const CSS = `
 .ag-chip{position:relative;align-self:flex-start;margin:8px 0 0 18px;display:inline-flex;align-items:center;gap:10px;height:28px;padding:0 12px;background:var(--signal);color:var(--on-signal);border-radius:3px}
 .ag-pen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 .ag-pen .pen{stroke-dasharray:1;stroke-dashoffset:1}
-.ag-pen.on .pen{stroke-dashoffset:0;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}
+.ag-pen.on .pen{stroke-dashoffset:0;transition:stroke-dashoffset .7s var(--ease-stroke)}
 .ag-cta{background:var(--signal);color:var(--on-signal);border-radius:10px;padding:24px}
 .ag-cta h3{font-size:26px;margin:18px 0 0;line-height:1.08}
 .ag-cta p{font-family:var(--f-ui);font-size:14px;line-height:1.6;margin:18px 0 0}
@@ -55,19 +57,11 @@ const ESTADO_BIT = { 'En producción': 'ink', 'En desarrollo': 'off', Disponible
 
 export default function Agentes() {
   const [i, setI] = useState(0);
-  const [drawn, setDrawn] = useState(false);
-  const chatRef = useRef(null);
+  const [chatRef, drawn] = useReveal();
   const a = AGENTES[i];
   const last = a.chat[a.chat.length - 1];
   const cuerpo = last[0] === 'sys' ? a.chat.slice(0, -1) : a.chat;
 
-  useEffect(() => {
-    const el = chatRef.current;
-    if (!el) return undefined;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setDrawn(true); io.disconnect(); } }, { threshold: 0.5 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   return (
     <section data-theme="dia" id="agentes" data-screen-label="Agentes" className="sx ag" data-testid="intelligence-showcase-section">
@@ -77,7 +71,7 @@ export default function Agentes() {
         <div className="ag-top">
           <div>
             <Kicker bit="ink">Agentes</Kicker>
-            <h2 className="display ag-h2" data-testid="showcase-headline">Cuatro formas<br />de empezar.</h2>
+            <RevealTitle className="display ag-h2" data-testid="showcase-headline" lines={['Cuatro formas', 'de empezar.']} />
           </div>
           <p className="ag-lead">Cada una es una plantilla probada que se reconfigura con tu criterio. Implementamos un proceso a la vez, con medición antes y después.</p>
         </div>

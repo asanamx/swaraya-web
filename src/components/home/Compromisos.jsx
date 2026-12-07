@@ -3,6 +3,7 @@
  * Grid 400px / 1fr; cinco filas con la palabra vencida tachada.
  */
 import { Folio, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const ITEMS = [
   ['Contexto', 'automatización', 'Antes de automatizar entendemos qué se debe automatizar.'],
@@ -21,7 +22,7 @@ const CSS = `
 .cp-n{font-family:var(--f-mono);font-size:11px;color:var(--text-3);padding-top:14px}
 .cp-t{font-size:32px;margin:0;line-height:1.1}
 .cp-vs{font-family:var(--f-ui);font-size:15px;color:var(--text-3);margin:8px 0 0}
-.cp-vs s{text-decoration:line-through;text-decoration-thickness:1px;opacity:.5;color:var(--text)}
+.cp-vs s{text-decoration:line-through;text-decoration-thickness:1px;opacity:.62;color:var(--text)}
 .cp-x{font-family:var(--f-ui);font-size:14px;line-height:1.6;color:var(--text-2);margin:0;padding:6px 0 0 20px}
 @media (max-width:1100px){.cp-grid{grid-template-columns:1fr;gap:48px}}
 @media (max-width:760px){.cp-row{grid-template-columns:40px 1fr}.cp-x{grid-column:2;padding:12px 0 0}.cp-t{font-size:26px}}
@@ -35,7 +36,7 @@ export default function Compromisos() {
       <div className="sx-in cp-grid">
         <div>
           <Kicker>Compromisos</Kicker>
-          <h2 className="display cp-h2">Disciplina antes que escala.</h2>
+          <RevealTitle className="display cp-h2" lines={['Disciplina antes', 'que escala.']} />
           <p className="cp-lead">Cinco compromisos que ordenan cómo diseñamos, integramos y entregamos los agentes que operan.</p>
         </div>
         <ol className="cp-list">

@@ -5,11 +5,12 @@
  * El formulario conserva su comportamiento actual (onSubmit → preventDefault).
  */
 import { Folio, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const DATOS = [['Duración', '2 semanas'], ['Entregable', 'Mapa de criterio'], ['Compromiso', 'Ninguno de continuar']];
 
 const CSS = `
-.ct{--bg:var(--signal);--text:#101010;--text-2:rgba(16,16,16,.78);--text-3:rgba(16,16,16,.55);--bit:#101010;background:var(--signal);color:#101010}
+.ct{--bg:var(--signal);--text:#101010;--text-2:rgba(16,16,16,.78);--text-3:rgba(16,16,16,.7);--bit:#101010;background:var(--signal);color:#101010}
 .ct-grid{display:grid;grid-template-columns:1fr 480px;gap:90px;align-items:start}
 .ct-h2{font-size:80px;line-height:1;margin:22px 0 0}
 .ct-p{font-family:var(--f-ui);font-size:18px;line-height:1.6;margin:32px 0 0;max-width:600px;color:#101010}
@@ -23,7 +24,7 @@ const CSS = `
 .ct-form textarea{height:auto;min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
 .home-bits .ct-form input:focus,.home-bits .ct-form textarea:focus{outline:none;border-color:#C8E824}
 .ct-form button{height:48px;border:0;border-radius:6px;background:#C8E824;color:#101010;font-family:var(--f-ui);font-size:15px;font-weight:600;cursor:pointer;margin-top:4px}
-.ct-form button:hover{background:#D6F23F}
+.ct-form button:hover{background:#F2F1EB}
 .ct-form .home-bits :focus-visible,.ct-form button:focus-visible{outline:2px solid #C8E824;outline-offset:2px}
 .ct-fine{font-family:var(--f-ui);font-size:12px;color:rgba(242,241,235,.5);margin:0}
 @media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}}
@@ -38,7 +39,7 @@ export default function Contacto() {
       <div className="sx-in ct-grid">
         <div>
           <Kicker>Primera Etapa</Kicker>
-          <h2 className="display ct-h2">Empieza por saber qué automatizar.</h2>
+          <RevealTitle className="display ct-h2" lines={['Empieza por', 'saber qué', 'automatizar.']} />
           <p className="ct-p">Dos semanas de levantamiento con tu equipo. Al final tienes el mapa de cómo decide hoy tu operación y qué procesos conviene automatizar primero, ordenados por retorno. Es un entregable tuyo, lo contrates o no con nosotros después.</p>
           <div className="ct-datos">
             {DATOS.map(([k, val]) => (

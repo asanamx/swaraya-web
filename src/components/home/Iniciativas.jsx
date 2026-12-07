@@ -3,6 +3,7 @@
  * Cada fila es un enlace; en hover la flecha avanza 4px.
  */
 import { Bit, Folio, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
 
 const ITEMS = [
   ['atika', 'atika.studio', 'https://atika.studio', 'Diagnóstico digital de interiores con IA', 'Operativa', 'Plataforma de diagnóstico digital de interiores impulsada por inteligencia artificial. Genera análisis y reportes de espacios habitables bajo demanda.'],
@@ -37,7 +38,7 @@ export default function Iniciativas() {
         <div className="in-top">
           <div>
             <Kicker>Iniciativas</Kicker>
-            <h2 className="display in-h2">Construimos software<br />además de venderlo.</h2>
+            <RevealTitle className="display in-h2" lines={['Construimos software', 'además de venderlo.']} />
           </div>
           <p className="in-lead">Operamos nuestras propias plataformas. No asesoramos sobre problemas que no hemos tenido: los tenemos todos los meses, con usuarios y facturación de por medio.</p>
         </div>
