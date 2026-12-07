@@ -153,7 +153,7 @@ export default function Hero() {
       ref={sec}
       data-theme="noche"
       data-screen-label="Hero"
-      className={`hx grain hx-anim ${go ? 'hx-go' : ''} ${done ? 'hx-done' : ''}`}
+      className={`hx halo hx-anim ${go ? 'hx-go' : ''} ${done ? 'hx-done' : ''}`}
       data-testid="hero-section"
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />

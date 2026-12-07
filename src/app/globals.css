@@ -1021,3 +1021,22 @@ html,body{font-feature-settings:"tnum" 1}
   .home-bits .sx h2.display{font-size:34px;line-height:1.06}
   .home-bits .sx h2.display.ct-h2{font-size:40px}
 }
+
+/* ==========================================================================
+   Prompt 10 · «negro vivo»: luz cenital + viñeta + grano (+ halo lima).
+   Los pseudoelementos van en z-index:-1 dentro de un contexto aislado: quedan
+   sobre el fondo de la sección y debajo de todo su contenido (no tocan el
+   contraste del texto). Sin animación.
+   ========================================================================== */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+section[data-theme=noche],footer[data-theme=noche]{position:relative;isolation:isolate;
+  background:radial-gradient(120% 80% at 30% 0%,rgba(242,241,235,.10),transparent 55%),
+             radial-gradient(140% 120% at 50% 50%,transparent 40%,rgba(0,0,0,.75) 100%),
+             #0E0E0E !important}
+section[data-theme=noche].halo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 30% at var(--halo-x,85%) var(--halo-y,20%),rgba(200,232,36,.10),transparent 70%)}
+section[data-theme=noche]::after,footer[data-theme=noche]::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--grain);opacity:.16;mix-blend-mode:overlay}
+section[data-theme=dia]{position:relative;isolation:isolate}
+section[data-theme=dia]::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:var(--grain);opacity:.06;mix-blend-mode:multiply}

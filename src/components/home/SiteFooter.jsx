@@ -30,7 +30,7 @@ const CSS = `
 
 export default function SiteFooter() {
   return (
-    <footer data-theme="noche" data-screen-label="Footer" className="ft grain" data-testid="site-footer">
+    <footer data-theme="noche" data-screen-label="Footer" className="ft" data-testid="site-footer">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="sx-in ft-z">
         <div className="ft-cols">

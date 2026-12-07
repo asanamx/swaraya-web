@@ -174,7 +174,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
       {/* Cabecera */}
-      <section data-theme="noche" className={`sx-hd ba-hd ${post.coverImage ? 'has-img' : 'grain'}`} data-screen-label="Artículo · cabecera">
+      <section data-theme="noche" className={`sx-hd ba-hd ${post.coverImage ? 'has-img' : ''}`} data-screen-label="Artículo · cabecera">
         {/* Fondo: la foto del post en tono lima con bits que se encienden una vez. */}
         {post.coverImage && (
           <>

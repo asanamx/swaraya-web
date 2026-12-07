@@ -42,7 +42,7 @@ export default function LegalLayout({
     <SiteShell testId="legal-page">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      <section data-theme="noche" className="sx-hd grain" data-screen-label="Legal · cabecera">
+      <section data-theme="noche" className="sx-hd" data-screen-label="Legal · cabecera">
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Link href="/" className="v-back mono-label lg-back" data-testid="back-to-home">
             <span aria-hidden="true">←</span> Volver al inicio

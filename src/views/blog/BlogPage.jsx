@@ -119,7 +119,7 @@ const BlogPage = () => {
       <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
       {/* Cabecera */}
-      <section data-theme="noche" className="sx-hd grain" data-screen-label="Blog · cabecera">
+      <section data-theme="noche" className="sx-hd" data-screen-label="Blog · cabecera">
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Kicker>Insights</Kicker>
           <RevealTitle as="h1" className="display bl-h1" lines={['Perspectivas sobre', 'inteligencia aplicada']} data-testid="blog-headline" />
