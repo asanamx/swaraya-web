@@ -56,7 +56,7 @@ const CSS = `
 .hx .hx-b2{border:1px solid var(--line-2);color:var(--text)}
 .hx .hx-b2:hover{background:var(--surface);color:var(--text)}
 .hx-live{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--text-3)}
-.hx-aside{position:absolute;top:96px;right:180px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.hx-aside{position:absolute;top:96px;right:0;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
 .hx-grid{display:grid;grid-template-columns:repeat(8,12px);gap:6px}
 .hx-cell{width:12px;height:12px;box-sizing:border-box;border:1.5px solid var(--line-2)}
 .hx-cell[data-v="1"]{background:var(--text);border-color:var(--text)}
@@ -77,7 +77,8 @@ const CSS = `
 .hx-anim .hx-shot{opacity:0;transform:translateY(40px)}
 .hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s var(--ease-in) .3s,transform .8s var(--ease-in) .3s}
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
-@media (max-width:1100px){.hx-h1{font-size:70px}.hx-aside{right:64px}.hx-row{gap:48px}}
+@media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}}
+.hx-top{position:relative}
 @media (max-width:900px){
   .hx{height:auto;min-height:calc(100svh - 64px)}
   .hx-in{padding-top:48px;padding-bottom:36px}
@@ -92,6 +93,8 @@ const CSS = `
   .hx-b{width:100%}
   .hx-aside,.hx-cota,.hx-live{display:none}
   .hx-shot{margin-top:24px;border-radius:10px}
+  .hx-mgly{position:absolute;top:0;right:0;z-index:1}
+  .hx-mgly .nota{max-width:120px}
   .hx-mgrid{display:grid;grid-template-columns:repeat(8,10px);gap:5px;margin-top:40px}
   .hx-mgrid .hx-cell{width:10px;height:10px}
   .hx-foot{margin-top:56px}
@@ -158,15 +161,19 @@ export default function Hero() {
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      <aside className="hx-aside hx-d">
-        <p className="nota" style={{ margin: 0, textAlign: 'right' }}>
-          <b>Glifo de agente</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
-        </p>
-        {/* Un glifo a la vez, rotando por familia (antes: campo de bits al azar). */}
-        <GlyphRotator size={12} />
-      </aside>
 
       <div className="hx-in">
+        {/* Glifos anclados al contenido (borde derecho del contenedor), no a la ventana */}
+        <aside className="hx-aside hx-d">
+          <p className="nota" style={{ margin: 0, textAlign: 'right' }}>
+            <b>Glifo de agente</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
+          </p>
+          {/* Un glifo a la vez, rotando por familia (antes: campo de bits al azar). */}
+          <GlyphRotator size={12} />
+        </aside>
+        <div className="hx-top">
+        {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
+        <div className="hx-m hx-mgly"><GlyphRotator size={10} /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
@@ -202,6 +209,7 @@ export default function Hero() {
             <span className="hx-line" style={{ transitionDelay: '180ms' }}>todos los días.</span>
           </span>
         </h1>
+        </div>
 
         <div className="hx-row">
           <p className="hx-lead" data-testid="hero-subhead">
@@ -221,7 +229,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hx-m" style={{ marginTop: 40 }}><GlyphRotator size={10} align="left" /></div>
 
         <div className="hx-foot mono-label">
           <span>01 / 11<span className="hx-d"> · Inicio</span></span>
