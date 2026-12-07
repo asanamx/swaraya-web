@@ -10,6 +10,8 @@
 import React, { useEffect, useReducer, useRef } from 'react';
 import { HomeBitsLogic } from './homeBitsLogic';
 import HomeBitsMarkup, { HOVER_CSS } from './HomeBitsMarkup';
+import SiteNav from '@/components/home/SiteNav';
+import Hero from '@/components/home/Hero';
 
 // Estilos globales del <helmet> de la referencia, acotados a .home-bits.
 const HELMET_CSS = `
@@ -57,6 +59,8 @@ export default function HomeBits() {
   return (
     <div className="home-bits" data-theme="dia">
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
+      <SiteNav />
+      <Hero />
       <HomeBitsMarkup v={v} />
     </div>
   );

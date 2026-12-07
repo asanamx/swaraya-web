@@ -21,7 +21,7 @@ export const underPath = (width, seed = 1) => {
   return d;
 };
 
-const Underline = ({ width = 200, seed = 1, style, className }) => (
+const Underline = ({ width = 200, seed = 1, style, className, pathClassName, pathStyle }) => (
   <svg
     width={width}
     height={H}
@@ -31,7 +31,7 @@ const Underline = ({ width = 200, seed = 1, style, className }) => (
     className={className}
     style={{ overflow: 'visible', display: 'block', ...style }}
   >
-    <path d={underPath(width, seed)} stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <path d={underPath(width, seed)} pathLength={1} className={pathClassName} style={pathStyle} stroke="var(--mark)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 );
 

@@ -12,66 +12,6 @@ export const HOVER_CSS = ".bh1:hover{color:#0d0f0e !important}\n.bh2:hover{color
 export default function HomeBitsMarkup({ v }) {
   return (
     <div style={{fontFamily: "var(--f-ui)", color: "#0d0f0e", background: "#ffffff"}}>
-      <section data-theme="dia" data-screen-label="Hero" onPointerMove={v.onMove} onPointerLeave={v.onLeave} style={{position: "relative", isolation: "isolate", overflow: "hidden", color: "#0d0f0e", paddingBottom: "72px"}}>
-        {" "}
-        <nav style={{position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "72px", padding: "0 clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto", background: "var(--bg)"}}>
-          <a href="/" aria-label="swaraya, inicio" style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "26px", letterSpacing: "-0.02em", color: "#0d0f0e"}}>
-            {"swaraya"}
-            <span ref={v.dotRef} style={{display: "inline-block", width: "0.22em", height: "0.22em", marginLeft: "0.05em", background: "#c8e824"}}></span>
-          </a>
-          <div style={{display: "flex", alignItems: "center", gap: "clamp(14px,2.2vw,28px)", flexWrap: "wrap", justifyContent: "flex-end"}}>
-            <a href="#criterio" className="bh1" style={{fontSize: "15px", color: "rgba(13,15,14,0.6)"}}>
-              {"Criterio"}
-            </a>
-            <a href="#agentes" className="bh2" style={{fontSize: "15px", color: "rgba(13,15,14,0.6)"}}>
-              {"Agentes"}
-            </a>
-            <a href="#metodo" className="bh3" style={{fontSize: "15px", color: "rgba(13,15,14,0.6)"}}>
-              {"Método"}
-            </a>
-            <a href="#panel" className="bh4" style={{fontSize: "15px", color: "rgba(13,15,14,0.6)"}}>
-              {"Panel"}
-            </a>
-            <a href="#contacto" className="bh5" style={{fontSize: "15px", color: "rgba(13,15,14,0.6)"}}>
-              {"Contacto"}
-            </a>
-            <a href="/blog" className="bh6" style={{display: "inline-flex", alignItems: "center", height: "36px", padding: "0 16px", borderRadius: "6px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0", color: "#0d0f0e", fontSize: "15px", fontWeight: "500"}}>
-              {"Blog"}
-            </a>
-          </div>
-        </nav>
-        {" "}
-        <div style={{maxWidth: "1200px", margin: "0 auto", padding: "0 clamp(20px,4vw,40px)"}}>
-          <div ref={v.textRef} style={{display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "clamp(56px,8vw,112px) 0 0", maxWidth: "900px"}}>
-            <div style={{display: "inline-flex", alignItems: "center", gap: "10px", fontSize: "15px", fontWeight: "500", color: "#0d0f0e"}}>
-              <span style={{width: "7px", height: "7px", background: "#c8e824"}}></span>
-              {"Agencia de Inteligencia Aplicada"}
-            </div>
-            <h1 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(44px,7.5vw,88px)", lineHeight: "1.02", letterSpacing: "-0.045em", margin: "28px 0 0"}}>
-              {"Tu mejor criterio,"}
-              <br />
-              {"aplicado todos"}
-              <br />
-              {"los días."}
-            </h1>
-            <p style={{fontSize: "clamp(17px,1.6vw,22px)", lineHeight: "1.4", color: "rgba(13,15,14,0.72)", maxWidth: "820px", margin: "28px 0 0", textWrap: "pretty"}}>
-              {"Destilamos el juicio que hoy vive en la cabeza de tu gente y lo convertimos en sistemas que deciden con tu estándar. Precisión medida contra casos reales, y aprobación humana antes de cada acción."}
-            </p>
-            <div style={{display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "36px"}}>
-              <a href="#contacto" className="bh7" style={{display: "inline-flex", alignItems: "center", height: "48px", padding: "0 20px", borderRadius: "8px", background: "#c8e824", color: "#0d0f0e", fontSize: "16px", fontWeight: "500"}}>
-                {"Agendar diagnóstico"}
-              </a>
-              <a href="#metodo" className="bh8" style={{display: "inline-flex", alignItems: "center", height: "48px", padding: "0 20px", borderRadius: "8px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0", color: "#0d0f0e", fontSize: "16px", fontWeight: "500"}}>
-                {"Ver el método"}
-              </a>
-            </div>
-            <div style={{display: "inline-flex", alignItems: "center", gap: "10px", marginTop: "20px", fontSize: "14px", color: "rgba(13,15,14,0.68)"}}>
-              {v.livePixel}{"Agentes en producción"}
-            </div>
-          </div>
-        </div>
-      </section>
-      {" "}
       <section data-theme="dia" data-screen-label="Modelos frontera" style={{borderTop: "1px solid rgba(13,15,14,0.10)", borderBottom: "1px solid rgba(13,15,14,0.10)"}}>
         <div style={{maxWidth: "1200px", margin: "0 auto", borderLeft: "1px solid rgba(13,15,14,0.10)", borderRight: "1px solid rgba(13,15,14,0.10)"}}>
           <div style={{padding: "18px 0 20px", overflow: "hidden"}}>
