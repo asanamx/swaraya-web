@@ -191,7 +191,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
             <h1
               className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-tinta mb-6"
               style={{
-                fontFamily: "'Cabinet Grotesk', sans-serif",
+                fontFamily: "var(--f-display)",
                 fontWeight: 500,
                 letterSpacing: '-0.035em',
                 lineHeight: 1.08,
@@ -307,12 +307,12 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
 
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
-        <section className="py-16 md:py-20 border-t border-[color:var(--borde)] bg-blanco">
+        <section data-theme="dia" className="py-16 md:py-20 border-t border-[color:var(--borde)] bg-blanco">
           <div className="container-main">
             <h2
               className="text-2xl text-tinta mb-10"
               style={{
-                fontFamily: "'Cabinet Grotesk', sans-serif",
+                fontFamily: "var(--f-display)",
                 fontWeight: 500,
                 letterSpacing: '-0.025em',
               }}
@@ -330,7 +330,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
                   <h3
                     className="text-lg mt-3 mb-2 group-hover:text-tinta transition-colors text-tinta"
                     style={{
-                      fontFamily: "'Cabinet Grotesk', sans-serif",
+                      fontFamily: "var(--f-display)",
                       fontWeight: 500,
                       letterSpacing: '-0.02em',
                     }}

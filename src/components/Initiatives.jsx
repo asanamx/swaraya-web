@@ -18,7 +18,7 @@ const STATUS = {
 };
 
 const TINTES = {
-  atika:       { tinte: '#e6f0ec', fuerte: '#1e6a52' }, // jade
+  atika:       { tinte: '#C8E824', fuerte: '#101010' }, // jade
   constructos: { tinte: '#e8ecf1', fuerte: '#4a5a6e' }, // pizarra
   stratika:    { tinte: '#e9ebf6', fuerte: '#3b4a8c' }, // índigo
   blynx:       { tinte: '#f6eedf', fuerte: '#85540f' }, // ocre
@@ -90,7 +90,7 @@ const Initiatives = () => {
                 </span>
                 <h3
                   className="inline-flex items-baseline"
-                  style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 32, letterSpacing: '-0.02em', marginTop: 16, marginBottom: 0, lineHeight: 1.1, textTransform: 'lowercase' }}
+                  style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 32, letterSpacing: '-0.02em', marginTop: 16, marginBottom: 0, lineHeight: 1.1, textTransform: 'lowercase' }}
                 >
                   {it.name}
                   <span aria-hidden="true" style={{ display: 'inline-block', width: '0.24em', height: '0.24em', marginLeft: '0.05em', background: t.fuerte }} />

@@ -44,7 +44,7 @@ const Field = forwardRef(function Field(
           htmlFor={fieldId}
           className="text-[0.6875rem] uppercase tracking-[0.18em]"
           style={{
-            fontFamily: "'Inter', sans-serif",
+            fontFamily: "var(--f-ui)",
             fontWeight: 500,
             color: 'var(--text-tertiary)',
           }}

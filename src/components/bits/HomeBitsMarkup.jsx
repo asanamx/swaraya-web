@@ -7,15 +7,15 @@
 // ventana del panel en el hero (→ /src/legacy/ProductWindowBits.jsx).
 import React from 'react';
 
-export const HOVER_CSS = ".bh1:hover{color:#0d0f0e !important}\n.bh2:hover{color:#0d0f0e !important}\n.bh3:hover{color:#0d0f0e !important}\n.bh4:hover{color:#0d0f0e !important}\n.bh5:hover{color:#0d0f0e !important}\n.bh6:hover{background:#f4f4f3 !important;color:#0d0f0e !important}\n.bh7:hover{background:#e2f56e !important;color:#0d0f0e !important}\n.bh8:hover{background:#f4f4f3 !important;color:#0d0f0e !important}\n.bh9:hover{color:#0d0f0e !important;background:#efefed !important}\n.bh10:hover{background:rgba(13,15,14,0.06) !important;color:#0d0f0e !important}\n.bh11:hover{box-shadow:0 0 0 1px #1e6a52 !important;color:#0d0f0e !important}\n.bh12:hover{box-shadow:0 0 0 1px #4a5a6e !important;color:#0d0f0e !important}\n.bh13:hover{box-shadow:0 0 0 1px #3b4a8c !important;color:#0d0f0e !important}\n.bh14:hover{box-shadow:0 0 0 1px #85540f !important;color:#0d0f0e !important}\n.bh15:hover{background:rgba(13,15,14,0.10) !important;color:#0d0f0e !important}\n.bh16:hover{color:#0d0f0e !important;border-bottom-color:#0d0f0e !important}\n.bh17:hover{background:#262826 !important}\n.bh18:hover{color:#ffffff !important}\n.bh19:hover{color:#ffffff !important}\n.bh20:hover{color:#ffffff !important}\n.bh21:hover{color:#ffffff !important}\n.bh22:hover{color:#ffffff !important}\n.bh23:hover{color:#ffffff !important}\n.bh24:hover{color:#ffffff !important}\n.bh25:hover{color:#ffffff !important}\n.bh26:hover{color:#ffffff !important}\n.bh27:hover{color:#ffffff !important}\n.bh28:hover{color:#ffffff !important}\n.bh29:hover{color:#ffffff !important}\n.bh30:hover{color:#ffffff !important}";
+export const HOVER_CSS = ".bh1:hover{color:#0d0f0e !important}\n.bh2:hover{color:#0d0f0e !important}\n.bh3:hover{color:#0d0f0e !important}\n.bh4:hover{color:#0d0f0e !important}\n.bh5:hover{color:#0d0f0e !important}\n.bh6:hover{background:#f4f4f3 !important;color:#0d0f0e !important}\n.bh7:hover{background:#C8E824 !important;color:#0d0f0e !important}\n.bh8:hover{background:#f4f4f3 !important;color:#0d0f0e !important}\n.bh9:hover{color:#0d0f0e !important;background:#efefed !important}\n.bh10:hover{background:rgba(13,15,14,0.06) !important;color:#0d0f0e !important}\n.bh11:hover{box-shadow:0 0 0 1px #101010 !important;color:#0d0f0e !important}\n.bh12:hover{box-shadow:0 0 0 1px #4a5a6e !important;color:#0d0f0e !important}\n.bh13:hover{box-shadow:0 0 0 1px #3b4a8c !important;color:#0d0f0e !important}\n.bh14:hover{box-shadow:0 0 0 1px #85540f !important;color:#0d0f0e !important}\n.bh15:hover{background:rgba(13,15,14,0.10) !important;color:#0d0f0e !important}\n.bh16:hover{color:#0d0f0e !important;border-bottom-color:#0d0f0e !important}\n.bh17:hover{background:#262826 !important}\n.bh18:hover{color:#ffffff !important}\n.bh19:hover{color:#ffffff !important}\n.bh20:hover{color:#ffffff !important}\n.bh21:hover{color:#ffffff !important}\n.bh22:hover{color:#ffffff !important}\n.bh23:hover{color:#ffffff !important}\n.bh24:hover{color:#ffffff !important}\n.bh25:hover{color:#ffffff !important}\n.bh26:hover{color:#ffffff !important}\n.bh27:hover{color:#ffffff !important}\n.bh28:hover{color:#ffffff !important}\n.bh29:hover{color:#ffffff !important}\n.bh30:hover{color:#ffffff !important}";
 
 export default function HomeBitsMarkup({ v }) {
   return (
-    <div style={{fontFamily: "'Inter',system-ui,sans-serif", color: "#0d0f0e", background: "#ffffff"}}>
-      <section data-screen-label="Hero" onPointerMove={v.onMove} onPointerLeave={v.onLeave} style={{position: "relative", isolation: "isolate", overflow: "hidden", background: "#ffffff", color: "#0d0f0e", paddingBottom: "72px"}}>
+    <div style={{fontFamily: "var(--f-ui)", color: "#0d0f0e", background: "#ffffff"}}>
+      <section data-theme="dia" data-screen-label="Hero" onPointerMove={v.onMove} onPointerLeave={v.onLeave} style={{position: "relative", isolation: "isolate", overflow: "hidden", color: "#0d0f0e", paddingBottom: "72px"}}>
         {" "}
-        <nav style={{position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "72px", padding: "0 clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto", background: "#ffffff"}}>
-          <a href="/" aria-label="swaraya, inicio" style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "26px", letterSpacing: "-0.02em", color: "#0d0f0e"}}>
+        <nav style={{position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "24px", height: "72px", padding: "0 clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto", background: "var(--bg)"}}>
+          <a href="/" aria-label="swaraya, inicio" style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "26px", letterSpacing: "-0.02em", color: "#0d0f0e"}}>
             {"swaraya"}
             <span ref={v.dotRef} style={{display: "inline-block", width: "0.22em", height: "0.22em", marginLeft: "0.05em", background: "#c8e824"}}></span>
           </a>
@@ -47,7 +47,7 @@ export default function HomeBitsMarkup({ v }) {
               <span style={{width: "7px", height: "7px", background: "#c8e824"}}></span>
               {"Agencia de Inteligencia Aplicada"}
             </div>
-            <h1 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(44px,7.5vw,88px)", lineHeight: "1.02", letterSpacing: "-0.045em", margin: "28px 0 0"}}>
+            <h1 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(44px,7.5vw,88px)", lineHeight: "1.02", letterSpacing: "-0.045em", margin: "28px 0 0"}}>
               {"Tu mejor criterio,"}
               <br />
               {"aplicado todos"}
@@ -72,7 +72,7 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section data-screen-label="Modelos frontera" style={{borderTop: "1px solid rgba(13,15,14,0.10)", borderBottom: "1px solid rgba(13,15,14,0.10)"}}>
+      <section data-theme="dia" data-screen-label="Modelos frontera" style={{borderTop: "1px solid rgba(13,15,14,0.10)", borderBottom: "1px solid rgba(13,15,14,0.10)"}}>
         <div style={{maxWidth: "1200px", margin: "0 auto", borderLeft: "1px solid rgba(13,15,14,0.10)", borderRight: "1px solid rgba(13,15,14,0.10)"}}>
           <div style={{padding: "18px 0 20px", overflow: "hidden"}}>
             <p style={{fontSize: "15px", lineHeight: "1.4", color: "rgba(13,15,14,0.68)", margin: "0 24px 14px", maxWidth: "590px"}}>
@@ -87,7 +87,7 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section style={{padding: "56px clamp(20px,4vw,40px) 96px", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" style={{padding: "56px clamp(20px,4vw,40px) 96px", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", justifyContent: "center", marginBottom: "40px"}}>
           <a href="#criterio" style={{fontSize: "13px", color: "rgba(13,15,14,0.6)"}}>
             {"↓ Continúa"}
@@ -103,7 +103,7 @@ export default function HomeBitsMarkup({ v }) {
             <span style={{fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b"}}>
               {"01"}
             </span>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
               {"Modelos intercambiables"}
             </h3>
             <p style={{fontSize: "15px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)", margin: "0"}}>
@@ -114,7 +114,7 @@ export default function HomeBitsMarkup({ v }) {
             <span style={{fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b"}}>
               {"02"}
             </span>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
               {"Tus datos, tu casa"}
             </h3>
             <p style={{fontSize: "15px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)", margin: "0"}}>
@@ -125,7 +125,7 @@ export default function HomeBitsMarkup({ v }) {
             <span style={{fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b"}}>
               {"03"}
             </span>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
               {"Decisiones trazables"}
             </h3>
             <p style={{fontSize: "15px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)", margin: "0"}}>
@@ -136,7 +136,7 @@ export default function HomeBitsMarkup({ v }) {
             <span style={{fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b"}}>
               {"04"}
             </span>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", margin: "6px 0 0"}}>
               {"Reversible siempre"}
             </h3>
             <p style={{fontSize: "15px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)", margin: "0"}}>
@@ -146,14 +146,14 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section id="criterio" data-screen-label="El problema" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: "56px", alignItems: "center"}}>
+      <section data-theme="dia" id="criterio" data-screen-label="El problema" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,460px),1fr))", gap: "56px", alignItems: "center"}}>
         <div>
           <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
             <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
             {"El problema"}
           </div>
           {" "}
-          <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.08", letterSpacing: "-0.008em", margin: "0", textWrap: "balance"}}>
+          <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.08", letterSpacing: "-0.008em", margin: "0", textWrap: "balance"}}>
             {"El modelo sabe razonar. "}
             <span style={{color: "rgba(13,15,14,0.6)"}}>
               {"Lo que no sabe es cómo decide tu negocio, y eso no lo va a aprender solo."}
@@ -268,13 +268,13 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section data-screen-label="Destilaci\u00f3n de Criterio" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" data-screen-label="Destilaci\u00f3n de Criterio" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
           <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
           {"Destilación de Criterio"}
         </div>
         {" "}
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0", maxWidth: "22ch"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0", maxWidth: "22ch"}}>
           {"Tres niveles para convertir oficio en sistema"}
         </h2>
         {" "}
@@ -290,11 +290,11 @@ export default function HomeBitsMarkup({ v }) {
                   <span style={{position: "absolute", left: "0", top: "-1px", height: "2px", width: "100%", overflow: "hidden"}}>
                     {c.bar}
                   </span>
-                  <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", color: "#6e6d6b", minWidth: "2.5ch"}}>
+                  <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", color: "#6e6d6b", minWidth: "2.5ch"}}>
                     {c.n}
                   </span>
                   <span style={{flex: "1"}}>
-                    <span style={{display: "block", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "26px", lineHeight: "1.14"}}>
+                    <span style={{display: "block", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "26px", lineHeight: "1.14"}}>
                       {c.title}
                     </span>
                     <span style={{display: "block", fontSize: "16px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)", marginTop: "6px", maxWidth: "44ch"}}>
@@ -354,8 +354,8 @@ export default function HomeBitsMarkup({ v }) {
                         {"4.1 MDP"}
                       </td>
                       <td style={{padding: "0 14px"}}>
-                        <span style={{display: "inline-flex", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#e6f0ec", color: "#1e6a52", fontSize: "12px", fontWeight: "500"}}>
-                          <span style={{width: "5px", height: "5px", background: "#1e6a52"}}></span>
+                        <span style={{display: "inline-flex", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#C8E824", color: "#101010", fontSize: "12px", fontWeight: "500"}}>
+                          <span style={{width: "5px", height: "5px", background: "#101010"}}></span>
                           {"Disponible"}
                         </span>
                       </td>
@@ -388,8 +388,8 @@ export default function HomeBitsMarkup({ v }) {
                         {"4.8 MDP"}
                       </td>
                       <td style={{padding: "0 14px"}}>
-                        <span style={{display: "inline-flex", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#e6f0ec", color: "#1e6a52", fontSize: "12px", fontWeight: "500"}}>
-                          <span style={{width: "5px", height: "5px", background: "#1e6a52"}}></span>
+                        <span style={{display: "inline-flex", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#C8E824", color: "#101010", fontSize: "12px", fontWeight: "500"}}>
+                          <span style={{width: "5px", height: "5px", background: "#101010"}}></span>
                           {"Disponible"}
                         </span>
                       </td>
@@ -488,26 +488,26 @@ export default function HomeBitsMarkup({ v }) {
                   </span>
                 </div>
               </div>
-              <span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "6px", height: "24px", padding: "0 10px", borderRadius: "4px", background: "#e6f0ec", color: "#1e6a52", fontSize: "12px", fontWeight: "500"}}>
-                <span style={{width: "5px", height: "5px", background: "#1e6a52"}}></span>
+              <span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "6px", height: "24px", padding: "0 10px", borderRadius: "4px", background: "#C8E824", color: "#101010", fontSize: "12px", fontWeight: "500"}}>
+                <span style={{width: "5px", height: "5px", background: "#101010"}}></span>
                 {"Aprobada por ventas"}
               </span>
             </>)}
           </div>
         </div>
         {" "}
-        <p style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontSize: "clamp(20px,2.2vw,26px)", lineHeight: "1.4", maxWidth: "44ch", margin: "64px 0 0"}}>
+        <p style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontSize: "clamp(20px,2.2vw,26px)", lineHeight: "1.4", maxWidth: "44ch", margin: "64px 0 0"}}>
           {"Un modelo nuevo llega cada pocos meses, y llega igual de ignorante sobre tu operación. Lo que destilamos contigo no caduca con la siguiente versión: se queda contigo."}
         </p>
       </section>
       {" "}
-      <section id="agentes" data-screen-label="Agentes" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" id="agentes" data-screen-label="Agentes" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
           <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
           {"Agentes"}
         </div>
         {" "}
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
           {"Cuatro formas de empezar"}
         </h2>
         {" "}
@@ -519,7 +519,7 @@ export default function HomeBitsMarkup({ v }) {
           {(v.agentTabs || []).map((t, t__i) => (
             <React.Fragment key={t__i}>
               <button role="tab" aria-selected={t.selected} onClick={t.onClick} style={{display: "flex", gap: "8px", alignItems: "baseline", height: "48px", padding: "0", marginBottom: "-1px", border: "0", borderBottom: `2px solid ${t.border}`, background: "none", fontSize: "15px", fontWeight: "500", color: t.color, cursor: "pointer", whiteSpace: "nowrap", lineHeight: "normal"}}>
-                <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", color: "#6e6d6b"}}>
+                <span style={{fontFamily: "var(--f-display)", color: "#6e6d6b"}}>
                   {t.n}
                 </span>
                 {t.label}
@@ -530,7 +530,7 @@ export default function HomeBitsMarkup({ v }) {
         {" "}
         <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,420px),1fr))", gap: "48px", marginTop: "40px", alignItems: "stretch"}}>
           <div style={{display: "flex", flexDirection: "column", gap: "20px"}}>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(26px,2.6vw,32px)", lineHeight: "1.1", margin: "0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(26px,2.6vw,32px)", lineHeight: "1.1", margin: "0"}}>
               {v.agent.title}
             </h3>
             <div style={{display: "flex", flexDirection: "column"}}>
@@ -596,7 +596,7 @@ export default function HomeBitsMarkup({ v }) {
               {"Tu disciplina"}
             </div>
             {" "}
-            <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(24px,2.6vw,32px)", marginTop: "6px"}}>
+            <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(24px,2.6vw,32px)", marginTop: "6px"}}>
               {"El siguiente podría ser el tuyo"}
             </div>
             {" "}
@@ -610,13 +610,13 @@ export default function HomeBitsMarkup({ v }) {
         </a>
       </section>
       {" "}
-      <section id="metodo" data-screen-label="M\u00e9todo" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" id="metodo" data-screen-label="M\u00e9todo" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
           <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
           {"Método"}
         </div>
         {" "}
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
           {"Cuatro fases, cuatro entregables firmados"}
         </h2>
         {" "}
@@ -627,7 +627,7 @@ export default function HomeBitsMarkup({ v }) {
         <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "0 32px"}}>
           <div style={{padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)", display: "flex", flexDirection: "column", gap: "12px"}}>
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-              <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
+              <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
                 {"01"}
               </span>
               <span aria-label="2 semanas" style={{display: "flex", gap: "3px"}}>
@@ -635,9 +635,9 @@ export default function HomeBitsMarkup({ v }) {
                 <span style={{width: "7px", height: "7px", background: "#0d0f0e"}}></span>
               </span>
             </div>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", margin: "0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", margin: "0"}}>
               {"Levantamiento "}
-              <span style={{fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"· 2 semanas"}
               </span>
             </h3>
@@ -655,7 +655,7 @@ export default function HomeBitsMarkup({ v }) {
           </div>
           <div style={{padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)", display: "flex", flexDirection: "column", gap: "12px"}}>
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-              <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
+              <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
                 {"02"}
               </span>
               <span aria-label="3 semanas" style={{display: "flex", gap: "3px"}}>
@@ -664,9 +664,9 @@ export default function HomeBitsMarkup({ v }) {
                 <span style={{width: "7px", height: "7px", background: "#0d0f0e"}}></span>
               </span>
             </div>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", margin: "0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", margin: "0"}}>
               {"Codificación "}
-              <span style={{fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"· 3 semanas"}
               </span>
             </h3>
@@ -684,7 +684,7 @@ export default function HomeBitsMarkup({ v }) {
           </div>
           <div style={{padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)", display: "flex", flexDirection: "column", gap: "12px"}}>
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-              <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
+              <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
                 {"03"}
               </span>
               <span aria-label="2 semanas" style={{display: "flex", gap: "3px"}}>
@@ -692,9 +692,9 @@ export default function HomeBitsMarkup({ v }) {
                 <span style={{width: "7px", height: "7px", background: "#0d0f0e"}}></span>
               </span>
             </div>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", margin: "0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", margin: "0"}}>
               {"Calibración "}
-              <span style={{fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"· 2 semanas"}
               </span>
             </h3>
@@ -712,7 +712,7 @@ export default function HomeBitsMarkup({ v }) {
           </div>
           <div style={{padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)", display: "flex", flexDirection: "column", gap: "12px"}}>
             <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-              <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
+              <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", color: "#6e6d6b"}}>
                 {"04"}
               </span>
               <span aria-label="permanente" style={{display: "flex", gap: "3px"}}>
@@ -723,9 +723,9 @@ export default function HomeBitsMarkup({ v }) {
                 <span style={{width: "7px", height: "7px", background: "rgba(13,15,14,0.10)"}}></span>
               </span>
             </div>
-            <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", margin: "0"}}>
+            <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", margin: "0"}}>
               {"Operación "}
-              <span style={{fontFamily: "'Inter',sans-serif", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontSize: "14px", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"· permanente"}
               </span>
             </h3>
@@ -748,8 +748,8 @@ export default function HomeBitsMarkup({ v }) {
         </p>
       </section>
       {" "}
-      <section data-screen-label="Principios" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0", maxWidth: "22ch"}}>
+      <section data-theme="dia" data-screen-label="Principios" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0", maxWidth: "22ch"}}>
           {"Nuestros sistemas se moldean por disciplina antes que escala."}
         </h2>
         {" "}
@@ -759,16 +759,16 @@ export default function HomeBitsMarkup({ v }) {
         {" "}
         <div style={{display: "flex", flexDirection: "column"}}>
           <div style={{display: "grid", gridTemplateColumns: "2.5ch minmax(0,1.3fr) minmax(0,1fr)", gap: "24px", alignItems: "baseline", padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)"}}>
-            <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: "18px", color: "#6e6d6b"}}>
+            <span style={{fontFamily: "var(--f-display)", fontSize: "18px", color: "#6e6d6b"}}>
               {"01"}
             </span>
-            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
+            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
               {"Contexto"}
               <span style={{display: "inline-flex", gap: "3px"}}>
                 <span style={{width: "6px", height: "6px", background: "#0d0f0e"}}></span>
                 <span style={{width: "6px", height: "6px", border: "1px solid #0d0f0e"}}></span>
               </span>
-              <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"antes que"}
               </span>
               {"automatización"}
@@ -778,16 +778,16 @@ export default function HomeBitsMarkup({ v }) {
             </p>
           </div>
           <div style={{display: "grid", gridTemplateColumns: "2.5ch minmax(0,1.3fr) minmax(0,1fr)", gap: "24px", alignItems: "baseline", padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)"}}>
-            <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: "18px", color: "#6e6d6b"}}>
+            <span style={{fontFamily: "var(--f-display)", fontSize: "18px", color: "#6e6d6b"}}>
               {"02"}
             </span>
-            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
+            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
               {"Criterio"}
               <span style={{display: "inline-flex", gap: "3px"}}>
                 <span style={{width: "6px", height: "6px", background: "#0d0f0e"}}></span>
                 <span style={{width: "6px", height: "6px", border: "1px solid #0d0f0e"}}></span>
               </span>
-              <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"antes que"}
               </span>
               {"capacidad"}
@@ -797,16 +797,16 @@ export default function HomeBitsMarkup({ v }) {
             </p>
           </div>
           <div style={{display: "grid", gridTemplateColumns: "2.5ch minmax(0,1.3fr) minmax(0,1fr)", gap: "24px", alignItems: "baseline", padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)"}}>
-            <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: "18px", color: "#6e6d6b"}}>
+            <span style={{fontFamily: "var(--f-display)", fontSize: "18px", color: "#6e6d6b"}}>
               {"03"}
             </span>
-            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
+            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
               {"Integración"}
               <span style={{display: "inline-flex", gap: "3px"}}>
                 <span style={{width: "6px", height: "6px", background: "#0d0f0e"}}></span>
                 <span style={{width: "6px", height: "6px", border: "1px solid #0d0f0e"}}></span>
               </span>
-              <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"antes que"}
               </span>
               {"experimentación"}
@@ -816,16 +816,16 @@ export default function HomeBitsMarkup({ v }) {
             </p>
           </div>
           <div style={{display: "grid", gridTemplateColumns: "2.5ch minmax(0,1.3fr) minmax(0,1fr)", gap: "24px", alignItems: "baseline", padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)"}}>
-            <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: "18px", color: "#6e6d6b"}}>
+            <span style={{fontFamily: "var(--f-display)", fontSize: "18px", color: "#6e6d6b"}}>
               {"04"}
             </span>
-            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
+            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
               {"Medición"}
               <span style={{display: "inline-flex", gap: "3px"}}>
                 <span style={{width: "6px", height: "6px", background: "#0d0f0e"}}></span>
                 <span style={{width: "6px", height: "6px", border: "1px solid #0d0f0e"}}></span>
               </span>
-              <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"antes que"}
               </span>
               {"despliegue"}
@@ -835,16 +835,16 @@ export default function HomeBitsMarkup({ v }) {
             </p>
           </div>
           <div style={{display: "grid", gridTemplateColumns: "2.5ch minmax(0,1.3fr) minmax(0,1fr)", gap: "24px", alignItems: "baseline", padding: "24px 0", borderTop: "1px solid rgba(13,15,14,0.10)", borderBottom: "1px solid rgba(13,15,14,0.10)"}}>
-            <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: "18px", color: "#6e6d6b"}}>
+            <span style={{fontFamily: "var(--f-display)", fontSize: "18px", color: "#6e6d6b"}}>
               {"05"}
             </span>
-            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
+            <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(22px,2.4vw,30px)"}}>
               {"Amplificación humana"}
               <span style={{display: "inline-flex", gap: "3px"}}>
                 <span style={{width: "6px", height: "6px", background: "#0d0f0e"}}></span>
                 <span style={{width: "6px", height: "6px", border: "1px solid #0d0f0e"}}></span>
               </span>
-              <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
+              <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic", fontWeight: "400", color: "rgba(13,15,14,0.6)"}}>
                 {"antes que"}
               </span>
               {"reemplazo"}
@@ -856,13 +856,13 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section id="panel" data-screen-label="Panel" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" id="panel" data-screen-label="Panel" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
           <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
           {"Lo que recibes"}
         </div>
         {" "}
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
           {"Un solo lugar donde ver y mandar"}
         </h2>
         {" "}
@@ -875,7 +875,7 @@ export default function HomeBitsMarkup({ v }) {
             <React.Fragment key={t__i}>
               <a href="#" onClick={t.onCard} className="bh10" style={{display: "flex", flexDirection: "column", gap: "10px", padding: "28px", borderRadius: "12px", boxShadow: "0 0 0 1px #d3d2d0", background: "rgba(13,15,14,0.04)", color: "#0d0f0e"}}>
                 <span style={{width: "7px", height: "7px", background: "#0d0f0e"}}></span>
-                <span style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", marginTop: "6px"}}>
+                <span style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", marginTop: "6px"}}>
                   {t.label}
                 </span>
                 <span style={{fontSize: "15px", lineHeight: "1.45", color: "rgba(13,15,14,0.6)"}}>
@@ -890,13 +890,13 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section data-screen-label="Iniciativas" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" data-screen-label="Iniciativas" style={{padding: "96px clamp(20px,4vw,40px)", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
           <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
           {"Iniciativas"}
         </div>
         {" "}
-        <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
+        <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
           {"Construimos software además de venderlo"}
         </h2>
         {" "}
@@ -905,16 +905,16 @@ export default function HomeBitsMarkup({ v }) {
         </p>
         {" "}
         <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: "16px"}}>
-          <a href="https://atika.studio" target="_blank" rel="noopener" className="bh11" style={{display: "flex", flexDirection: "column", gap: "12px", padding: "28px", borderRadius: "12px", background: "#e6f0ec", boxShadow: "0 0 0 1px rgba(13,15,14,0.08)", color: "#0d0f0e"}}>
-            <span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#ffffff", color: "#1e6a52", fontSize: "12px", fontWeight: "500"}}>
-              <span style={{width: "5px", height: "5px", background: "#1e6a52"}}></span>
+          <a href="https://atika.studio" target="_blank" rel="noopener" className="bh11" style={{display: "flex", flexDirection: "column", gap: "12px", padding: "28px", borderRadius: "12px", background: "#C8E824", boxShadow: "0 0 0 1px rgba(13,15,14,0.08)", color: "#0d0f0e"}}>
+            <span style={{display: "inline-flex", alignSelf: "flex-start", alignItems: "center", gap: "6px", height: "22px", padding: "0 8px", borderRadius: "4px", background: "#ffffff", color: "#101010", fontSize: "12px", fontWeight: "500"}}>
+              <span style={{width: "5px", height: "5px", background: "#101010"}}></span>
               {"Operativa"}
             </span>
-            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
+            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
               {"atika"}
-              <span style={{display: "inline-block", width: "0.24em", height: "0.24em", marginLeft: "0.05em", background: "#1e6a52"}}></span>
+              <span style={{display: "inline-block", width: "0.24em", height: "0.24em", marginLeft: "0.05em", background: "#101010"}}></span>
             </span>
-            <span style={{fontSize: "13px", color: "#1e6a52"}}>
+            <span style={{fontSize: "13px", color: "#101010"}}>
               {"atika.studio"}
             </span>
             <span style={{fontWeight: "500"}}>
@@ -929,7 +929,7 @@ export default function HomeBitsMarkup({ v }) {
               <span style={{width: "5px", height: "5px", background: "#4a5a6e"}}></span>
               {"En desarrollo"}
             </span>
-            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
+            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
               {"constructos"}
               <span style={{display: "inline-block", width: "0.24em", height: "0.24em", marginLeft: "0.05em", background: "#4a5a6e"}}></span>
             </span>
@@ -948,7 +948,7 @@ export default function HomeBitsMarkup({ v }) {
               <span style={{width: "5px", height: "5px", background: "#3b4a8c"}}></span>
               {"En desarrollo"}
             </span>
-            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
+            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
               {"stratika"}
               <span style={{display: "inline-block", width: "0.24em", height: "0.24em", marginLeft: "0.05em", background: "#3b4a8c"}}></span>
             </span>
@@ -967,7 +967,7 @@ export default function HomeBitsMarkup({ v }) {
               <span style={{width: "5px", height: "5px", background: "#85540f"}}></span>
               {"En desarrollo"}
             </span>
-            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
+            <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "32px", letterSpacing: "-0.02em", marginTop: "16px"}}>
               {"blynx"}
               <span style={{display: "inline-block", width: "0.24em", height: "0.24em", marginLeft: "0.05em", background: "#85540f"}}></span>
             </span>
@@ -984,7 +984,7 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <section data-screen-label="Insights" style={{padding: "64px clamp(20px,4vw,40px) 96px", maxWidth: "1200px", margin: "0 auto"}}>
+      <section data-theme="dia" data-screen-label="Insights" style={{padding: "64px clamp(20px,4vw,40px) 96px", maxWidth: "1200px", margin: "0 auto"}}>
         <div style={{display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-end", justifyContent: "space-between", paddingTop: "32px", borderTop: "1px solid rgba(13,15,14,0.10)"}}>
           <div>
             <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b", marginBottom: "20px"}}>
@@ -992,7 +992,7 @@ export default function HomeBitsMarkup({ v }) {
               {"Insights"}
             </div>
             {" "}
-            <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
+            <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(28px,3.4vw,40px)", lineHeight: "1.05", letterSpacing: "-0.008em", margin: "0"}}>
               {"Perspectivas sobre inteligencia aplicada"}
             </h2>
           </div>
@@ -1002,16 +1002,16 @@ export default function HomeBitsMarkup({ v }) {
         </div>
       </section>
       {" "}
-      <div onPointerMove={v.onMove} onPointerLeave={v.onLeave} style={{position: "relative", isolation: "isolate", overflow: "hidden", background: "linear-gradient(in oklab to right, #f3f9d2 0%, #e4f491 38%, #c8e824 78%)"}}>
+      <div onPointerMove={v.onMove} onPointerLeave={v.onLeave} style={{position: "relative", isolation: "isolate", overflow: "hidden", background: "#C8E824"}}>
         {" "}
-        <section id="contacto" data-screen-label="Contacto" style={{color: "#0d0f0e"}}>
+        <section id="contacto" data-theme="dia" data-screen-label="Contacto" style={{color: "#0d0f0e", background: "#C8E824"}}>
           <div style={{maxWidth: "1200px", margin: "0 auto", padding: "96px clamp(20px,4vw,40px)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,440px),1fr))", gap: "56px"}}>
             <div style={{display: "flex", flexDirection: "column", gap: "20px"}}>
               <div style={{display: "flex", alignItems: "center", gap: "10px", fontSize: "11px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(13,15,14,0.68)"}}>
                 <span style={{width: "5px", height: "5px", background: "#0d0f0e"}}></span>
                 {"Primera Etapa"}
               </div>
-              <h2 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "clamp(36px,5vw,56px)", lineHeight: "0.98", letterSpacing: "-0.03em", margin: "0", maxWidth: "16ch"}}>
+              <h2 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "clamp(36px,5vw,56px)", lineHeight: "0.98", letterSpacing: "-0.03em", margin: "0", maxWidth: "16ch"}}>
                 {"Empieza por saber qué automatizar"}
               </h2>
               <p style={{fontSize: "17px", lineHeight: "1.5", color: "rgba(13,15,14,0.68)", maxWidth: "52ch", margin: "0"}}>
@@ -1048,7 +1048,7 @@ export default function HomeBitsMarkup({ v }) {
               </div>
             </div>
             <form ref={v.formRef} onSubmit={v.onSubmit} style={{display: "flex", flexDirection: "column", gap: "16px", padding: "32px", borderRadius: "12px", background: "rgba(255,255,255,0.55)", border: "1px solid rgba(13,15,14,0.16)"}}>
-              <h3 style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "24px", margin: "0 0 4px"}}>
+              <h3 style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "24px", margin: "0 0 4px"}}>
                 {"O déjanos tus datos"}
               </h3>
               <label style={{display: "flex", flexDirection: "column", gap: "6px", fontSize: "14px"}}>
@@ -1083,11 +1083,11 @@ export default function HomeBitsMarkup({ v }) {
         </section>
       </div>
       {" "}
-      <div data-screen-label="Footer" data-inv="" style={{background: "#141414", color: "#ffffff"}}>
+      <div data-screen-label="Footer" data-theme="noche" data-inv="" style={{color: "#ffffff"}}>
         <footer style={{maxWidth: "1200px", margin: "0 auto", padding: "64px clamp(20px,4vw,40px) 32px"}}>
           <div style={{display: "flex", flexWrap: "wrap", gap: "40px"}}>
             <div style={{flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "16px"}}>
-              <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "26px", letterSpacing: "-0.02em"}}>
+              <span style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "26px", letterSpacing: "-0.02em"}}>
                 {"swaraya"}
                 <span style={{display: "inline-block", width: "0.22em", height: "0.22em", marginLeft: "0.05em", background: "#c8e824"}}></span>
               </span>

@@ -81,7 +81,7 @@ export const Method = () => {
               data-testid={`method-step-${s.number}`}
             >
               <div className="flex items-center justify-between">
-                <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 24, color: '#6e6d6b' }}>
+                <span style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 24, color: '#6e6d6b' }}>
                   {s.number}
                 </span>
                 <span className="flex" style={{ gap: 3 }} aria-label={s.duration} role="img">
@@ -90,9 +90,9 @@ export const Method = () => {
                   ))}
                 </span>
               </div>
-              <h3 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 24, margin: 0 }}>
+              <h3 style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 24, margin: 0 }}>
                 {s.title}{' '}
-                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 400, color: 'rgba(13,15,14,0.6)' }}>
+                <span style={{ fontFamily: "var(--f-ui)", fontSize: 14, fontWeight: 400, color: 'rgba(13,15,14,0.6)' }}>
                   · {s.duration}
                 </span>
               </h3>

@@ -63,19 +63,19 @@ export const Principles = () => {
               }}
               data-testid={`principle-item-${i + 1}`}
             >
-              <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontSize: 18, color: '#6e6d6b' }}>
+              <span style={{ fontFamily: "var(--f-display)", fontSize: 18, color: '#6e6d6b' }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div
                 className="flex flex-wrap items-center"
-                style={{ gap: '8px 14px', fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 'clamp(22px, 2.4vw, 30px)' }}
+                style={{ gap: '8px 14px', fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 'clamp(22px, 2.4vw, 30px)' }}
               >
                 {a}
                 <span aria-hidden="true" className="inline-flex" style={{ gap: 3 }}>
                   <span style={{ width: 6, height: 6, background: 'var(--tinta)' }} />
                   <span style={{ width: 6, height: 6, border: '1px solid var(--tinta)' }} />
                 </span>
-                <span style={{ fontFamily: "'Newsreader', serif", fontStyle: 'italic', fontWeight: 400, color: 'rgba(13,15,14,0.6)' }}>
+                <span style={{ fontFamily: "var(--f-ui)", fontStyle: 'italic', fontWeight: 400, color: 'rgba(13,15,14,0.6)' }}>
                   antes que
                 </span>
                 {b}

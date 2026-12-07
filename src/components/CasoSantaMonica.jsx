@@ -82,7 +82,7 @@ export const CasoSantaMonica = () => {
               >
                 <span
                   style={{
-                    fontFamily: "'Cabinet Grotesk', sans-serif",
+                    fontFamily: "var(--f-display)",
                     fontWeight: 500,
                     fontSize: 'clamp(2rem, 4vw, 2.75rem)',
                     lineHeight: 1,
@@ -96,7 +96,7 @@ export const CasoSantaMonica = () => {
                 <span
                   className="flex-1"
                   style={{
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "var(--f-ui)",
                     fontSize: '0.9375rem',
                     lineHeight: 1.5,
                     color: 'var(--texto-apoyo)',

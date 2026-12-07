@@ -3,8 +3,6 @@
    Sustituye a tokens.css (v3.0). Sitio y producto comparten este archivo.
    La sección 4 (Tailwind 4) solo se usa en proyectos con Tailwind 4.
    ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap");
-@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap"); /* v3.1: solo 500 */
 /* --- 1. Tokens base ------------------------------------------------------ */
 :root{
   /* Escala neutra */
@@ -21,13 +19,13 @@
   --blanco-14:rgba(var(--blanco-rgb),.14);
   --blanco-60:rgba(var(--blanco-rgb),.60);
   /* Acento */
-  --brote:#c8e824; --brote-alto:#e2f56e; --sobre-brote:#0d0f0e;
+  --brote:#c8e824; --brote-alto:#C8E824; --sobre-brote:#0d0f0e;
   --sobre-brote-hover:#262826;           /* v3.1: hover del botón sólido sobre acento */
   /* Iconografía */
   --pizarra:#4a5a6e; --pizarra-tenue:#e8ecf1;
   /* Estados */
-  --jade:#1e6a52; --cinabrio:#c2410c;
-  --jade-tenue:#e6f0ec; --cinabrio-tenue:#fbf0ea;   /* v3.1: solo fondo de etiqueta */
+  --jade:#101010; --cinabrio:#c2410c;
+  --jade-tenue:#C8E824; --cinabrio-tenue:#fbf0ea;   /* v3.1: solo fondo de etiqueta */
   /* Roles semánticos */
   --tema:var(--blanco);
   --texto:var(--tinta);
@@ -52,9 +50,9 @@
   --s-5:16px; --s-6:24px; --s-7:32px; --s-8:64px;
   --seccion:128px; --contenedor:1440px; --gutter:20px;
   /* Tipografía */
-  --display:"Cabinet Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --ui:"Inter",system-ui,-apple-system,sans-serif;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --display:var(--f-display); /* v10: alias → Archivo */
+  --ui:var(--f-ui); /* v10: alias → Manrope */
+  --serif:var(--f-ui); /* v10: sin serif; alias → Manrope */
   --t-display:clamp(2.75rem,7.5vw,4.5rem);
   --t-h1:clamp(2rem,4.6vw,3rem);
   --t-h2:clamp(1.75rem,3.4vw,2.5rem);

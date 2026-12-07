@@ -9,7 +9,7 @@
  *   ~40px alrededor de cada elemento marcado con [data-mosaic-avoid] (titular,
  *   textos, CTA). Los marcados con [data-mosaic-window] (ventana del producto)
  *   excluyen su interior dejando ~40px de orilla por detrás.
- * · Paleta: 4 tintes lima + sólidos #c8e824 / #9fbd12 solo en picos, elegidos
+ * · Paleta: 4 tintes lima + sólidos #c8e824 / #C8E824 solo en picos, elegidos
  *   con un hash fijo por celda (~3/100 en zonas densas) para que no parpadeen.
  * · Cursor: radio ~120px sube un tinte (rAF). Táctil / reduced-motion: un
  *   cuadro estático, sin bucle ni cursor. Pausa fuera de pantalla. DPR ≤ 2.
@@ -29,10 +29,10 @@ const TINTS = [
   'rgba(200,232,36,.16)',
   'rgba(200,232,36,.29)',
   'rgba(200,232,36,.42)',
-  'rgba(184,214,20,.58)',
+  'rgba(200,232,36,.58)',
 ];
 const SOLID = '#c8e824';
-const SOLID_DEEP = '#9fbd12';
+const SOLID_DEEP = '#C8E824';
 
 // ── Value noise ──────────────────────────────────────────────
 const hash2 = (x, y) => {

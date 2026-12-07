@@ -111,7 +111,7 @@ export const BlogPreview = () => {
                   <h3
                     className="text-base md:text-lg text-tinta mb-2.5 leading-snug group-hover:text-tinta transition-colors line-clamp-2"
                     style={{
-                      fontFamily: "'Cabinet Grotesk', sans-serif",
+                      fontFamily: "var(--f-display)",
                       fontWeight: 500,
                       letterSpacing: '-0.02em',
                     }}

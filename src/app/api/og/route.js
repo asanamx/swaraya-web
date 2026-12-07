@@ -17,7 +17,7 @@ export const dynamic  = 'force-dynamic';
 const SIZE = { width: 1200, height: 630 };
 
 /* Paleta literal (NO tokens — Satori no resuelve CSS variables). */
-const BROTE        = '#c8e824';
+const BROTE        = '#C8E824';
 const CARBON       = '#141414';
 const CARBON_SOFT  = '#1c1c1b';
 const BLANCO       = '#ffffff';
@@ -25,14 +25,15 @@ const BLANCO_55    = 'rgba(255,255,255,0.55)';
 
 async function loadFonts() {
   const [regular, medium] = await Promise.all([
-    fetch(new URL('../../../assets/fonts/CabinetGrotesk-Regular.ttf', import.meta.url))
+    fetch(new URL('../../../assets/fonts/Manrope-Regular.ttf', import.meta.url))
       .then((r) => r.arrayBuffer()),
-    fetch(new URL('../../../assets/fonts/CabinetGrotesk-Medium.ttf', import.meta.url))
+    fetch(new URL('../../../assets/fonts/Archivo-Expanded-Medium.ttf', import.meta.url))
       .then((r) => r.arrayBuffer()),
   ]);
+  // v10: 500 = Archivo expandido (display) · 400 = Manrope (texto).
   return [
-    { name: 'Cabinet Grotesk', data: regular, weight: 400, style: 'normal' },
-    { name: 'Cabinet Grotesk', data: medium,  weight: 500, style: 'normal' },
+    { name: 'swaraya-og', data: regular, weight: 400, style: 'normal' },
+    { name: 'swaraya-og', data: medium,  weight: 500, style: 'normal' },
   ];
 }
 
@@ -52,7 +53,7 @@ export async function GET() {
           backgroundColor: CARBON,
           backgroundImage: `linear-gradient(135deg, ${CARBON_SOFT} 0%, ${CARBON} 100%)`,
           color: BLANCO,
-          fontFamily: 'Cabinet Grotesk',
+          fontFamily: 'swaraya-og',
         }}
       >
         {/* Eyebrow superior */}

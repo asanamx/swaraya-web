@@ -163,7 +163,7 @@ const IntelligenceShowcase = () => {
                 }}
                 data-testid={`agent-console-tab-${c.id}`}
               >
-                <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", color: '#6e6d6b' }}>{String(i + 1).padStart(2, '0')}</span>
+                <span style={{ fontFamily: "var(--f-display)", color: '#6e6d6b' }}>{String(i + 1).padStart(2, '0')}</span>
                 {c.disciplina}
               </button>
             );
@@ -172,7 +172,7 @@ const IntelligenceShowcase = () => {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: 48, marginTop: 40, alignItems: 'stretch' }}>
           <div className="flex flex-col" style={{ gap: 20 }} data-testid={`agent-card-${a.id}`}>
-            <h3 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 'clamp(26px, 2.6vw, 32px)', lineHeight: 1.1, margin: 0 }}>
+            <h3 style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 'clamp(26px, 2.6vw, 32px)', lineHeight: 1.1, margin: 0 }}>
               {a.titulo}
             </h3>
             <div className="flex flex-col">
@@ -208,7 +208,7 @@ const IntelligenceShowcase = () => {
           >
             <div style={{ maxWidth: '64ch' }}>
               <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', opacity: 0.7 }}>{cta.disciplina}</div>
-              <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 'clamp(24px, 2.6vw, 32px)', marginTop: 6 }}>{cta.titulo}</div>
+              <div style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 'clamp(24px, 2.6vw, 32px)', marginTop: 6 }}>{cta.titulo}</div>
               <div style={{ fontSize: 16, lineHeight: 1.45, marginTop: 8 }}>
                 {cta.problema} {cta.resultado} {cta.cierre}
               </div>

@@ -53,7 +53,7 @@ const ModelosFrontera = () => {
             <span style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#6e6d6b' }}>
               {g.n}
             </span>
-            <h3 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 22, margin: '6px 0 0' }}>
+            <h3 style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 22, margin: '6px 0 0' }}>
               {g.title}
             </h3>
             <p style={{ fontSize: 15, lineHeight: 1.45, color: 'rgba(13,15,14,0.6)', margin: 0 }}>{g.body}</p>

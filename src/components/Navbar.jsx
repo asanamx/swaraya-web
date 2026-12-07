@@ -178,7 +178,7 @@ export const Navbar = () => {
                     href={link.href}
                     className="btn nav-item inline-flex items-center"
                     style={{
-                      fontFamily: "'Inter', sans-serif",
+                      fontFamily: "var(--f-ui)",
                       fontSize: 15,
                       fontWeight: 500,
                       color: 'var(--tinta)',
@@ -200,7 +200,7 @@ export const Navbar = () => {
                     onClick={() => scrollToSection(link.href)}
                     className="link-hover"
                     style={{
-                      fontFamily: "'Inter', sans-serif",
+                      fontFamily: "var(--f-ui)",
                       fontSize: 15,
                       fontWeight: 400,
                       color: navMutedColor,
@@ -245,7 +245,7 @@ export const Navbar = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="nav-item py-4 text-[1.65rem] text-blanco"
                   style={{
-                    fontFamily: "'Cabinet Grotesk', sans-serif",
+                    fontFamily: "var(--f-display)",
                     fontWeight: 500,
                     letterSpacing: '-0.025em',
                     lineHeight: 1.1,
@@ -260,7 +260,7 @@ export const Navbar = () => {
                   onClick={() => scrollToSection(link.href)}
                   className="py-4 text-left text-[1.65rem] text-blanco w-full"
                   style={{
-                    fontFamily: "'Cabinet Grotesk', sans-serif",
+                    fontFamily: "var(--f-display)",
                     fontWeight: 500,
                     letterSpacing: '-0.025em',
                     lineHeight: 1.1,
@@ -278,7 +278,7 @@ export const Navbar = () => {
                 background: colors.indigo.onDark,
                 color: 'var(--sobre-brote)',
                 padding: '0 26px',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "var(--f-ui)",
               }}
             >
               Iniciar Diálogo →

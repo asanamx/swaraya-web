@@ -26,7 +26,7 @@ export default function ProductWindowBits({ v }) {
                 <div style={{background: "#ffffff", color: "#0d0f0e", overflow: "auto"}}>
                   <div style={{minWidth: "760px", display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", height: "600px", fontSize: "13px", lineHeight: "1.45"}}>
                     <aside style={{background: "#f4f4f3", borderRight: "1px solid rgba(13,15,14,0.10)", display: "flex", flexDirection: "column", padding: "14px 10px"}}>
-                      <div style={{display: "inline-flex", alignItems: "baseline", fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "19px", letterSpacing: "-0.02em", padding: "4px 10px 12px"}}>
+                      <div style={{display: "inline-flex", alignItems: "baseline", fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "19px", letterSpacing: "-0.02em", padding: "4px 10px 12px"}}>
                         {"swaraya"}
                         <span style={{display: "inline-block", width: "0.22em", height: "0.22em", marginLeft: "0.05em", background: "#c8e824"}}></span>
                       </div>
@@ -108,7 +108,7 @@ export default function ProductWindowBits({ v }) {
                           <div style={{fontSize: "10px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "#6e6d6b"}}>
                             {"Lomas del Valle Residencial"}
                           </div>
-                          <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", marginTop: "4px"}}>
+                          <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", marginTop: "4px"}}>
                             {v.crumb}
                           </div>
                         </div>
@@ -121,7 +121,7 @@ export default function ProductWindowBits({ v }) {
                               <div style={{fontSize: "10px", fontWeight: "500", letterSpacing: "0.22em", textTransform: "uppercase", color: "rgba(13,15,14,0.7)"}}>
                                 {"Precisión vigente"}
                               </div>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "38px", lineHeight: "1", marginTop: "8px", fontVariantNumeric: "tabular-nums"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "38px", lineHeight: "1", marginTop: "8px", fontVariantNumeric: "tabular-nums"}}>
                                 {"97.0%"}
                               </div>
                               <div style={{marginTop: "8px"}}>
@@ -220,7 +220,7 @@ export default function ProductWindowBits({ v }) {
                                   {"v1"}
                                 </span>
                                 {" "}
-                                <span style={{fontFamily: "'Newsreader',serif", fontStyle: "italic"}}>
+                                <span style={{fontFamily: "var(--f-ui)", fontStyle: "italic"}}>
                                   {"«Estado inicial importado del motor»"}
                                 </span>
                               </span>
@@ -345,7 +345,7 @@ export default function ProductWindowBits({ v }) {
                         {v.q2 && (<>
                           <div style={{display: "flex", flexWrap: "wrap", gap: "28px", padding: "4px 0 10px", borderBottom: "1px solid rgba(13,15,14,0.10)"}}>
                             <div>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px"}}>
                                 {"16"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -353,7 +353,7 @@ export default function ProductWindowBits({ v }) {
                               </div>
                             </div>
                             <div>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px"}}>
                                 {"0"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -361,7 +361,7 @@ export default function ProductWindowBits({ v }) {
                               </div>
                             </div>
                             <div>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px"}}>
                                 {"v1"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -460,18 +460,18 @@ export default function ProductWindowBits({ v }) {
                           </div>
                           <div style={{display: "flex", flexWrap: "wrap", gap: "10px"}}>
                             <div style={{flex: "1 1 110px", padding: "12px 14px", borderRadius: "10px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0"}}>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
                                 {"97.0%"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
                                 {"precisión vigente"}
                               </div>
-                              <div style={{fontSize: "12px", marginTop: "2px", color: "#1e6a52", fontWeight: "500"}}>
+                              <div style={{fontSize: "12px", marginTop: "2px", color: "#101010", fontWeight: "500"}}>
                                 {"+13.7 pts desde la corrida 1"}
                               </div>
                             </div>
                             <div style={{flex: "1 1 110px", padding: "12px 14px", borderRadius: "10px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0"}}>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
                                 {"33"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -479,7 +479,7 @@ export default function ProductWindowBits({ v }) {
                               </div>
                             </div>
                             <div style={{flex: "1 1 110px", padding: "12px 14px", borderRadius: "10px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0"}}>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
                                 {"32"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -487,7 +487,7 @@ export default function ProductWindowBits({ v }) {
                               </div>
                             </div>
                             <div style={{flex: "1 1 110px", padding: "12px 14px", borderRadius: "10px", background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0"}}>
-                              <div style={{fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
+                              <div style={{fontFamily: "var(--f-display)", fontWeight: "500", fontSize: "22px", fontVariantNumeric: "tabular-nums"}}>
                                 {"1"}
                               </div>
                               <div style={{color: "rgba(13,15,14,0.6)"}}>
@@ -496,7 +496,7 @@ export default function ProductWindowBits({ v }) {
                             </div>
                           </div>
                           <div style={{background: "#ffffff", boxShadow: "0 0 0 1px #d3d2d0", borderRadius: "10px", padding: "14px 16px"}}>
-                            <svg viewBox="0 0 720 262" width="100%" role="img" aria-label="Precisión por corrida de 83.3% a 97.0%, meta 95%" style={{display: "block", fontFamily: "Inter, sans-serif", fontVariantNumeric: "tabular-nums"}}>
+                            <svg viewBox="0 0 720 262" width="100%" role="img" aria-label="Precisión por corrida de 83.3% a 97.0%, meta 95%" style={{display: "block", fontFamily: "var(--f-ui)", fontVariantNumeric: "tabular-nums"}}>
                               <g stroke="rgba(13,15,14,0.10)" strokeWidth="1">
                                 <line x1="56" y1="24" x2="700" y2="24" />
                                 <line x1="56" y1="76" x2="700" y2="76" />

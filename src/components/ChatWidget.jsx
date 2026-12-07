@@ -83,7 +83,7 @@ const ChatWidget = () => {
         <span
           aria-hidden="true"
           style={{
-            fontFamily: "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
+            fontFamily: "var(--f-display)",
             fontWeight: 500,
             fontSize: 22,
             lineHeight: 1,

@@ -60,7 +60,7 @@ export const Hero = () => {
             className="self-start"
             style={{
               margin: '28px 0 0',
-              fontFamily: "'Cabinet Grotesk', sans-serif",
+              fontFamily: "var(--f-display)",
               fontSize: 'clamp(44px, 7.5vw, 88px)',
               lineHeight: 1.02,
               letterSpacing: '-0.045em',
@@ -83,7 +83,7 @@ export const Hero = () => {
               fontSize: 'clamp(17px, 1.6vw, 22px)',
               lineHeight: 1.4,
               color: 'rgba(13, 15, 14, 0.72)',
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "var(--f-ui)",
               fontWeight: 400,
               ...enter(340),
             }}
@@ -110,7 +110,7 @@ export const Hero = () => {
                 padding: '0 20px',
                 background: 'var(--brote)',
                 color: 'var(--tinta)',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "var(--f-ui)",
                 fontWeight: 500,
                 fontSize: 16,
                 transition: 'background-color 160ms ease',
@@ -130,7 +130,7 @@ export const Hero = () => {
                 padding: '0 20px',
                 background: 'var(--blanco)',
                 color: 'var(--tinta)',
-                fontFamily: "'Inter', sans-serif",
+                fontFamily: "var(--f-ui)",
                 fontWeight: 500,
                 fontSize: 16,
                 border: '1px solid var(--grafito)',

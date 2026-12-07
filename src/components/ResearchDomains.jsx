@@ -123,11 +123,11 @@ export const ResearchDomains = () => {
                       />
                     )}
                   </span>
-                  <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 24, color: '#6e6d6b', minWidth: '2.5ch' }}>
+                  <span style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 24, color: '#6e6d6b', minWidth: '2.5ch' }}>
                     {number}
                   </span>
                   <span style={{ flex: 1 }}>
-                    <span style={{ display: 'block', fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 26, lineHeight: 1.14 }}>
+                    <span style={{ display: 'block', fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 26, lineHeight: 1.14 }}>
                       {title}
                     </span>
                     <span style={{ display: 'block', fontSize: 16, lineHeight: 1.45, color: 'rgba(13,15,14,0.6)', marginTop: 6, maxWidth: '44ch' }}>
@@ -145,7 +145,7 @@ export const ResearchDomains = () => {
 
         <p
           style={{
-            fontFamily: "'Newsreader', serif",
+            fontFamily: "var(--f-ui)",
             fontStyle: 'italic',
             fontWeight: 400,
             fontSize: 'clamp(20px, 2.2vw, 26px)',

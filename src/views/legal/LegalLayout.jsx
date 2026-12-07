@@ -38,7 +38,7 @@ export default function LegalLayout({
             <h1
               className="text-3xl md:text-5xl lg:text-[3.5rem] text-tinta mb-6"
               style={{
-                fontFamily: "'Cabinet Grotesk', sans-serif",
+                fontFamily: "var(--f-display)",
                 fontWeight: 500,
                 letterSpacing: '-0.035em',
                 lineHeight: 1.04,
@@ -65,7 +65,7 @@ export default function LegalLayout({
           {/* Sections */}
           <div className="space-y-16 md:space-y-20">
             {sections.map((s, i) => (
-              <section
+              <section data-theme="dia"
                 key={s.id || i}
                 id={s.id}
                 className="grid grid-cols-12 gap-6 md:gap-10"
@@ -76,7 +76,7 @@ export default function LegalLayout({
                   <div
                     className="text-tinta sticky top-24"
                     style={{
-                      fontFamily: "'Cabinet Grotesk', sans-serif",
+                      fontFamily: "var(--f-display)",
                       fontWeight: 500,
                       fontSize: 'clamp(2rem, 4vw, 3rem)',
                       letterSpacing: '-0.04em',
@@ -92,7 +92,7 @@ export default function LegalLayout({
                   <h2
                     className="text-xl md:text-2xl lg:text-[1.625rem] text-tinta mb-6"
                     style={{
-                      fontFamily: "'Cabinet Grotesk', sans-serif",
+                      fontFamily: "var(--f-display)",
                       fontWeight: 500,
                       letterSpacing: '-0.022em',
                       lineHeight: 1.2,

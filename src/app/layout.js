@@ -4,7 +4,13 @@ import './globals.css';
 import '../styles/tokens-v3.1.css';
 import ChatWidget from '@/components/ChatWidget';
 import BadgeRemover from '@/components/BadgeRemover';
-import FontLoadCheck from '@/components/FontLoadCheck';
+import { Archivo, Manrope, IBM_Plex_Mono } from 'next/font/google';
+
+// v10 · tipografía. Display = Archivo (eje wdth; se usa a font-stretch 125%
+// y peso 500) · interfaz/cuerpo = Manrope · etiquetas/notas = IBM Plex Mono.
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--f-archivo', display: 'swap' });
+const manrope = Manrope({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--f-manrope', display: 'swap' });
+const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-plex', display: 'swap' });
 
 /**
  * URL canónica del sitio.
@@ -74,7 +80,7 @@ export const metadata = {
       { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     ],
     other: [
-      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#c8e824' }, // --brote
+      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#C8E824' }, // --brote
     ],
   },
 };
@@ -85,35 +91,11 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es">
-      <head>
-        {/* Preconnect hints — abren la conexión antes de descubrir los CSS */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-
-        {/* Cabinet Grotesk (Fontshare) — v3.1: SOLO peso 500. El sistema
-            v3.0 no usa 400 ni 700; cargar menos pesos acelera el FCP. */}
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500&display=swap"
-        />
-        {/* Inter (Google) — cuerpo / UI · v3.1: 400, 500 y 600 (solo cifras de dato) */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-        />
-        {/* Newsreader (Google) — capa editorial (manifiesto, pull-quotes) */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap"
-        />
-      </head>
+    <html lang="es" className={`${archivo.variable} ${manrope.variable} ${plex.variable}`}>
       <body>
         {children}
         <ChatWidget />
         <BadgeRemover />
-        <FontLoadCheck />
       </body>
     </html>
   );

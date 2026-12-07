@@ -93,14 +93,14 @@ const BlogPage = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 border-b border-[color:var(--borde)]">
+      <section data-theme="dia" className="pt-28 md:pt-36 pb-16 md:pb-24 border-b border-[color:var(--borde)]">
         <div className="container-main">
           <div className="max-w-3xl">
             <span className="label-accent text-tinta mb-6 block">Insights</span>
             <h1
               className="text-3xl md:text-5xl lg:text-6xl text-tinta mb-6"
               style={{
-                fontFamily: "'Cabinet Grotesk', sans-serif",
+                fontFamily: "var(--f-display)",
                 fontWeight: 500,
                 letterSpacing: '-0.035em',
                 lineHeight: 1.02,
@@ -117,7 +117,7 @@ const BlogPage = () => {
       </section>
 
       {/* Search and Filters */}
-      <section className="py-8 border-b border-[color:var(--borde)]">
+      <section data-theme="dia" className="py-8 border-b border-[color:var(--borde)]">
         <div className="container-main">
           <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
             {/* Search */}
@@ -211,7 +211,7 @@ const BlogPage = () => {
       </section>
 
       {/* Posts Grid */}
-      <section className="py-12 md:py-20">
+      <section data-theme="dia" className="py-12 md:py-20">
         <div className="container-main">
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -268,7 +268,7 @@ const BlogPage = () => {
                     <h2
                       className="text-lg md:text-xl mb-3 leading-snug group-hover:text-tinta transition-colors"
                       style={{
-                        fontFamily: "'Cabinet Grotesk', sans-serif",
+                        fontFamily: "var(--f-display)",
                         fontWeight: 500,
                         letterSpacing: '-0.02em',
                         color: 'var(--tinta)',

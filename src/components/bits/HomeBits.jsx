@@ -55,7 +55,7 @@ export default function HomeBits() {
   const v = inst.current.renderVals();
 
   return (
-    <div className="home-bits">
+    <div className="home-bits" data-theme="dia">
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
       <HomeBitsMarkup v={v} />
     </div>

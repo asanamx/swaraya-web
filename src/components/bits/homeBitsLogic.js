@@ -177,7 +177,7 @@ export class HomeBitsLogic extends DCLogic {
     const STEP = 8, CELL = 6, noise = this.makeNoise(5);
     let t0 = 0, last = 0, txts = [], win = null;
     const RAMPS = {
-      lima: ['#f6fadf', '#eef8c4', '#e6f592', '#ddf266', '#d3ee45', '#c8e824', '#bbdc1c', '#a9c61a'],
+      lima: ['#C8E824', '#C8E824', '#C8E824', '#C8E824', '#C8E824', '#c8e824', '#C8E824', '#C8E824'],
       mono: ['#f4f4f3', '#e8e8e6', '#d3d2d0', '#b4b3b0', '#8e8d8a', '#6e6d6b', '#3c3c3a', '#1c1c1b', '#0d0f0e']
     };
     return {
@@ -188,7 +188,7 @@ export class HomeBitsLogic extends DCLogic {
         last = now;
         const ctx = s.ctx, W = s.W, H = s.H, t = (now - t0) * 0.00005;
         const mono = (this.props.mosaicColor || 'Lima saturado') !== 'Lima saturado';
-        const TINT_L = ['rgba(200,232,36,0.16)', 'rgba(200,232,36,0.29)', 'rgba(200,232,36,0.42)', 'rgba(184,214,20,0.58)', '#c8e824', '#9fbd12'], TINT_M = ['rgba(13,15,14,0.05)', 'rgba(13,15,14,0.10)', 'rgba(13,15,14,0.16)', 'rgba(13,15,14,0.24)'];
+        const TINT_L = ['rgba(200,232,36,0.16)', 'rgba(200,232,36,0.29)', 'rgba(200,232,36,0.42)', 'rgba(200,232,36,0.58)', '#c8e824', '#C8E824'], TINT_M = ['rgba(13,15,14,0.05)', 'rgba(13,15,14,0.10)', 'rgba(13,15,14,0.16)', 'rgba(13,15,14,0.24)'];
         const cr = s.canvas.getBoundingClientRect(), mx = this.mouse.cx - cr.left, my = this.mouse.cy - cr.top;
         ctx.clearRect(0, 0, W, H);
         const cols = Math.ceil(W / STEP), rows = Math.ceil(H / STEP);
@@ -222,7 +222,7 @@ export class HomeBitsLogic extends DCLogic {
 
   marquee() {
     const names = ['Quru Desarrollos', 'Clínica Valtierra', 'Ruiz & Asociados', 'Logística Brío', 'Hotel Casa Ocre', 'Grupo Alimentario Sierra', 'Colegio Atlas', 'Seguros Vértice', 'Ferretería La Industrial', 'Café Nativo'];
-    const item = (n, k) => React.createElement('span', { key: k, style: { flex: '0 0 auto', padding: '0 28px', fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: '20px', letterSpacing: '-0.02em', color: 'rgba(13,15,14,0.72)', whiteSpace: 'nowrap' } }, n);
+    const item = (n, k) => React.createElement('span', { key: k, style: { flex: '0 0 auto', padding: '0 28px', fontFamily: "var(--f-display)", fontWeight: 500, fontSize: '20px', letterSpacing: '-0.02em', color: 'rgba(13,15,14,0.72)', whiteSpace: 'nowrap' } }, n);
     return React.createElement('div', { key: 'mq', style: { display: 'flex', width: 'max-content', alignItems: 'center', animation: this.reduce ? 'none' : 'swMarquee 38s linear infinite' } }, names.concat(names).map(item));
   }
 
@@ -479,7 +479,7 @@ export class HomeBitsLogic extends DCLogic {
       };
     });
     const st = {
-      'En producción': ['#e6f0ec', '#1e6a52'],
+      'En producción': ['#C8E824', '#101010'],
       'En desarrollo': ['#e8ecf1', '#4a5a6e'],
       'Disponible': ['rgba(13,15,14,0.06)', '#0d0f0e']
     };

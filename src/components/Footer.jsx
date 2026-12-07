@@ -23,12 +23,12 @@ export const Footer = () => {
           BANDA CONTACTO · full-girasol · única superficie amarilla
           del sitio (§6.3). Máximo impacto sin ruido.
           ═══════════════════════════════════════════════════════ */}
-      <section
+      <section data-theme="dia"
         id="contacto"
         ref={contactoRef}
         className="relative overflow-hidden"
         style={{
-          background: 'linear-gradient(in oklab to right, #f3f9d2 0%, #e4f491 38%, #c8e824 78%)',
+          background: '#C8E824',
           color: 'var(--tinta)',
         }}
         data-testid="contact-band"
@@ -58,7 +58,7 @@ export const Footer = () => {
                 <h2
                   data-mosaic-avoid
                   style={{
-                    fontFamily: "'Cabinet Grotesk', sans-serif",
+                    fontFamily: "var(--f-display)",
                     fontSize: 'clamp(36px, 5vw, 56px)',
                     fontWeight: 500,
                     letterSpacing: '-0.03em',
@@ -79,7 +79,7 @@ export const Footer = () => {
                     color: 'rgba(13, 15, 14, 0.68)',
                     maxWidth: '52ch',
                     margin: 0,
-                    fontFamily: "'Inter', sans-serif",
+                    fontFamily: "var(--f-ui)",
                   }}
                 >
                   Dos semanas de levantamiento con tu equipo. Al final tienes
@@ -105,7 +105,7 @@ export const Footer = () => {
                 {/* Datos de la oferta — reemplazan SEDE / DISPONIBILIDAD */}
                 <div
                   className="flex flex-col"
-                  style={{ marginTop: 12, color: 'var(--tinta)', fontFamily: "'Inter', sans-serif" }}
+                  style={{ marginTop: 12, color: 'var(--tinta)', fontFamily: "var(--f-ui)" }}
                   data-testid="footer-oferta"
                   data-mosaic-avoid
                 >
@@ -272,7 +272,7 @@ export const Footer = () => {
                   color: 'var(--blanco-60)',
                   maxWidth: '42ch',
                   margin: 0,
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: "var(--f-ui)",
                 }}
               >
                 Agencia de Inteligencia Aplicada. Destilamos el criterio de
@@ -282,7 +282,7 @@ export const Footer = () => {
               {/* SEDE + DISPONIBILIDAD — trasladados aquí desde la banda de contacto */}
               <div
                 className="flex flex-wrap"
-                style={{ gap: 24, fontSize: 13, color: 'var(--blanco-60)', fontFamily: "'Inter', sans-serif" }}
+                style={{ gap: 24, fontSize: 13, color: 'var(--blanco-60)', fontFamily: "var(--f-ui)" }}
                 data-testid="footer-manifest-meta"
               >
                 <div className="flex flex-col">
@@ -407,7 +407,7 @@ export const Footer = () => {
           border: 1px solid rgba(13, 15, 14, 0.16);
           border-radius: var(--r-md);
           color: var(--tinta);
-          font-family: 'Inter', sans-serif;
+          font-family: var(--f-ui);
           font-size: 0.9375rem;
           line-height: 1.4;
           transition: border-color 0.25s ease;
@@ -432,7 +432,7 @@ export const Footer = () => {
           border: 1px solid var(--blanco-14);
           border-radius: var(--r-md);
           color: var(--blanco);
-          font-family: 'Inter', sans-serif;
+          font-family: var(--f-ui);
           font-size: 0.9375rem;
           line-height: 1.4;
           transition: border-color 0.25s ease, background 0.25s ease;

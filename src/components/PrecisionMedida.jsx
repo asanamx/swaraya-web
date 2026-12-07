@@ -77,7 +77,7 @@ export const PrecisionMedida = () => {
               <span
                 className="metric-number"
                 style={{
-                  fontFamily: "'Cabinet Grotesk', sans-serif",
+                  fontFamily: "var(--f-display)",
                   fontWeight: 500,
                   fontSize: 'clamp(3rem, 6vw, 4.5rem)',
                   lineHeight: 0.9,
@@ -89,7 +89,7 @@ export const PrecisionMedida = () => {
               </span>
               <span
                 style={{
-                  fontFamily: "'Inter', sans-serif",
+                  fontFamily: "var(--f-ui)",
                   fontSize: '0.8125rem',
                   lineHeight: 1.55,
                   color: 'var(--texto-apoyo)',

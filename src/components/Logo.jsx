@@ -57,7 +57,7 @@ export function LogoWordmark({ tone, size = 22, className = '', style }) {
     <span
       className={`inline-flex items-baseline ${className}`}
       style={{
-        fontFamily: "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
+        fontFamily: "var(--f-display)",
         fontWeight: 500,
         fontSize: size,
         lineHeight: 1,
@@ -93,7 +93,7 @@ export function LogoIcon({ tone, size = 32, className = '', style }) {
         background: palette.bg,
         color: palette.fg,
         borderRadius: radius,
-        fontFamily: "'Cabinet Grotesk', -apple-system, system-ui, sans-serif",
+        fontFamily: "var(--f-display)",
         fontWeight: 500,
         fontSize: Math.round(size * 0.62),
         lineHeight: 1,

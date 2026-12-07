@@ -68,7 +68,7 @@ const LiveRow = ({
       <span
         className="uppercase tracking-[0.16em] shrink-0"
         style={{
-          fontFamily: "'Inter', sans-serif",
+          fontFamily: "var(--f-ui)",
           fontSize: '0.6875rem',
           fontWeight: 500,
           color: labelColor || labelDefault,

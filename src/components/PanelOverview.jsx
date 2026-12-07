@@ -62,7 +62,7 @@ export const PanelOverview = () => {
               data-testid={`panel-punto-${i + 1}`}
             >
               <span aria-hidden="true" style={{ width: 7, height: 7, background: 'var(--tinta)' }} />
-              <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 500, fontSize: 22, marginTop: 6 }}>{p.titulo}</span>
+              <span style={{ fontFamily: "var(--f-display)", fontWeight: 500, fontSize: 22, marginTop: 6 }}>{p.titulo}</span>
               <span style={{ fontSize: 15, lineHeight: 1.45, color: 'rgba(13,15,14,0.6)' }}>{p.cuerpo}</span>
               <span aria-hidden="true" style={{ fontSize: 13, marginTop: 'auto', paddingTop: 8 }}>↑</span>
             </a>

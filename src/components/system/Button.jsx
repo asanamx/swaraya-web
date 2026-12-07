@@ -70,7 +70,7 @@ const Button = forwardRef(function Button(
       ref={ref}
       className={`inline-flex items-center justify-center gap-2 font-medium tracking-[0.005em] transition-all duration-300 ${className}`}
       style={{
-        fontFamily: "'Inter', sans-serif",
+        fontFamily: "var(--f-ui)",
         fontWeight: 500,
         fontSize: sz.fontSize,
         minHeight: sz.minHeight,
