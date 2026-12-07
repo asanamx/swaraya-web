@@ -166,7 +166,7 @@ export default function Hero() {
         {/* Glifos anclados al contenido (borde derecho del contenedor), no a la ventana */}
         <aside className="hx-aside hx-d">
           <p className="nota" style={{ margin: 0, textAlign: 'right' }}>
-            <b>Glifo de agente</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
+            <b>Tu equipo de agentes</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
           </p>
           {/* Un personaje de agente a la vez (antes: glifos por familia). */}
           <PersonajeRotator size={4} />
