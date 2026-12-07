@@ -169,11 +169,11 @@ export default function Hero() {
             <b>Tu equipo de agentes</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
           </p>
           {/* Un personaje de agente a la vez (antes: glifos por familia). */}
-          <PersonajeRotator size={4} />
+          <PersonajeRotator size={5} stage={240} label={260} lines={2} />
         </aside>
         <div className="hx-top">
         {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
-        <div className="hx-m hx-mgly"><PersonajeRotator size={3} /></div>
+        <div className="hx-m hx-mgly"><PersonajeRotator size={3} stage={120} label={120} lines={4} /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
