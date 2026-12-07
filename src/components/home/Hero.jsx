@@ -43,7 +43,7 @@ const CSS = `
 .hx-in{position:relative;z-index:2;width:min(1280px,calc(100% - 48px));margin:0 auto;padding-top:96px}
 .hx-kick{display:flex;align-items:center;gap:28px}
 .hx-kick span{color:var(--text-3)}
-.hx-h1{font-size:104px;margin:28px 0 0;color:var(--text)}
+.hx-h1{font-size:90px;margin:28px 0 0;color:var(--text)}
 .hx-line{display:block}
 .hx-crit{position:relative;display:inline-block}
 .hx-u{position:absolute;left:0;bottom:-6px}
@@ -56,7 +56,7 @@ const CSS = `
 .hx .hx-b2{border:1px solid var(--line-2);color:var(--text)}
 .hx .hx-b2:hover{background:var(--surface);color:var(--text)}
 .hx-live{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--text-3)}
-.hx-aside{position:absolute;top:96px;right:80px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.hx-aside{position:absolute;top:96px;right:180px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
 .hx-grid{display:grid;grid-template-columns:repeat(8,12px);gap:6px}
 .hx-cell{width:12px;height:12px;box-sizing:border-box;border:1.5px solid var(--line-2)}
 .hx-cell[data-v="1"]{background:var(--text);border-color:var(--text)}
@@ -77,14 +77,14 @@ const CSS = `
 .hx-anim .hx-shot{opacity:0;transform:translateY(40px)}
 .hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s var(--ease-in) .3s,transform .8s var(--ease-in) .3s}
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
-@media (max-width:1100px){.hx-h1{font-size:80px}.hx-aside{right:24px}.hx-row{gap:48px}}
+@media (max-width:1100px){.hx-h1{font-size:70px}.hx-aside{right:64px}.hx-row{gap:48px}}
 @media (max-width:900px){
   .hx{height:auto;min-height:calc(100svh - 64px)}
   .hx-in{padding-top:48px;padding-bottom:36px}
   .hx-d{display:none !important}
   .hx-m{display:block}
   .hx-in{width:calc(100% - 44px)}
-  .hx-h1{font-size:min(44px,11.28vw);margin-top:18px}
+  .hx-h1{font-size:min(40px,10.3vw);margin-top:18px}
   .hx-row>div{width:100%}
   .hx-row{flex-direction:column;gap:28px;margin-top:22px}
   .hx-lead{font-size:16px;line-height:1.6}
