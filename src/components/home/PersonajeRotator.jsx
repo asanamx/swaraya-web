@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * PersonajeRotator · un personaje de agente a la vez (los doce de
+ * PersonajeRotator · un personaje de agente a la vez (nueve de los doce de
  * swaraya-personajes-v7.json), en el lugar donde antes rotaba el glifo.
  * El que está en turno rebota (dos cuadros, personajes.css) y enciende su
  * piloto lima; luego cede el turno con un fundido. Un solo bit lima a la vez.
@@ -9,6 +9,10 @@
  */
 import { useEffect, useState } from 'react';
 import { AgentCharacter, LISTA } from '@/components/personajes/personajes';
+
+// En la portada se omiten Salud, Alimentos y Bit (el JSON no se toca).
+const OMITIDOS = ['medicina', 'cocina', 'bit'];
+const ROTA = LISTA.filter((p) => !OMITIDOS.includes(p.id));
 
 const TURNO_MS = 2600;
 const FUNDIDO_MS = 450;
@@ -31,12 +35,12 @@ export default function PersonajeRotator({ size = 4, align = 'right' }) {
     let t;
     const id = setInterval(() => {
       setSaliendo(true);
-      t = setTimeout(() => { setI((n) => (n + 1) % LISTA.length); setSaliendo(false); }, FUNDIDO_MS);
+      t = setTimeout(() => { setI((n) => (n + 1) % ROTA.length); setSaliendo(false); }, FUNDIDO_MS);
     }, TURNO_MS);
     return () => { clearInterval(id); clearTimeout(t); };
   }, [quieto]);
 
-  const p = LISTA[i];
+  const p = ROTA[i];
   const fade = { opacity: saliendo ? 0 : 1, transition: `opacity ${FUNDIDO_MS}ms cubic-bezier(.2,.7,.2,1)` };
 
   return (
