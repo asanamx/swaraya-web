@@ -12,7 +12,7 @@ const DATOS = [['Duración', '2 semanas'], ['Entregable', 'Mapa de criterio'], [
 const CSS = `
 .ct{--bg:var(--signal);--text:#101010;--text-2:rgba(16,16,16,.78);--text-3:rgba(16,16,16,.7);--bit:#101010;background:var(--signal);color:#101010}
 .ct-grid{display:grid;grid-template-columns:1fr 480px;gap:90px;align-items:start}
-.ct-h2{font-size:80px;line-height:1;margin:22px 0 0}
+.ct-h2{font-size:56px;line-height:1.02;margin:22px 0 0}
 .ct-p{font-family:var(--f-ui);font-size:18px;line-height:1.6;margin:32px 0 0;max-width:600px;color:#101010}
 .ct-datos{display:flex;flex-wrap:wrap;gap:24px 56px;margin-top:48px}
 .ct-datos b{display:block;font-family:var(--f-ui);font-size:19px;font-weight:700;margin-top:10px}
@@ -28,7 +28,7 @@ const CSS = `
 .ct-form .home-bits :focus-visible,.ct-form button:focus-visible{outline:2px solid #C8E824;outline-offset:2px}
 .ct-fine{font-family:var(--f-ui);font-size:12px;color:rgba(242,241,235,.5);margin:0}
 @media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}}
-@media (max-width:900px){.ct-h2{font-size:44px}}
+@media (max-width:900px){.ct-h2{font-size:40px}}
 `;
 
 export default function Contacto() {

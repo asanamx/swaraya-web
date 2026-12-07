@@ -1015,13 +1015,11 @@ html,body{font-feature-settings:"tnum" 1}
 /* v10 · Paso 9 · tipografía responsive común (H2 34px y Contacto 40px en móvil) */
 @media (max-width:900px){
   .home-bits .sx h2.display{font-size:40px}
-  .home-bits .sx h2.display.ct-h2{font-size:56px}
   /* escala de títulos: secciones de apoyo un nivel debajo de las principales */
   .home-bits .sx h2.display:is(.ar-h2,.cp-h2,.is-h2){font-size:32px}
 }
 @media (max-width:640px){
   .home-bits .sx h2.display{font-size:34px;line-height:1.06}
-  .home-bits .sx h2.display.ct-h2{font-size:40px}
   .home-bits .sx h2.display:is(.ar-h2,.cp-h2,.is-h2){font-size:28px}
 }
 
