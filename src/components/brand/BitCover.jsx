@@ -30,7 +30,16 @@ const BitCover = ({ seed = 'swaraya', ratio = '16 / 10', zoom = 1, className, st
       {cells.map(({ i, on }) => {
         const x = ox + (i % 10) * 12;
         const y = oy + Math.floor(i / 10) * 12;
-        if (i === sig) return <rect key={i} x={x} y={y} width="8" height="8" fill="var(--signal)" />;
+        if (i === sig) {
+          // Bit lima sobre fondo claro: línea suave de 1 px por dentro (equivale a
+          // box-shadow: inset 0 0 0 1px rgba(16,16,16,.22)); nunca negra.
+          return (
+            <g key={i}>
+              <rect x={x} y={y} width="8" height="8" fill="var(--signal)" />
+              <rect x={x + 0.2} y={y + 0.2} width="7.6" height="7.6" fill="none" stroke="rgba(16,16,16,.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            </g>
+          );
+        }
         return on ? <rect key={i} x={x} y={y} width="8" height="8" fill="var(--text)" /> : null;
       })}
     </svg>

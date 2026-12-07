@@ -54,7 +54,7 @@ export default function Problema() {
             <div className="pb-2">
               <span>El modelo</span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--text)' }}>
-                <Bit state="on" size={8} style={{ background: 'var(--signal)' }} />Tu operación
+                <Bit state="on" size={8} style={{ background: 'var(--signal)', boxShadow: 'inset 0 0 0 1px rgba(16,16,16,.22)' }} />Tu operación
               </span>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function Problema() {
               <div className="pb-2">
                 <span className="pb-m">{f.m}</span>
                 <span className="pb-o">
-                  <span className="rv-bit pb-bit" style={{ '--i': i, display: 'inline-flex' }}><Bit state="on" size={9} style={{ background: 'var(--signal)' }} /></span>
+                  <span className="rv-bit pb-bit" style={{ '--i': i, display: 'inline-flex' }}><Bit state="on" size={9} style={{ background: 'var(--signal)', boxShadow: 'inset 0 0 0 1px rgba(16,16,16,.22)' }} /></span>
                   <span>{f.o}</span>
                 </span>
               </div>
