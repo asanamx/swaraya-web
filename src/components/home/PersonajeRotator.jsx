@@ -18,6 +18,9 @@ import { AgentCharacter, LISTA } from '@/components/personajes/personajes';
 const OMITIDOS = ['medicina', 'cocina', 'bit'];
 const ROTA = LISTA.filter((p) => !OMITIDOS.includes(p.id));
 
+// Textos más cortos solo para la portada (el JSON no se toca).
+const CUBRE = { ventas: 'Prospección y seguimiento' };
+
 const TURNO_MS = 3200;
 const FADE_MS = 450;
 
@@ -61,7 +64,7 @@ export default function PersonajeRotator({ size = 5, label = 260, lines = 2, ali
         <AgentCharacter key={p.id} id={p.id} size={size} tema="noche" estado="produccion" title={p.nombre} />
       </div>
       <p className="nota" style={{ margin: 0, width: label, maxWidth: '100%', minHeight: `${lines * 1.5}em`, textAlign: align, ...fade }}>
-        <b>{p.nombre}</b><br />{p.cubre.toLowerCase()}
+        <b>{p.nombre}</b><br />{(CUBRE[p.id] ?? p.cubre).toLowerCase()}
       </p>
     </div>
   );
