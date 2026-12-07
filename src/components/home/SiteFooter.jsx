@@ -28,7 +28,8 @@ const CSS = `
 .ft-hc{position:absolute;top:66px;left:var(--l);width:var(--w);color:var(--text-3)}
 .ft-vc{position:absolute;left:0;top:118px;width:16px;height:var(--h);border-top:1px solid var(--text-3);border-bottom:1px solid var(--text-3)}
 .ft-vc::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--text-3)}
-.ft-in{margin-top:36px;color:var(--text-2)}
+.ft-in{margin-top:48px;color:var(--text-2)}
+.ft-lead2{position:absolute;left:calc(var(--l) + var(--w) * 164 / 4835);top:calc(124px + var(--h) * 650 / 968);height:calc(var(--h) * 318 / 968 + 34px);width:1px;background:var(--text-3)}
 @media (max-width:700px){.ft-mark{--w:calc(100vw - 44px - var(--l));--l:28px}.ft-hc{display:none}.ft-vc{width:12px}}
 .ft-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:96px;color:var(--text-3)}
 .ft-z{position:relative;z-index:2}
@@ -68,6 +69,7 @@ export default function SiteFooter() {
           <div className="ft-hc" aria-hidden="true"><Cota label="560" /></div>
           <span className="ft-vc" aria-hidden="true" />
           <div className="ft-logo"><Logo style={{ width: '100%', height: 'auto', display: 'block' }} /></div>
+          <span className="ft-lead2" aria-hidden="true" />
           <div className="ft-in mono-label">Bit de entrada <span className="nota">· el dato</span></div>
         </div>
         <div className="ft-base mono-label">
