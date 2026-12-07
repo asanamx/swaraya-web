@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { WORDMARK } from '@/components/brand/logoPaths';
 
 /**
  * OG Image endpoint — 1200×630, fondo carbón, wordmark swaraya. + tagline.
@@ -107,22 +108,11 @@ export async function GET() {
             width: '100%',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-end',
-              fontSize: 72,
-              fontWeight: 500,
-              letterSpacing: '-0.03em',
-              lineHeight: 1,
-              color: BLANCO,
-              textTransform: 'lowercase',
-            }}
-          >
-            <span style={{ display: 'flex' }}>swaraya</span>
-            {/* v3.1: píxel cuadrado lima (0.22em), no el carácter "." */}
-            <div style={{ display: 'flex', width: 16, height: 16, marginLeft: 2, marginBottom: 16, background: BROTE }} />
-          </div>
+          {/* Wordmark oficial (mismos trazados que <Logo />) */}
+          <svg width={360} height={Math.round(360 * 968 / 4835)} viewBox={WORDMARK.viewBox}>
+            <path fill={BLANCO} fillRule="evenodd" d={WORDMARK.d} />
+            <rect x="606" y="140" width="88" height="88" fill={BROTE} />
+          </svg>
           <div
             style={{
               display: 'flex',
