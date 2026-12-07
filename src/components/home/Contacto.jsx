@@ -6,6 +6,7 @@
  */
 import { Folio, Kicker } from '@/components/brand';
 import RevealTitle from '@/components/brand/RevealTitle';
+import BitTexture from '@/components/brand/BitTexture';
 
 const DATOS = [['Duración', '2 semanas'], ['Entregable', 'Mapa de criterio'], ['Compromiso', 'Ninguno de continuar']];
 
@@ -27,7 +28,12 @@ const CSS = `
 .ct-form button:hover{background:#F2F1EB}
 .ct-form .home-bits :focus-visible,.ct-form button:focus-visible{outline:2px solid #C8E824;outline-offset:2px}
 .ct-fine{font-family:var(--f-ui);font-size:12px;color:rgba(242,241,235,.5);margin:0}
-@media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}}
+.ct .sx-in{position:relative;z-index:1}
+.ct-tx{z-index:0;display:block}
+.ct-tx-a{left:0;bottom:0}
+.ct-tx-b{top:0;left:calc(50% + 70px);transform:translateX(-50%)}
+@media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}.ct-tx-b{display:none}}
+@media (max-width:640px){.ct-tx-a{width:300px;height:72px}}
 @media (max-width:900px){.ct-h2{font-size:40px}}
 `;
 
@@ -35,6 +41,10 @@ export default function Contacto() {
   return (
     <section id="contacto" data-theme="dia" data-screen-label="Contacto" className="sx ct" data-testid="contacto-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {/* Textura de bits solo en zonas vacías: esquina inferior izquierda y el
+          hueco entre el título y el formulario (borde superior). */}
+      <BitTexture w={600} h={144} ax={0} ay={1} reach={380} seed={11} className="ct-tx ct-tx-a" />
+      <BitTexture w={300} h={260} ax={0.5} ay={0} reach={250} seed={23} className="ct-tx ct-tx-b" />
       <Folio n="11" total="11" label="Primera etapa" className="sx-folio" />
       <div className="sx-in ct-grid">
         <div>

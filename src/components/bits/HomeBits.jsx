@@ -87,7 +87,7 @@ export default function HomeBits() {
       <Casos />
       <Insights />
       <Contacto />
-      <SiteFooter dissolve />
+      <SiteFooter />
     </div>
   );
 }
