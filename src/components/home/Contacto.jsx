@@ -6,6 +6,7 @@
  */
 import { Folio, Kicker } from '@/components/brand';
 import RevealTitle from '@/components/brand/RevealTitle';
+import BitLlega from './BitLlega';
 
 const DATOS = [['Duración', '2 semanas'], ['Entregable', 'Mapa de criterio'], ['Compromiso', 'Ninguno de continuar']];
 
@@ -28,13 +29,15 @@ const CSS = `
 .ct-form .home-bits :focus-visible,.ct-form button:focus-visible{outline:2px solid #C8E824;outline-offset:2px}
 .ct-fine{font-family:var(--f-ui);font-size:12px;color:rgba(242,241,235,.5);margin:0}
 @media (max-width:1100px){.ct-grid{grid-template-columns:1fr;gap:56px}}
-@media (max-width:900px){.ct-h2{font-size:40px}}
+@media (max-width:900px){.ct-h2{font-size:40px}.ct.sx{padding-bottom:128px}}
 `;
 
 export default function Contacto() {
   return (
     <section id="contacto" data-theme="dia" data-screen-label="Contacto" className="sx ct" data-testid="contacto-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      {/* El Bit llega caminando por el borde inferior del lima y se queda */}
+      <BitLlega size={4} />
       <Folio n="11" total="11" label="Primera etapa" className="sx-folio" />
       <div className="sx-in ct-grid">
         <div>
