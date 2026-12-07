@@ -7,11 +7,12 @@
  * disparado por useReveal (único hook de entradas del sitio) ·
  * consola sube 40px + parallax máx. 8%. Todo se apaga con reduced-motion.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Bit, Underline } from '@/components/brand';
 import { seeded } from '@/components/brand/seed';
 import useReveal from '@/hooks/useReveal';
-import PersonajeRotator from './PersonajeRotator';
+import CampoBits from './CampoBits';
+import Bitacora from './Bitacora';
 import Cota from '@/components/brand/Cota';
 
 const CONSOLA = 'https://customer-assets-jai6qajn.emergentagent.net/job_nextjs-swaraya/artifacts/4a02af3c756a5423_consola-resumen.webp';
@@ -77,7 +78,11 @@ const CSS = `
 .hx-anim .hx-shot{opacity:0;transform:translateY(40px)}
 .hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s var(--ease-in) .3s,transform .8s var(--ease-in) .3s}
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
-@media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}}
+@keyframes hx-pa{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
+@keyframes hx-pb{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
+.hx-campo[data-p="a"] .hx-cell[data-v="2"]{animation:hx-pa .9s steps(1,end)}
+.hx-campo[data-p="b"] .hx-cell[data-v="2"]{animation:hx-pb .9s steps(1,end)}
+@media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}.hx-aside .bt{display:none}}
 .hx-top{position:relative}
 @media (max-width:900px){
   .hx{height:auto;min-height:calc(100svh - 64px)}
@@ -95,6 +100,7 @@ const CSS = `
   .hx-shot{margin-top:24px;border-radius:10px}
   .hx-mgly{position:absolute;top:0;right:0;z-index:1}
   .hx-mgly .nota{max-width:120px}
+  .hx-mgly .hx-mgrid{margin-top:4px}
   .hx-mgrid{display:grid;grid-template-columns:repeat(8,10px);gap:5px;margin-top:40px}
   .hx-mgrid .hx-cell{width:10px;height:10px}
   .hx-foot{margin-top:56px}
@@ -118,6 +124,8 @@ const Campo = ({ rows = 6, className }) => (
 export default function Hero() {
   const [sec, go] = useReveal();
   const [done, setDone] = useState(false);
+  const [pulso, setPulso] = useState(0);
+  const onDecision = useCallback(() => setPulso((p) => p + 1), []);
   const shot = useRef(null);
 
   // Al terminar la entrada, la consola pasa a seguir el parallax sin transición.
@@ -166,14 +174,16 @@ export default function Hero() {
         {/* Glifos anclados al contenido (borde derecho del contenedor), no a la ventana */}
         <aside className="hx-aside hx-d">
           <p className="nota" style={{ margin: 0, textAlign: 'right' }}>
-            <b>Tu equipo de agentes</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
+            <b>Bit de criterio</b><br />cada cuadro es una decisión<br />que tu gente ya sabe tomar
           </p>
-          {/* Un personaje de agente a la vez (antes: glifos por familia). */}
-          <PersonajeRotator size={5} label={260} lines={2} />
+          {/* Campo de bits original (entrada en tinta, salida en lima) + bitácora:
+              cada decisión nueva hace parpadear el bit lima. */}
+          <div data-p={pulso ? (pulso % 2 ? 'a' : 'b') : undefined} className="hx-campo"><CampoBits className="hx-grid" /></div>
+          <Bitacora onDecision={onDecision} />
         </aside>
         <div className="hx-top">
         {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
-        <div className="hx-m hx-mgly"><PersonajeRotator size={3} label={120} lines={4} /></div>
+        <div className="hx-m hx-mgly"><CampoBits rows={6} className="hx-mgrid" /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
