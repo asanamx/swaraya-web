@@ -9,6 +9,7 @@ import { Folio, Kicker } from '@/components/brand';
 import RevealTitle from '@/components/brand/RevealTitle';
 import { getRecentPosts } from '@/lib/sanity';
 import BitCover from '@/components/brand/BitCover';
+import PostCover from '@/components/brand/PostCover';
 
 const SITE_DOMAIN = 'swaraya.ai';
 
@@ -61,7 +62,7 @@ export default function Insights() {
           <div className="is-grid">
             {posts.map((p) => (
               <a key={p.id || p.slug} href={`/blog/${p.slug}`} className="is-card" data-testid={`insight-${p.slug}`}>
-                <div className="is-cover"><BitCover seed={p.slug || p.title || ''} /></div>
+                <div className="is-cover"><PostCover src={p.coverImage} seed={p.slug || p.title || ''} /></div>
                 <div className="is-body">
                   <span className="mono-label" style={{ color: 'var(--text-3)' }}>{fecha(p.publishedAt)}</span>
                   <h3 className="is-t">{p.title}</h3>

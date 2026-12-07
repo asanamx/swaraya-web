@@ -4,7 +4,7 @@
  */
 import Link from 'next/link';
 import { Bit } from '@/components/brand';
-import BitCover from '@/components/brand/BitCover';
+import PostCover from '@/components/brand/PostCover';
 
 export const fechaLarga = (d) => (d ? new Date(d).toLocaleDateString('es-ES', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Mexico_City',
@@ -14,8 +14,8 @@ export const POSTCARD_CSS = `
 .pc{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--text);transition:border-color .2s}
 .pc:hover{border-color:var(--line-2)}
 .pc-cover{border-bottom:1px solid var(--line);overflow:hidden}
-.pc-cover svg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pc:hover .pc-cover svg{transform:scale(1.03)}
+.pc-cover > *{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .pc-cover > *{transform:scale(1.03)}
 .pc-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .pc-meta{display:flex;align-items:center;gap:10px;color:var(--text-2)}
 .pc-meta i{font-style:normal;color:var(--text-3)}
@@ -26,7 +26,7 @@ export const POSTCARD_CSS = `
 
 const PostCard = ({ post, as: H = 'h2', testId }) => (
   <Link href={`/blog/${post.slug}`} className="pc" data-testid={testId}>
-    <div className="pc-cover"><BitCover seed={post.slug || post.title || ''} /></div>
+    <div className="pc-cover"><PostCover src={post.coverImage} seed={post.slug || post.title || ''} /></div>
     <div className="pc-body">
       <span className="pc-meta mono-label">
         <Bit state="ink" size={7} />

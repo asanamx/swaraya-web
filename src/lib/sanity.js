@@ -62,6 +62,7 @@ export function portableTextToHtml(blocks) {
     if (blockType === 'block') {
       const style = block.style || 'normal';
       const children = block.children || [];
+      const defs = Object.fromEntries((block.markDefs || []).map((d) => [d._key, d]));
       let text = '';
 
       for (const child of children) {
@@ -71,6 +72,10 @@ export function portableTextToHtml(blocks) {
           if (mark === 'strong') childText = `<strong>${childText}</strong>`;
           else if (mark === 'em') childText = `<em>${childText}</em>`;
           else if (mark === 'code') childText = `<code>${childText}</code>`;
+          else if (defs[mark]?._type === 'link' && /^(\/|https?:\/\/|mailto:)/.test(defs[mark].href || '')) {
+            const ext = /^https?:/.test(defs[mark].href);
+            childText = `<a href="${escapeAttr(defs[mark].href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${childText}</a>`;
+          }
         }
         text += childText;
       }
@@ -85,6 +90,18 @@ export function portableTextToHtml(blocks) {
           htmlParts.push(
             `<div class="video-embed" data-video-id="${escapeAttr(videoId)}" data-video-title="${escapeAttr(videoTitle)}">[VIDEO:${videoId}:${videoTitle}]</div>`
           );
+        }
+        continue;
+      }
+
+      // Listas (listItem bullet/number): agrupa ítems consecutivos en <ul>/<ol>.
+      if (block.listItem) {
+        const tag = block.listItem === 'number' ? 'ol' : 'ul';
+        const last = htmlParts[htmlParts.length - 1];
+        if (last && last.startsWith(`<${tag} data-pt>`)) {
+          htmlParts[htmlParts.length - 1] = last.replace(new RegExp(`</${tag}>$`), `<li>${text}</li></${tag}>`);
+        } else {
+          htmlParts.push(`<${tag} data-pt><li>${text}</li></${tag}>`);
         }
         continue;
       }

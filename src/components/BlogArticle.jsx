@@ -9,7 +9,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Twitter, Linkedin, Facebook, Link as LinkIcon, Check, Play } from 'lucide-react';
 import { Kicker, Logo } from '@/components/brand';
-import BitCover from '@/components/brand/BitCover';
+import PostCover from '@/components/brand/PostCover';
 import RevealTitle from '@/components/brand/RevealTitle';
 import SiteShell from '@/components/site/SiteShell';
 import PostCard, { POSTCARD_CSS, fechaLarga } from '@/components/site/PostCard';
@@ -196,7 +196,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       {/* Lectura */}
       <article data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
         <div className="sx-in">
-          <div className="ba-cover"><BitCover seed={post.slug || post.title || ''} ratio="21 / 9" zoom={1.7} /></div>
+          <div className="ba-cover"><PostCover src={post.coverImage} seed={post.slug || post.title || ''} ratio="21 / 9" width={1600} alt="" priority /></div>
 
           <div className="ba-wrap">
             {segments.map((segment, index) => (
