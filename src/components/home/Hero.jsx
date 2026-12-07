@@ -80,8 +80,8 @@ const CSS = `
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
 @keyframes hx-pa{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
 @keyframes hx-pb{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
-@keyframes hx-ca{0%{opacity:.15}100%{opacity:.15}}
-@keyframes hx-cb{0%{opacity:.15}100%{opacity:.15}}
+@keyframes hx-ca{0%,100%{background:transparent;border-color:var(--line-2)}}
+@keyframes hx-cb{0%,100%{background:transparent;border-color:var(--line-2)}}
 @media (prefers-reduced-motion:reduce){.hx-cell{animation:none !important}}
 @media (max-width:1100px){.hx-h1{font-size:70px}.hx-row{gap:48px}}
 .hx-top{position:relative}
