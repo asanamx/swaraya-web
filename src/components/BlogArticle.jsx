@@ -1,62 +1,36 @@
 'use client';
 
+/**
+ * Artículo del blog · v10. Cabecera noche + grano (meta, título, extracto,
+ * etiquetas); lectura en día con portada de bits, prosa v10, compartir,
+ * autor y artículos relacionados. El contenido y los vídeos no cambian.
+ */
 import { useState } from 'react';
 import Link from 'next/link';
-import { Calendar, Clock, ArrowLeft, Twitter, Linkedin, Facebook, Link as LinkIcon, Check, Play } from 'lucide-react';
-import Navbar from './Navbar';
-import Footer from './Footer';
+import { Twitter, Linkedin, Facebook, Link as LinkIcon, Check, Play } from 'lucide-react';
+import { Kicker, Logo } from '@/components/brand';
+import BitCover from '@/components/brand/BitCover';
+import RevealTitle from '@/components/brand/RevealTitle';
+import SiteShell from '@/components/site/SiteShell';
+import PostCard, { POSTCARD_CSS, fechaLarga } from '@/components/site/PostCard';
 
-// Inline AXIS mark — matches Navbar/Footer brand
-function AxisMark({ size = 18, color = 'currentColor' }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 64 64"
-      width={size}
-      height={size}
-      style={{ display: 'block', flexShrink: 0 }}
-      aria-hidden="true"
-    >
-      <g stroke={color} strokeWidth={4} strokeLinecap="round" fill="none">
-        <line x1="32" y1="10" x2="32" y2="24" />
-        <line x1="32" y1="40" x2="32" y2="54" />
-        <line x1="10" y1="32" x2="24" y2="32" />
-        <line x1="40" y1="32" x2="54" y2="32" />
-        <line x1="44.5" y1="19.5" x2="50" y2="14" />
-      </g>
-    </svg>
-  );
-}
-
-// Component for embedded YouTube videos
+// Vídeo de YouTube incrustado (carga diferida al pulsar).
 const YouTubeEmbed = ({ videoId, title }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-
   return (
-    <div className="my-8">
-      <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-blanco border border-[color:var(--borde)]">
+    <div className="ba-video">
+      <div className="ba-vbox">
         {!isLoaded ? (
-          <button
-            onClick={() => setIsLoaded(true)}
-            className="absolute inset-0 flex flex-col items-center justify-center gap-4 group cursor-pointer"
-          >
+          <button type="button" onClick={() => setIsLoaded(true)} className="ba-vbtn" aria-label={`Reproducir: ${title || 'vídeo'}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
               alt={title || 'Video thumbnail'}
-              className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
-              onError={(e) => {
-                e.target.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-              }}
+              onError={(e) => { e.target.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`; }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-tinta/75 to-transparent" />
-            <div className="relative z-10 w-16 h-16 flex items-center justify-center rounded-lg bg-tinta text-blanco group-hover:scale-110 transition-transform">
-              <Play className="w-7 h-7 ml-1" fill="currentColor" />
-            </div>
-            {title && (
-              <span className="relative z-10 text-sm text-blanco font-medium px-4 text-center">
-                {title}
-              </span>
-            )}
+            <span className="ba-vshade" />
+            <span className="ba-vplay"><Play className="w-6 h-6" fill="currentColor" /></span>
+            {title && <span className="ba-vtitle mono-label">{title}</span>}
           </button>
         ) : (
           <iframe
@@ -64,13 +38,10 @@ const YouTubeEmbed = ({ videoId, title }) => {
             title={title || 'YouTube video'}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
-            className="absolute inset-0 w-full h-full"
           />
         )}
       </div>
-      {title && isLoaded && (
-        <p className="mt-3 text-xs text-[color:var(--texto-apoyo)] text-center">{title}</p>
-      )}
+      {title && isLoaded && <p className="nota" style={{ marginTop: 12, textAlign: 'center' }}>{title}</p>}
     </div>
   );
 };
@@ -110,14 +81,64 @@ const processContentWithVideos = (htmlContent) => {
   return { segments, hasVideos };
 };
 
-const formatDate = (dateString) => {
-  return new Date(dateString).toLocaleDateString('es-ES', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'America/Mexico_City',   // sede swaraya — evita mismatch SSR/cliente
-  });
-};
+
+const CSS = `
+.ba-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px;color:var(--text-2)}
+.ba-cat{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:3px;color:var(--text)}
+.ba-meta i{font-style:normal;color:var(--text-3)}
+.ba-h1{font-size:56px;margin:26px 0 0;max-width:1000px}
+.ba-x{font-size:19px;line-height:1.6;color:var(--text-2);max-width:720px;margin:28px 0 0}
+.ba-tags{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.ba-tags a{color:var(--text-3);transition:color .15s}
+.ba-tags a:hover{color:var(--text)}
+.ba-cover{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.ba-wrap{max-width:720px;margin:72px auto 0}
+.v10-prose{font-size:17px;line-height:1.8;color:var(--text-2)}
+.v10-prose > *:first-child{margin-top:0}
+.v10-prose p{margin:0 0 1.25em}
+.v10-prose h1,.v10-prose h2{font-family:var(--f-display);font-stretch:125%;font-weight:500;letter-spacing:-.02em;line-height:1.15;color:var(--text);margin:2.1em 0 .7em}
+.v10-prose h1{font-size:34px}
+.v10-prose h2{font-size:28px}
+.v10-prose h3,.v10-prose h4{font-size:20px;font-weight:700;line-height:1.35;color:var(--text);margin:1.8em 0 .6em}
+.v10-prose a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.v10-prose strong{color:var(--text);font-weight:700}
+.v10-prose ul,.v10-prose ol{margin:0 0 1.25em;padding:0}
+.v10-prose ol{padding-left:1.4em}
+.v10-prose ul{list-style:none}
+.v10-prose li{margin:.45em 0}
+.v10-prose ul li{position:relative;padding-left:22px}
+.v10-prose ul li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;background:var(--bit)}
+.v10-prose blockquote{margin:1.8em 0;padding:2px 0 2px 24px;border-left:2px solid var(--text);font-family:var(--f-display);font-stretch:125%;font-weight:500;font-size:22px;line-height:1.4;letter-spacing:-.01em;color:var(--text)}
+.v10-prose code{font-family:var(--f-mono);font-size:.86em;background:var(--surface-2);color:var(--text);padding:2px 6px;border-radius:3px}
+.v10-prose pre{background:#101010;color:#F2F1EB;padding:20px 22px;border-radius:10px;overflow:auto;font-family:var(--f-mono);font-size:13px;line-height:1.6;margin:1.6em 0}
+.v10-prose pre code{background:none;color:inherit;padding:0}
+.v10-prose img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line-2);margin:1.8em 0}
+.v10-prose hr{border:0;border-top:1px solid var(--line-2);margin:2.4em 0}
+.v10-prose table{width:100%;border-collapse:collapse;font-size:15px;margin:1.6em 0}
+.v10-prose th,.v10-prose td{border-top:1px solid var(--line-2);padding:10px 8px;text-align:left}
+.ba-video{margin:2em 0}
+.ba-vbox{position:relative;aspect-ratio:16/9;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#101010}
+.ba-vbtn{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.ba-vbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-vshade{position:absolute;inset:0;background:rgba(16,16,16,.45)}
+.ba-vplay{position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#C8E824;color:#101010;border-radius:4px;transition:transform .2s}
+.ba-vbtn:hover .ba-vplay{transform:scale(1.06)}
+.ba-vtitle{position:relative;color:#F2F1EB;padding:0 16px;text-align:center}
+.ba-vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ba-share{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line-2)}
+.ba-share span{color:var(--text-3)}
+.ba-sbtns{display:flex;gap:8px}
+.ba-sbtn{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:4px;background:none;color:var(--text);cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.ba-sbtn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.ba-author{display:flex;align-items:center;gap:16px;margin-top:28px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.ba-mono{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:4px;color:var(--text)}
+.ba-author b{display:block;font-size:15px;font-weight:700}
+.ba-author span{color:var(--text-3)}
+.ba-rel-h{font-size:34px;margin:22px 0 0}
+.ba-rel{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+@media (max-width:900px){.ba-h1{font-size:34px}.ba-x{font-size:17px}.ba-wrap{margin-top:48px}}
+@media (max-width:640px){.ba-rel{grid-template-columns:1fr}.v10-prose{font-size:16px}.v10-prose h2{font-size:24px}}
+`;
 
 const BlogArticle = ({ post, relatedPosts = [] }) => {
   const [copied, setCopied] = useState(false);
@@ -142,213 +163,84 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
     }
   };
 
+  const { segments } = processContentWithVideos(post.content);
+
   return (
-    <div className="min-h-screen bg-blanco">
-      {/* Navbar global del sitio (mismo que home y /blog) */}
-      <Navbar />
+    <SiteShell testId="blog-article">
+      <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
-      {/* Spacer para compensar el navbar fijo */}
-      <div className="h-14 md:h-16 lg:h-[72px]" aria-hidden="true" />
-
-      {/* Article */}
-      <article className="py-10 md:py-14">
-        <div className="container-main">
-          {/* Back Link */}
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-tinta mb-8 hover:gap-3 transition-all"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Todos los artículos
+      {/* Cabecera */}
+      <section data-theme="noche" className="sx-hd grain" data-screen-label="Artículo · cabecera">
+        <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
+          <Link href="/blog" className="v-back mono-label" data-testid="article-back">
+            <span aria-hidden="true">←</span> Todos los artículos
           </Link>
-
-          {/* Back Link - Mobile (legacy hidden) */}
-          <Link
-            href="/blog"
-            className="hidden items-center gap-2 text-sm text-tinta mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Volver
-          </Link>
-
-          {/* Article Header */}
-          <header className="max-w-3xl mx-auto mb-10 md:mb-12">
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase px-2.5 py-1 bg-[color:var(--tinta-10)] rounded-sm">
-                {post.category}
-              </span>
-              <span className="w-1 h-1 rounded-none bg-[color:var(--texto-apoyo)] opacity-40" />
-              <span className="flex items-center gap-1.5 text-xs text-[color:var(--texto-apoyo)]">
-                <Calendar className="w-3.5 h-3.5" />
-                {formatDate(post.publishedAt || post.published_at)}
-              </span>
-              <span className="w-1 h-1 rounded-none bg-[color:var(--texto-apoyo)] opacity-40" />
-              <span className="flex items-center gap-1.5 text-xs text-[color:var(--texto-apoyo)]">
-                <Clock className="w-3.5 h-3.5" />
-                {post.readingTime || post.reading_time || '5'} min de lectura
-              </span>
-            </div>
-
-            <h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] text-tinta mb-6"
-              style={{
-                fontFamily: "var(--f-display)",
-                fontWeight: 500,
-                letterSpacing: '-0.035em',
-                lineHeight: 1.08,
-              }}
-            >
-              {post.title}
-            </h1>
-
-            <p className="text-base md:text-lg text-[color:var(--texto-apoyo)] leading-relaxed">
-              {post.excerpt}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mt-6">
-              {(post.tags || []).map((tag) => (
-                <Link
-                  key={tag}
-                  href={`/blog?tag=${encodeURIComponent(tag)}`}
-                  className="text-xs text-[color:var(--texto-apoyo)] hover:text-tinta transition-colors"
-                >
-                  #{tag.replace(/\s+/g, '')}
-                </Link>
+          <div className="ba-meta mono-label">
+            {post.category && <span className="ba-cat">{post.category}</span>}
+            <span>{fechaLarga(post.publishedAt || post.published_at)}</span>
+            <i>·</i>
+            <span>{post.readingTime || post.reading_time || '5'} min de lectura</span>
+          </div>
+          <RevealTitle as="h1" className="display ba-h1" lines={[post.title]} data-testid="article-title" />
+          {post.excerpt && <p className="ba-x">{post.excerpt}</p>}
+          {(post.tags || []).length > 0 && (
+            <div className="ba-tags mono-label">
+              {post.tags.map((tag) => (
+                <Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`}>#{tag.replace(/\s+/g, '')}</Link>
               ))}
             </div>
-          </header>
+          )}
+        </div>
+      </section>
 
-          {/* Cover Image — duotone editorial */}
-          <div className="max-w-4xl mx-auto mb-12 md:mb-16">
-            <div className="cover-editorial aspect-[16/9] rounded-xl bg-blanco border border-[color:var(--borde)]">
-              <img
-                src={post.coverImage || post.cover_image}
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
+      {/* Lectura */}
+      <article data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
+        <div className="sx-in">
+          <div className="ba-cover"><BitCover seed={post.slug || post.title || ''} ratio="21 / 9" zoom={1.7} /></div>
 
-          {/* Content */}
-          <div className="max-w-3xl mx-auto">
-            {(() => {
-              const { segments } = processContentWithVideos(post.content);
-              return segments.map((segment, index) => {
-                if (segment.type === 'video') {
-                  return (
-                    <YouTubeEmbed
-                      key={`video-${index}`}
-                      videoId={segment.videoId}
-                      title={segment.title}
-                    />
-                  );
-                }
-                return (
-                  <div
-                    key={`html-${index}`}
-                    className="prose prose-base max-w-none
-                      prose-headings:text-[color:var(--texto)] prose-headings:font-medium prose-headings:tracking-[-0.025em]
-                      prose-h1:text-3xl prose-h1:mt-12 prose-h1:mb-5
-                      prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-                      prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                      prose-p:text-[color:var(--texto-apoyo)] prose-p:leading-[1.8] prose-p:mb-5 prose-p:text-[1rem]
-                      prose-a:text-[color:var(--texto)] prose-a:no-underline prose-a:font-normal
-                      prose-strong:text-[color:var(--texto)] prose-strong:font-medium
-                      prose-ul:text-[color:var(--texto-apoyo)] prose-ul:my-5
-                      prose-ol:text-[color:var(--texto-apoyo)] prose-ol:my-5
-                      prose-li:my-1.5 prose-li:leading-[1.75] prose-li:text-[1rem]
-                      prose-code:text-[color:var(--texto)] prose-code:bg-[color:var(--tinta-10)] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-normal prose-code:before:content-none prose-code:after:content-none
-                      prose-pre:bg-[color:var(--carbon)] prose-pre:text-[color:var(--blanco)] prose-pre:rounded-xl
-                      prose-img:rounded-xl prose-img:border prose-img:border-[color:var(--borde-alfa)]
-                      prose-hr:border-[color:var(--borde-alfa)] prose-hr:my-10
-                      prose-editorial
-                    "
-                    dangerouslySetInnerHTML={{ __html: segment.content }}
-                  />
-                );
-              });
-            })()}
+          <div className="ba-wrap">
+            {segments.map((segment, index) => (
+              segment.type === 'video'
+                ? <YouTubeEmbed key={`video-${index}`} videoId={segment.videoId} title={segment.title} />
+                : <div key={`html-${index}`} className="v10-prose" dangerouslySetInnerHTML={{ __html: segment.content }} />
+            ))}
 
-            {/* Share */}
-            <div className="mt-12 pt-8 border-t border-[color:var(--borde)]">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <span className="text-xs font-medium text-[color:var(--texto-apoyo)] tracking-[0.18em] uppercase">Compartir artículo</span>
-                <div className="flex items-center gap-3">
-                  <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en Twitter">
-                    <Twitter className="w-4 h-4" />
-                  </a>
-                  <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en LinkedIn">
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Compartir en Facebook">
-                    <Facebook className="w-4 h-4" />
-                  </a>
-                  <button onClick={copyLink} className="btn w-10 h-10 flex items-center justify-center rounded-lg bg-[color:var(--tinta-04)] text-[color:var(--texto-apoyo)] hover:bg-[color:var(--tinta-10)] hover:text-tinta transition-all" aria-label="Copiar enlace">
-                    {copied ? <Check className="w-4 h-4 text-tinta" /> : <LinkIcon className="w-4 h-4" />}
-                  </button>
-                </div>
+            <div className="ba-share">
+              <span className="mono-label">Compartir artículo</span>
+              <div className="ba-sbtns">
+                <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" className="ba-sbtn" aria-label="Compartir en Twitter"><Twitter className="w-4 h-4" /></a>
+                <a href={shareLinks.linkedin} target="_blank" rel="noopener noreferrer" className="ba-sbtn" aria-label="Compartir en LinkedIn"><Linkedin className="w-4 h-4" /></a>
+                <a href={shareLinks.facebook} target="_blank" rel="noopener noreferrer" className="ba-sbtn" aria-label="Compartir en Facebook"><Facebook className="w-4 h-4" /></a>
+                <button type="button" onClick={copyLink} className="ba-sbtn" aria-label="Copiar enlace" data-testid="copy-link">
+                  {copied ? <Check className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 
-            {/* Author */}
-            <div className="mt-8 p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)]">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[color:var(--tinta-10)] flex items-center justify-center">
-                  <AxisMark size={20} color="var(--tinta)" />
-                </div>
-                <div>
-                  <div className="text-sm font-medium text-tinta">{post.author?.name || 'swaraya'}</div>
-                  <div className="text-xs text-[color:var(--texto-apoyo)]">Agencia de Inteligencia Aplicada</div>
-                </div>
+            <div className="ba-author">
+              <div className="ba-mono"><Logo variant="monograma" height={22} title="swaraya" /></div>
+              <div>
+                <b>{post.author?.name || 'swaraya'}</b>
+                <span className="mono-label">Agencia de Inteligencia Aplicada</span>
               </div>
             </div>
           </div>
         </div>
       </article>
 
-      {/* Related Posts */}
+      {/* Relacionados */}
       {relatedPosts.length > 0 && (
-        <section data-theme="dia" className="py-16 md:py-20 border-t border-[color:var(--borde)] bg-blanco">
-          <div className="container-main">
-            <h2
-              className="text-2xl text-tinta mb-10"
-              style={{
-                fontFamily: "var(--f-display)",
-                fontWeight: 500,
-                letterSpacing: '-0.025em',
-              }}
-            >
-              Artículos relacionados
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              {relatedPosts.map((relPost) => (
-                <Link
-                  key={relPost.id}
-                  href={`/blog/${relPost.slug}`}
-                  className="group p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)] hover:border-tinta/40 transition-colors"
-                >
-                  <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase">{relPost.category}</span>
-                  <h3
-                    className="text-lg mt-3 mb-2 group-hover:text-tinta transition-colors text-tinta"
-                    style={{
-                      fontFamily: "var(--f-display)",
-                      fontWeight: 500,
-                      letterSpacing: '-0.02em',
-                    }}
-                  >
-                    {relPost.title}
-                  </h3>
-                  <p className="text-sm text-[color:var(--texto-apoyo)] line-clamp-2">{relPost.excerpt}</p>
-                </Link>
-              ))}
+        <section data-theme="dia" className="sx" style={{ borderTop: '1px solid var(--line-2)' }} data-screen-label="Artículos relacionados">
+          <div className="sx-in">
+            <Kicker>Insights</Kicker>
+            <RevealTitle className="display ba-rel-h" lines={['Artículos relacionados']} />
+            <div className="ba-rel">
+              {relatedPosts.map((relPost) => <PostCard key={relPost.id} post={relPost} as="h3" />)}
             </div>
           </div>
         </section>
       )}
-
-      {/* Footer global del sitio (mismo que home y /blog) */}
-      <Footer />
-    </div>
+    </SiteShell>
   );
 };
 

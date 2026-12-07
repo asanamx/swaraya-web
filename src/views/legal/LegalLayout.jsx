@@ -1,14 +1,36 @@
 'use client';
 
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
-
 /**
- * LegalLayout — Contenedor compartido entre Aviso de Privacidad y Términos.
- * Estética editorial: cream, secciones numeradas "01, 02..." en dos columnas.
+ * LegalLayout · v10. Contenedor compartido de Privacidad, Términos y
+ * Devoluciones. Cabecera noche + grano; secciones numeradas en día
+ * (número .display a la izquierda, título y prosa a la derecha).
  */
+import Link from 'next/link';
+import { Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
+import SiteShell from '@/components/site/SiteShell';
+
+const CSS = `
+.lg-h1{font-size:56px;margin:22px 0 0;max-width:1000px}
+.lg-sub{font-size:18px;line-height:1.65;color:var(--text-2);max-width:640px;margin:26px 0 0}
+.lg-upd{margin-top:28px;color:var(--text-3)}
+.lg-back{margin-bottom:40px}
+.lg-list{border-bottom:1px solid var(--line-2)}
+.lg-sec{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:44px 0 48px;border-top:1px solid var(--line-2);scroll-margin-top:100px}
+.lg-n{font-size:30px;line-height:1;color:var(--text-3);position:sticky;top:108px;align-self:start}
+.lg-t{font-size:21px;font-weight:700;line-height:1.35;margin:0 0 18px;max-width:720px}
+.prose-legal{max-width:720px;font-size:16px;line-height:1.75;color:var(--text-2)}
+.prose-legal p{margin:0}
+.prose-legal p + p,.prose-legal p + ul,.prose-legal ul + p{margin-top:1em}
+.prose-legal strong{color:var(--text);font-weight:700}
+.prose-legal a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.prose-legal ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.prose-legal ul li{position:relative;padding-left:22px}
+.prose-legal ul li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;background:var(--bit)}
+.prose-legal .sublabel{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--text);margin:16px 0 10px}
+@media (max-width:900px){.lg-h1{font-size:34px}.lg-sec{grid-template-columns:1fr;gap:16px;padding:32px 0 36px}.lg-n{position:static;font-size:24px}}
+`;
+
 export default function LegalLayout({
   eyebrow = 'Legal',
   title,
@@ -17,151 +39,40 @@ export default function LegalLayout({
   sections = [],
 }) {
   return (
-    <div className="min-h-screen bg-blanco" data-testid="legal-page">
-      <Navbar />
+    <SiteShell testId="legal-page">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      <main className="pt-28 md:pt-36 pb-20 md:pb-28">
-        <div className="container-main">
-          {/* Back link */}
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-[0.8125rem] text-texto/60 hover:text-tinta transition-colors mb-12"
-            data-testid="back-to-home"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Volver al inicio
+      <section data-theme="noche" className="sx-hd grain" data-screen-label="Legal · cabecera">
+        <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
+          <Link href="/" className="v-back mono-label lg-back" data-testid="back-to-home">
+            <span aria-hidden="true">←</span> Volver al inicio
           </Link>
-
-          {/* Header */}
-          <header className="mb-16 md:mb-20 max-w-4xl">
-            <p className="label-accent text-tinta mb-6">{eyebrow}</p>
-            <h1
-              className="text-3xl md:text-5xl lg:text-[3.5rem] text-tinta mb-6"
-              style={{
-                fontFamily: "var(--f-display)",
-                fontWeight: 500,
-                letterSpacing: '-0.035em',
-                lineHeight: 1.04,
-              }}
-            >
-              {title}
-            </h1>
-            {subtitle && (
-              <p
-                className="text-base md:text-lg text-texto/60 leading-relaxed max-w-[60ch] mb-6"
-                style={{ fontWeight: 400 }}
-              >
-                {subtitle}
-              </p>
-            )}
-            <p className="text-xs text-texto/60 tracking-[0.14em] uppercase">
-              Última actualización · {lastUpdated}
-            </p>
-          </header>
-
-          {/* Divider */}
-          <div className="h-px bg-[color:var(--tinta-10)] mb-16 md:mb-20" />
-
-          {/* Sections */}
-          <div className="space-y-16 md:space-y-20">
-            {sections.map((s, i) => (
-              <section data-theme="dia"
-                key={s.id || i}
-                id={s.id}
-                className="grid grid-cols-12 gap-6 md:gap-10"
-                data-testid={`legal-section-${s.number}`}
-              >
-                {/* Number column */}
-                <div className="col-span-12 md:col-span-2">
-                  <div
-                    className="text-tinta sticky top-24"
-                    style={{
-                      fontFamily: "var(--f-display)",
-                      fontWeight: 500,
-                      fontSize: 'clamp(2rem, 4vw, 3rem)',
-                      letterSpacing: '-0.04em',
-                      lineHeight: 1,
-                    }}
-                  >
-                    {s.number}
-                  </div>
-                </div>
-
-                {/* Content column */}
-                <div className="col-span-12 md:col-span-10 max-w-3xl">
-                  <h2
-                    className="text-xl md:text-2xl lg:text-[1.625rem] text-tinta mb-6"
-                    style={{
-                      fontFamily: "var(--f-display)",
-                      fontWeight: 500,
-                      letterSpacing: '-0.022em',
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {s.title}
-                  </h2>
-                  <div className="prose-legal text-texto/60 text-[0.9375rem] md:text-base leading-[1.75] space-y-4">
-                    {s.body}
-                  </div>
-                </div>
-              </section>
-            ))}
-          </div>
+          <div style={{ marginTop: 40 }}><Kicker>{eyebrow}</Kicker></div>
+          <RevealTitle as="h1" className="display lg-h1" lines={[title]} />
+          {subtitle && <p className="lg-sub">{subtitle}</p>}
+          <p className="lg-upd mono-label">Última actualización · {lastUpdated}</p>
         </div>
-      </main>
+      </section>
 
-      <Footer />
-
-      {/* Estilos para los bloques de prosa legal */}
-      <style jsx global>{`
-        .prose-legal p {
-          margin: 0;
-        }
-        .prose-legal p + p {
-          margin-top: 1em;
-        }
-        .prose-legal strong {
-          color: var(--tinta);
-          font-weight: 500;
-        }
-        .prose-legal a {
-          color: var(--tinta);
-          transition: border-color 0.2s ease;
-        }
-        .prose-legal a:hover {
-          color: var(--texto);
-        }
-        .prose-legal ul {
-          list-style: none;
-          padding-left: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 0.625rem;
-        }
-        .prose-legal ul li {
-          position: relative;
-          padding-left: 1.5rem;
-        }
-        .prose-legal ul li::before {
-          content: '';
-          position: absolute;
-          left: 0;
-          top: 0.7em;
-          width: 0.5rem;
-          height: 1px;
-          background: var(--tinta);
-        }
-        .prose-legal .sublabel {
-          display: inline-block;
-          font-size: 0.6875rem;
-          font-weight: 500;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: var(--tinta);
-          margin-bottom: 0.75rem;
-          margin-top: 1rem;
-        }
-      `}</style>
-    </div>
+      <div data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
+        <div className="sx-in lg-list">
+          {sections.map((s, i) => (
+            <section
+              data-theme="dia"
+              key={s.id || i}
+              id={s.id}
+              className="lg-sec"
+              data-testid={`legal-section-${s.number}`}
+            >
+              <div className="display lg-n">{s.number}</div>
+              <div>
+                <h2 className="lg-t">{s.title}</h2>
+                <div className="prose-legal">{s.body}</div>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </SiteShell>
   );
 }

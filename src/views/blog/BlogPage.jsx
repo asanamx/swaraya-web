@@ -1,13 +1,49 @@
 'use client';
 
+/**
+ * Blog · listado v10. Cabecera noche + grano; listado en día con buscador,
+ * filtros por categoría/etiqueta, tarjetas con portada de bits y paginación.
+ * La lógica de datos (Sanity) no cambia.
+ */
 import { useState, useEffect } from 'react';
-import { Search, Calendar, Clock, Filter } from 'lucide-react';
-import Link from 'next/link';
-import Navbar from '../../components/Navbar';
-import Footer from '../../components/Footer';
+import { Search } from 'lucide-react';
+import { Bit, Kicker } from '@/components/brand';
+import RevealTitle from '@/components/brand/RevealTitle';
+import SiteShell from '@/components/site/SiteShell';
+import PostCard, { POSTCARD_CSS } from '@/components/site/PostCard';
 import { getPosts, getCategories, getTags } from '../../lib/sanity';
 
 const SITE_DOMAIN = 'swaraya.ai';
+
+const CSS = `
+.bl-h1{font-size:72px;margin:22px 0 0;max-width:1000px}
+.bl-lead{font-size:18px;line-height:1.65;color:var(--text-2);max-width:620px;margin:28px 0 0}
+.bl-bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid var(--line-2)}
+.bl-search{position:relative;width:min(420px,100%)}
+.bl-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-3)}
+.bl-search input{width:100%;height:46px;padding:0 14px 0 42px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;font-size:15px;color:var(--text);transition:border-color .15s}
+.bl-search input::placeholder{color:var(--text-3)}
+.bl-search input:focus{outline:none;border-color:var(--text)}
+.bl-ftog{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px;background:none;border:1px solid var(--line-2);border-radius:6px;color:var(--text);cursor:pointer}
+.bl-ftog[aria-expanded="true"]{border-color:var(--text)}
+.bl-fp{margin-top:24px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bl-fp h3{margin:0 0 14px;color:var(--text-3);font-weight:500}
+.bl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bl-chip{height:32px;padding:0 12px;border-radius:4px;border:1px solid var(--line-2);background:none;color:var(--text-2);font-size:13px;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.bl-chip:hover{border-color:var(--text);color:var(--text)}
+.bl-chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.bl-clear{grid-column:1/-1;justify-self:start;background:none;border:0;padding:0;color:var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.bl-sk{min-height:400px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.bl-empty{padding:80px 0;text-align:center;color:var(--text-2)}
+.bl-pages{display:flex;justify-content:center;gap:8px;margin-top:64px}
+.bl-pg{width:40px;height:40px;border-radius:4px;border:1px solid var(--line-2);background:none;color:var(--text-2);font-family:var(--f-mono);font-size:12px;cursor:pointer}
+.bl-pg:hover{border-color:var(--text);color:var(--text)}
+.bl-pg[aria-current="page"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+@media (max-width:1000px){.bl-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.bl-h1{font-size:44px}}
+@media (max-width:640px){.bl-grid{grid-template-columns:1fr}.bl-bar{flex-direction:column;align-items:stretch}.bl-search{width:100%}.bl-ftog{justify-content:center}.bl-fp{grid-template-columns:1fr}}
+`;
 
 const BlogPage = () => {
   const [posts, setPosts] = useState([]);
@@ -78,245 +114,120 @@ const BlogPage = () => {
     setCurrentPage(1);
   };
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('es-ES', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-      timeZone: 'America/Mexico_City',
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-blanco">
-      {/* Full Navigation */}
-      <Navbar />
+    <SiteShell testId="blog-page">
+      <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
-      {/* Hero Section */}
-      <section data-theme="dia" className="pt-28 md:pt-36 pb-16 md:pb-24 border-b border-[color:var(--borde)]">
-        <div className="container-main">
-          <div className="max-w-3xl">
-            <span className="label-accent text-tinta mb-6 block">Insights</span>
-            <h1
-              className="text-3xl md:text-5xl lg:text-6xl text-tinta mb-6"
-              style={{
-                fontFamily: "var(--f-display)",
-                fontWeight: 500,
-                letterSpacing: '-0.035em',
-                lineHeight: 1.02,
-              }}
-            >
-              Perspectivas sobre <span className="text-tinta">inteligencia aplicada</span>
-            </h1>
-            <p className="text-base md:text-lg text-texto/60 leading-relaxed max-w-[60ch]">
-              Investigación, análisis y reflexiones sobre arquitectura de IA, agentes autónomos,
-              gobernanza y el futuro de la inteligencia empresarial.
-            </p>
-          </div>
+      {/* Cabecera */}
+      <section data-theme="noche" className="sx-hd grain" data-screen-label="Blog · cabecera">
+        <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
+          <Kicker>Insights</Kicker>
+          <RevealTitle as="h1" className="display bl-h1" lines={['Perspectivas sobre', 'inteligencia aplicada']} data-testid="blog-headline" />
+          <p className="bl-lead">
+            Investigación, análisis y reflexiones sobre arquitectura de IA, agentes autónomos,
+            gobernanza y el futuro de la inteligencia empresarial.
+          </p>
         </div>
       </section>
 
-      {/* Search and Filters */}
-      <section data-theme="dia" className="py-8 border-b border-[color:var(--borde)]">
-        <div className="container-main">
-          <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-            {/* Search */}
-            <form onSubmit={handleSearch} className="relative w-full md:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-texto/60" />
+      {/* Buscador, filtros y listado */}
+      <section data-theme="dia" className="sx" style={{ paddingTop: 0 }} data-screen-label="Blog · artículos">
+        <div className="sx-in">
+          <div className="bl-bar">
+            <form onSubmit={handleSearch} className="bl-search" role="search">
+              <Search aria-hidden="true" />
               <input
                 type="text"
                 placeholder="Buscar artículos…"
+                aria-label="Buscar artículos"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-blanco border border-[color:var(--borde)] rounded-md text-sm text-tinta placeholder:text-texto/60 focus:border-tinta/50 transition-colors"
                 data-testid="blog-search-input"
               />
             </form>
-
-            {/* Filter Toggle */}
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 text-sm text-texto/60 hover:text-tinta transition-colors"
-            >
-              <Filter className="w-4 h-4" />
+            <button type="button" className="bl-ftog mono-label" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)} data-testid="blog-filters-toggle">
+              <Bit state={selectedCategory || selectedTag ? 'ink' : 'off'} size={8} />
               Filtros
-              {(selectedCategory || selectedTag) && (
-                <span className="w-2 h-2 rounded-none bg-tinta" />
-              )}
             </button>
           </div>
 
-          {/* Expanded Filters */}
           {showFilters && (
-            <div className="mt-6 p-6 bg-[color:var(--superficie)] rounded-xl border border-[color:var(--borde)]">
-              <div className="grid md:grid-cols-2 gap-6">
-                {/* Categories */}
-                <div>
-                  <h3 className="label-accent text-texto/60 mb-3">Categorías</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {categories.map((cat) => (
-                      <button
-                        key={cat.name}
-                        onClick={() => {
-                          setSelectedCategory(selectedCategory === cat.name ? '' : cat.name);
-                          setCurrentPage(1);
-                        }}
-                        className={`px-3 py-1.5 text-xs rounded-sm transition-all ${
-                          selectedCategory === cat.name
-                            ? 'bg-tinta text-blanco'
-                            : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
-                        }`}
-                      >
-                        {cat.name} ({cat.count})
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Tags */}
-                <div>
-                  <h3 className="label-accent text-texto/60 mb-3">Tags</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {tags.slice(0, 10).map((tag) => (
-                      <button
-                        key={tag.name}
-                        onClick={() => {
-                          setSelectedTag(selectedTag === tag.name ? '' : tag.name);
-                          setCurrentPage(1);
-                        }}
-                        className={`px-3 py-1.5 text-xs rounded-sm transition-all ${
-                          selectedTag === tag.name
-                            ? 'bg-tinta text-blanco'
-                            : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
-                        }`}
-                      >
-                        {tag.name}
-                      </button>
-                    ))}
-                  </div>
+            <div className="bl-fp" data-testid="blog-filters">
+              <div>
+                <h3 className="mono-label">Categorías</h3>
+                <div className="bl-chips">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.name}
+                      type="button"
+                      className="bl-chip"
+                      aria-pressed={selectedCategory === cat.name}
+                      onClick={() => { setSelectedCategory(selectedCategory === cat.name ? '' : cat.name); setCurrentPage(1); }}
+                    >
+                      {cat.name} ({cat.count})
+                    </button>
+                  ))}
                 </div>
               </div>
-
+              <div>
+                <h3 className="mono-label">Tags</h3>
+                <div className="bl-chips">
+                  {tags.slice(0, 10).map((tag) => (
+                    <button
+                      key={tag.name}
+                      type="button"
+                      className="bl-chip"
+                      aria-pressed={selectedTag === tag.name}
+                      onClick={() => { setSelectedTag(selectedTag === tag.name ? '' : tag.name); setCurrentPage(1); }}
+                    >
+                      {tag.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
               {(selectedCategory || selectedTag) && (
-                <button
-                  onClick={clearFilters}
-                  className="mt-4 text-xs text-tinta hover:underline transition-colors"
-                >
-                  Limpiar filtros
-                </button>
+                <button type="button" onClick={clearFilters} className="bl-clear">Limpiar filtros</button>
               )}
             </div>
           )}
-        </div>
-      </section>
 
-      {/* Posts Grid */}
-      <section data-theme="dia" className="py-12 md:py-20">
-        <div className="container-main">
           {loading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[16/9] bg-blanco rounded-xl mb-4" />
-                  <div className="h-4 bg-blanco rounded w-1/4 mb-3" />
-                  <div className="h-6 bg-blanco rounded w-3/4 mb-2" />
-                  <div className="h-4 bg-blanco rounded w-full" />
-                </div>
-              ))}
+            <div className="bl-grid" aria-busy="true">
+              {[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="bl-sk" />)}
             </div>
           ) : posts.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-texto/60 mb-4">No se encontraron artículos</p>
-              <button
-                onClick={clearFilters}
-                className="text-sm text-tinta hover:underline transition-colors"
-              >
-                Limpiar filtros
-              </button>
+            <div className="bl-empty">
+              <p style={{ margin: '0 0 16px' }}>No se encontraron artículos</p>
+              <button type="button" onClick={clearFilters} className="bl-clear" style={{ justifySelf: 'center' }}>Limpiar filtros</button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+            <div className="bl-grid">
               {posts.map((post) => (
-                <article
-                  key={post.id}
-                  className="group"
-                  data-testid={`blog-post-card-${post.id}`}
-                >
-                  <Link href={`/blog/${post.slug}`} className="tarjeta block">
-                    {/* Cover Image — duotone editorial */}
-                    <div className="cover-editorial relative aspect-[16/10] mb-5 rounded-xl bg-blanco border border-[color:var(--borde)]">
-                      <img
-                        src={post.coverImage || post.cover_image}
-                        alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    </div>
-
-                    {/* Category */}
-                    <div className="flex items-center gap-3 mb-3">
-                      <span className="text-[0.6875rem] font-medium text-tinta tracking-[0.18em] uppercase">
-                        {post.category}
-                      </span>
-                      <span className="w-1 h-1 rounded-none bg-texto/40" />
-                      <span className="flex items-center gap-1.5 text-[0.6875rem] text-texto/60">
-                        <Clock className="w-3 h-3" />
-                        {post.readingTime || post.reading_time || '5'} min
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h2
-                      className="text-lg md:text-xl mb-3 leading-snug group-hover:text-tinta transition-colors"
-                      style={{
-                        fontFamily: "var(--f-display)",
-                        fontWeight: 500,
-                        letterSpacing: '-0.02em',
-                        color: 'var(--tinta)',
-                      }}
-                    >
-                      {post.title}
-                    </h2>
-
-                    {/* Excerpt */}
-                    <p className="text-sm text-texto/60 leading-relaxed line-clamp-2 mb-4">
-                      {post.excerpt}
-                    </p>
-
-                    {/* Date */}
-                    <div className="flex items-center gap-2 text-xs text-texto/60">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {formatDate(post.publishedAt || post.published_at)}
-                    </div>
-                  </Link>
+                <article key={post.id} data-testid={`blog-post-card-${post.id}`}>
+                  <PostCard post={post} />
                 </article>
               ))}
             </div>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-16">
+            <nav className="bl-pages" aria-label="Paginación">
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                 <button
                   key={page}
+                  type="button"
+                  className="bl-pg"
+                  aria-current={currentPage === page ? 'page' : undefined}
                   onClick={() => setCurrentPage(page)}
-                  className={`w-10 h-10 rounded-md text-sm font-medium transition-all ${
-                    currentPage === page
-                      ? 'bg-tinta text-blanco'
-                      : 'bg-[color:var(--tinta-04)] text-texto/60 hover:bg-[color:var(--tinta-10)] hover:text-tinta'
-                  }`}
                 >
-                  {page}
+                  {String(page).padStart(2, '0')}
                 </button>
               ))}
-            </div>
+            </nav>
           )}
         </div>
       </section>
-
-      {/* Footer real del sitio — mismo que en home */}
-      <Footer />
-    </div>
+    </SiteShell>
   );
 };
 

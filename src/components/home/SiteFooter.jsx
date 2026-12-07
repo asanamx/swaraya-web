@@ -5,7 +5,7 @@
 import { Cota, Logo } from '@/components/brand';
 
 const COLS = [
-  ['Trabajo', [['Criterio', '#criterio'], ['Agentes', '#agentes'], ['Método', '#metodo'], ['Panel', '#panel'], ['Contacto', '#contacto']]],
+  ['Trabajo', [['Criterio', '/#criterio'], ['Agentes', '/#agentes'], ['Método', '/#metodo'], ['Panel', '/#panel'], ['Contacto', '/#contacto']]],
   ['Recursos', [['Blog', '/blog']]],
   ['Iniciativas', [['atika', 'https://atika.studio'], ['constructos', 'https://constructos.app'], ['stratika', 'https://stratika.systems'], ['blynx', 'https://blynx.app']]],
   ['Legal', [['Privacidad', '/privacidad'], ['Términos', '/terminos'], ['Devoluciones', '/devoluciones']]],
