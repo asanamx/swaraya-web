@@ -15,6 +15,8 @@ import Hero from '@/components/home/Hero';
 import Logos from '@/components/home/Logos';
 import Arquitectura from '@/components/home/Arquitectura';
 import Problema from '@/components/home/Problema';
+import Destilacion from '@/components/home/Destilacion';
+import Agentes from '@/components/home/Agentes';
 
 // Estilos globales del <helmet> de la referencia, acotados a .home-bits.
 const HELMET_CSS = `
@@ -67,6 +69,8 @@ export default function HomeBits() {
       <Logos />
       <Arquitectura />
       <Problema />
+      <Destilacion />
+      <Agentes />
       <HomeBitsMarkup v={v} />
     </div>
   );

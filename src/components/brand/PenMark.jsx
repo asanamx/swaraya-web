@@ -34,7 +34,7 @@ export const penPath = (width, height, seed = 1) => {
   return d;
 };
 
-const PenMark = ({ width = 160, height = 56, seed = 1, style, className }) => (
+const PenMark = ({ width = 160, height = 56, seed = 1, style, className, pathClassName, pathStyle }) => (
   <svg
     width={width}
     height={height}
@@ -44,7 +44,7 @@ const PenMark = ({ width = 160, height = 56, seed = 1, style, className }) => (
     className={className}
     style={{ overflow: 'visible', display: 'block', ...style }}
   >
-    <path d={penPath(width, height, seed)} stroke="var(--mark)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <path d={penPath(width, height, seed)} pathLength={1} className={pathClassName} style={pathStyle} stroke="var(--mark)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
   </svg>
 );
 
