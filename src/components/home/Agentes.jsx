@@ -11,14 +11,14 @@ import { Bit, Folio, Kicker, PenMark } from '@/components/brand';
 import RevealTitle from '@/components/brand/RevealTitle';
 
 const AGENTES = [
-  { n: '01', tab: 'Inmobiliario residencial', t: 'Califica y prioriza prospectos', p: 'Entran solicitudes por todos lados y nadie alcanza a contestarlas a tiempo.', h: 'Responde en segundos, califica con tu criterio y entrega al vendedor solo lo que vale su tiempo.', c: 'Perfilado automático operando en un desarrollo residencial.', s: 'En producción', ch: 'WhatsApp · prospecto',
+  { n: '01', tab: 'Ventas', t: 'Califica y prioriza prospectos', p: 'Entran solicitudes por todos lados y nadie alcanza a contestarlas a tiempo.', h: 'Responde en segundos, califica con tu criterio y entrega al vendedor solo lo que vale su tiempo.', c: 'Perfilado automático operando en un desarrollo residencial.', s: 'En producción', ch: 'WhatsApp · prospecto',
     chat: [['in', 'Hola, vi el anuncio del desarrollo. ¿Qué precio tienen los de 2 recámaras?'], ['out', 'Hola. Los de 2 recámaras van de 3.4 a 3.9 MDP. ¿Lo buscas para vivir o para invertir, y con qué forma de pago?'], ['in', 'Para vivir. Tengo crédito Infonavit preaprobado.'], ['sys', 'Calificado · prioridad alta · a ventas']] },
-  { n: '02', tab: 'Fiscal / Contable', t: 'Procesa documentos y detecta riesgos', p: 'Revisar facturas, contratos y expedientes a mano es lento y se escapan cosas.', h: 'Extrae, valida y marca por prioridad de riesgo, con la excepción siempre a revisión humana.', c: 'En construcción.', s: 'En desarrollo', ch: 'Correo · contabilidad',
+  { n: '02', tab: 'Administración y finanzas', t: 'Procesa documentos y detecta riesgos', p: 'Revisar facturas, contratos y expedientes a mano es lento y se escapan cosas.', h: 'Extrae, valida y marca por prioridad de riesgo, con la excepción siempre a revisión humana.', c: 'En construcción.', s: 'En desarrollo', ch: 'Correo · administración',
     chat: [['in', 'Te mando las facturas de octubre.'], ['out', 'Recibidas 48. Validé 46; 2 tienen un RFC que no coincide con el contrato.'], ['sys', '2 excepciones enviadas a revisión humana']] },
-  { n: '03', tab: 'Operación interna', t: 'Responde con el manual de la casa', p: 'Todo depende de la persona que se sabe las políticas y los precedentes.', h: 'Contesta sobre políticas, precios y casos anteriores usando los documentos de tu empresa.', c: 'Plantilla lista para implementar.', s: 'Disponible', ch: 'Chat interno · manual',
+  { n: '03', tab: 'Conocimiento interno', t: 'Responde con el manual de la casa', p: 'Todo depende de la persona que se sabe las políticas y los precedentes.', h: 'Contesta sobre políticas, precios y casos anteriores usando los documentos de tu empresa.', c: 'Plantilla lista para implementar.', s: 'Disponible', ch: 'Chat interno · manual',
     chat: [['in', '¿Qué pasa si un cliente cancela el apartado?'], ['out', 'Se reembolsa el 100% si cancela dentro de 7 días. Después se retiene el 20%, según la política comercial v2.1, sección 4.'], ['sys', 'Fuente citada · Política comercial v2.1']] },
-  { n: '04', tab: 'Seguimiento', t: 'Vigila y avisa antes del problema', p: 'Las desviaciones se descubren cuando ya costaron dinero.', h: 'Compara la operación contra lo planeado y alerta al responsable con el dato en la mano.', c: 'Plantilla lista para implementar.', s: 'Disponible', ch: 'Alertas · obra',
-    chat: [['sys', 'Etapa 2 · avance 62% contra 70% planeado'], ['sys', 'Costo de acero 4.2% sobre presupuesto'], ['out', 'Ing. Ruiz: la Etapa 2 va 8 puntos atrás y el acero supera el umbral de 3%. Te dejo el detalle.'], ['sys', 'Alerta enviada al residente de obra']] },
+  { n: '04', tab: 'Control y seguimiento', t: 'Vigila y avisa antes del problema', p: 'Las desviaciones se descubren cuando ya costaron dinero.', h: 'Compara la operación contra lo planeado y alerta al responsable con el dato en la mano.', c: 'Plantilla lista para implementar.', s: 'Disponible', ch: 'Alertas · operación',
+    chat: [['sys', 'Proyecto Norte · avance 62% contra 70% planeado'], ['sys', 'Costo de insumos 4.2% sobre presupuesto'], ['out', 'Laura: el proyecto Norte va 8 puntos atrás y los insumos superan el umbral de 3%. Te dejo el detalle.'], ['sys', 'Alerta enviada a la responsable del proyecto']] },
 ];
 
 const CSS = `
@@ -51,6 +51,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){.ag-pen .pen{stroke-dashoffset:0;transition:none}}
 @media (max-width:1200px){.ag-body{grid-template-columns:1fr 1fr}.ag-cta{grid-column:1/-1}}
 @media (max-width:900px){.ag-top{flex-direction:column;align-items:flex-start;gap:20px}.ag-h2{font-size:34px}.ag-body{grid-template-columns:1fr}.ag-tabs{gap:28px}}
+@media (max-width:900px){.ag-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;overflow:visible;border-bottom:0}.ag-tab{white-space:normal;text-align:left;padding:14px 0;border-bottom:1px solid var(--line-2);margin-bottom:0;font-size:14px}.ag-tab[aria-selected="true"]{border-bottom:2px solid var(--text)}.ag-pen{width:min(300px,calc(100vw - 60px));height:auto}}
 `;
 
 const ESTADO_BIT = { 'En producción': 'ink', 'En desarrollo': 'off', Disponible: 'off' };

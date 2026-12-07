@@ -16,7 +16,7 @@ const CASOS = [
   },
   {
     n: '02', estado: 'En desarrollo', bit: 'off', titulo: 'Procesar documentos y detectar riesgos',
-    contexto: 'Fiscal / Contable',
+    contexto: 'Administración y finanzas',
     texto: 'Extrae, valida y marca por prioridad de riesgo facturas, contratos y expedientes. La excepción siempre va a revisión humana.',
     nota: 'Próximamente: caso documentado al cerrar su calibración.',
   },

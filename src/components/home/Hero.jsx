@@ -90,11 +90,13 @@ const CSS = `
   .hx-lead{font-size:16px;line-height:1.6}
   .hx-btns{flex-direction:column;width:100%;gap:10px}
   .hx-b{width:100%}
-  .hx-aside,.hx-cota,.hx-shot,.hx-live{display:none}
+  .hx-aside,.hx-cota,.hx-live{display:none}
+  .hx-shot{margin-top:24px;border-radius:10px}
   .hx-mgrid{display:grid;grid-template-columns:repeat(8,10px);gap:5px;margin-top:40px}
   .hx-mgrid .hx-cell{width:10px;height:10px}
-  .hx-foot{margin-top:120px}
+  .hx-foot{margin-top:56px}
 }
+@media (min-width:641px) and (max-width:900px){.hx-h1{font-size:64px}.hx-in{width:calc(100% - 64px)}.hx-lead{font-size:17px}.hx-btns{flex-direction:row}.hx-b{width:auto}}
 @media (prefers-reduced-motion:reduce){
   .hx-anim .hx-line,.hx-anim .hx-shot{opacity:1 !important;transform:none !important;transition:none !important}
   .hx-anim .hx-upath{stroke-dashoffset:0 !important;transition:none !important}

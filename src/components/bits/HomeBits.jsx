@@ -23,6 +23,7 @@ import Metodo from '@/components/home/Metodo';
 import Compromisos from '@/components/home/Compromisos';
 import Panel from '@/components/home/Panel';
 import Casos from '@/components/home/Casos';
+import Logos from '@/components/home/Logos';
 import Insights from '@/components/home/Insights';
 import Contacto from '@/components/home/Contacto';
 import SiteFooter from '@/components/home/SiteFooter';
@@ -74,7 +75,7 @@ export default function HomeBits() {
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
       <SiteNav />
       <Hero />
-      {/* Franja de logos retirada: solo clientes reales que autoricen aparecer. Para restaurarla: <Logos /> */}
+      <Logos />
       <Arquitectura />
       <Problema />
       <Destilacion />

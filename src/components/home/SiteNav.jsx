@@ -20,7 +20,7 @@ const LINKS = [
 const CSS = `
 .snav{position:sticky;top:0;z-index:60;background:var(--bg);color:var(--text);border-bottom:1px solid var(--line)}
 .snav-in{height:84px;width:min(1280px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.snav-links{display:flex;gap:34px;align-items:center}
+.snav-links{display:flex;gap:34px;align-items:center;margin-left:auto;margin-right:16px}
 .snav .snav-link{font-family:var(--f-ui);font-size:15px;font-weight:500;color:var(--text-2);transition:color .16s ease}
 .snav .snav-link:hover{color:var(--text)}
 .snav .btn-signal{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 17px;border-radius:6px;background:var(--signal);color:var(--on-signal);font-family:var(--f-ui);font-size:15px;font-weight:600;transition:filter .16s ease}
