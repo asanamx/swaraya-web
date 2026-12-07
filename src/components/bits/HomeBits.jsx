@@ -13,8 +13,8 @@ import React, { useEffect, useReducer, useRef } from 'react';
 import { HomeBitsLogic } from './homeBitsLogic';
 import { HOVER_CSS } from './HomeBitsMarkup';
 import SiteNav from '@/components/home/SiteNav';
-import GlyphHero from '@/components/GlyphHero';
-import Logos from '@/components/home/Logos';
+import Hero from '@/components/home/Hero';
+
 import Arquitectura from '@/components/home/Arquitectura';
 import Problema from '@/components/home/Problema';
 import Destilacion from '@/components/home/Destilacion';
@@ -22,7 +22,7 @@ import Agentes from '@/components/home/Agentes';
 import Metodo from '@/components/home/Metodo';
 import Compromisos from '@/components/home/Compromisos';
 import Panel from '@/components/home/Panel';
-import Iniciativas from '@/components/home/Iniciativas';
+import Casos from '@/components/home/Casos';
 import Insights from '@/components/home/Insights';
 import Contacto from '@/components/home/Contacto';
 import SiteFooter from '@/components/home/SiteFooter';
@@ -73,8 +73,8 @@ export default function HomeBits() {
     <div className="home-bits" data-theme="dia">
       <style dangerouslySetInnerHTML={{ __html: HELMET_CSS + HOVER_CSS }} />
       <SiteNav />
-      <GlyphHero />
-      <Logos />
+      <Hero />
+      {/* Franja de logos retirada: solo clientes reales que autoricen aparecer. Para restaurarla: <Logos /> */}
       <Arquitectura />
       <Problema />
       <Destilacion />
@@ -82,7 +82,8 @@ export default function HomeBits() {
       <Metodo />
       <Compromisos />
       <Panel />
-      <Iniciativas />
+      {/* Iniciativas sale de la portada (quedan en el pie); en su lugar, Casos. */}
+      <Casos />
       <Insights />
       <Contacto />
       <SiteFooter />
