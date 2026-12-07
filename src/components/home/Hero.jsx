@@ -78,8 +78,8 @@ const CSS = `
 .hx-anim .hx-shot{opacity:0;transform:translateY(40px)}
 .hx-anim.hx-go .hx-shot{opacity:1;transform:translateY(var(--px,0px));transition:opacity .8s var(--ease-in) .3s,transform .8s var(--ease-in) .3s}
 .hx-anim.hx-go.hx-done .hx-shot{transition:none}
-@keyframes hx-pa{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
-@keyframes hx-pb{0%{opacity:1}25%{opacity:.15}50%{opacity:1}75%{opacity:.15}100%{opacity:1}}
+@keyframes hx-pa{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+@keyframes hx-pb{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
 @keyframes hx-va{0%,100%{background:var(--bit);border-color:var(--bit)}}
 @keyframes hx-vb{0%,100%{background:var(--bit);border-color:var(--bit)}}
 @keyframes hx-oa{0%,100%{background:transparent;border-color:var(--line-2)}}
@@ -131,6 +131,7 @@ export default function Hero() {
   // decisión (parpadea el lima); al terminar cambia la línea de abajo.
   const [paso, setPaso] = useState(0);
   const [linea, setLinea] = useState(0);
+  const [chispa, setChispa] = useState(0);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let t;
@@ -140,8 +141,9 @@ export default function Hero() {
         t = setTimeout(() => setLinea(nx), llegada(nx) + 640);
         return nx;
       });
-    }, 3600);
-    return () => { clearInterval(id); clearTimeout(t); };
+    }, 4600);
+    const id2 = setInterval(() => setChispa((c) => c + 1), 1300);
+    return () => { clearInterval(id); clearInterval(id2); clearTimeout(t); };
   }, []);
   const shot = useRef(null);
 
@@ -195,12 +197,12 @@ export default function Hero() {
           </p>
           {/* Campo de bits original (entrada en tinta, salida en lima) + bitácora:
               cada decisión nueva hace parpadear el bit lima. */}
-          <CampoBits className="hx-grid" paso={paso} />
+          <CampoBits className="hx-grid" paso={paso} chispa={chispa} />
           <Bitacora n={linea} />
         </aside>
         <div className="hx-top">
         {/* Móvil y tablet: el glifo va junto al título, a la derecha */}
-        <div className="hx-m hx-mgly"><CampoBits rows={6} className="hx-mgrid" paso={paso} /></div>
+        <div className="hx-m hx-mgly"><CampoBits rows={6} className="hx-mgrid" paso={paso} chispa={chispa} /></div>
         <div className="hx-kick mono-label">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
             <Bit state="on" size={8} />
