@@ -58,8 +58,8 @@ export default function SiteNav() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="snav-in">
         <Link href="/" aria-label="swaraya, inicio" style={{ color: 'var(--text)' }}>
-          <span className="snav-logo-d"><Logo height={26} /></span>
-          <span className="snav-logo-m"><Logo height={20} /></span>
+          <span className="snav-logo-d"><Logo height={36} snap /></span>
+          <span className="snav-logo-m"><Logo height={24} /></span>
         </Link>
         <nav className="snav-links" aria-label="Principal">
           {LINKS.map((l) => <Link key={l.label} href={l.href} className="snav-link">{l.label}</Link>)}
@@ -73,7 +73,7 @@ export default function SiteNav() {
       {open && (
         <div className="snav-panel" role="dialog" aria-modal="true" aria-label="Menú" data-testid="nav-panel">
           <div className="snav-panel-top">
-            <Logo height={20} style={{ '--bit': '#C8E824' }} />
+            <Logo height={24} style={{ "--bit": "#C8E824" }} />
             <button type="button" className="snav-burger" style={{ display: 'inline-flex', color: '#F2F1EB' }} aria-label="Cerrar menú" onClick={() => setOpen(false)}>
               <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.6" /></svg>
             </button>
