@@ -11,8 +11,10 @@ const COLS = [
   ['Legal', [['Privacidad', '/privacidad'], ['Términos', '/terminos'], ['Devoluciones', '/devoluciones']]],
 ];
 
+import BitDissolve from '@/components/brand/BitDissolve';
+
 const CSS = `
-.ft{padding:96px 0 40px;background:var(--bg);color:var(--text)}
+.ft{position:relative;padding:96px 0 40px;background:var(--bg);color:var(--text)}
 .ft-cols{display:grid;grid-template-columns:330px repeat(4,1fr);gap:40px;position:relative;z-index:2}
 .ft h2{margin:0 0 18px;color:var(--text-3);font-weight:500}
 .ft-man{font-family:var(--f-ui);font-size:15px;line-height:1.6;color:var(--text-2);margin:0}
@@ -37,9 +39,10 @@ const CSS = `
 @media (max-width:640px){.ft-cols{grid-template-columns:1fr;gap:32px}.ft{padding-top:72px}.ft-base{flex-direction:column;gap:10px;margin-top:56px}}
 `;
 
-export default function SiteFooter() {
+export default function SiteFooter({ dissolve = false }) {
   return (
     <footer data-theme="noche" data-screen-label="Footer" className="ft" data-testid="site-footer">
+      {dissolve && <BitDissolve />}
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="sx-in ft-z">
         <div className="ft-cols">

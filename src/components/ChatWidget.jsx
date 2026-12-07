@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { X, Send, Loader2, User, Bot, Minimize2 } from 'lucide-react';
+import Logo from '@/components/brand/Logo';
 
 const ChatWidget = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -80,22 +81,8 @@ const ChatWidget = () => {
         aria-label="Abrir chat con swaraya"
         data-testid="chat-open-button"
       >
-        <span
-          aria-hidden="true"
-          style={{
-            fontFamily: "var(--f-display)",
-            fontWeight: 500,
-            fontSize: 22,
-            lineHeight: 1,
-            letterSpacing: '-0.04em',
-            color: 'var(--blanco)',
-            display: 'inline-flex',
-            alignItems: 'baseline',
-          }}
-        >
-          s
-          <span aria-hidden="true" style={{ display: 'inline-block', width: '0.22em', height: '0.22em', marginLeft: '0.05em', background: 'var(--brote)' }} />
-        </span>
+        {/* Monograma oficial (logoPaths): «s» con bit de entrada y bit de salida lima */}
+        <Logo variant="monograma" height={34} title="" aria-hidden="true" style={{ color: 'var(--blanco)', '--bit': '#C8E824' }} />
       </button>
 
       {/* Chat Window */}
@@ -110,8 +97,8 @@ const ChatWidget = () => {
           {/* Header */}
           <div className="px-5 py-4 bg-gradient-to-r from-tinta to-tinta border-b border-[color:var(--blanco-14)] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[color:var(--blanco-14)] flex items-center justify-center">
-                <Bot className="w-5 h-5 text-tinta" />
+              <div className="w-9 h-9 rounded-lg bg-[color:var(--blanco-14)] flex items-center justify-center">
+                <Logo variant="monograma" height={28} title="" aria-hidden="true" style={{ color: 'var(--blanco)', '--bit': '#C8E824' }} />
               </div>
               <div>
                 <h3 className="text-sm font-medium text-blanco">Asistente swaraya</h3>
