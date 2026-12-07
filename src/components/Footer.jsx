@@ -6,7 +6,6 @@ import { colors } from '../lib/tokens';
 import { initiatives } from '@/data/initiatives';
 import Wordmark from './Wordmark';
 import { useRef } from 'react';
-import HeroMosaic from './HeroMosaic';
 
 export const Footer = () => {
   const [topRef, topVisible] = useScrollReveal({ threshold: 0.15 });
@@ -34,8 +33,6 @@ export const Footer = () => {
         }}
         data-testid="contact-band"
       >
-        {/* Mosaico de tinta (5–20%) solo alrededor del formulario */}
-        <HeroMosaic targetRef={contactoRef} variant="contacto" />
         <div className="container-main relative" style={{ zIndex: 1 }}>
           {/* ===== CONTACT SECTION (top) ===== */}
           <div style={{ paddingTop: 96, paddingBottom: 96 }}>

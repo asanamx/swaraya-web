@@ -14,8 +14,8 @@
  */
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import Wordmark from './Wordmark';
-import Estado from './Estado';
+import Wordmark from '@/components/Wordmark';
+import Estado from '@/components/Estado';
 
 const TABS = [
   { id: 'resumen', label: 'Resumen' },
