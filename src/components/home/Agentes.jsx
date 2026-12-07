@@ -64,7 +64,7 @@ export default function Agentes() {
 
 
   return (
-    <section data-theme="dia" id="agentes" data-screen-label="Agentes" className="sx ag" data-testid="intelligence-showcase-section">
+    <section id="agentes" data-screen-label="Agentes" className="sx ag" data-testid="intelligence-showcase-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="05" total="11" label="Agentes" className="sx-folio" />
       <div className="sx-in">

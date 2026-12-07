@@ -119,7 +119,7 @@ const BlogPage = () => {
       <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
       {/* Cabecera */}
-      <section data-theme="noche" className="sx-hd grain" data-screen-label="Blog · cabecera">
+      <section className="sx-hd grain" data-screen-label="Blog · cabecera">
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Kicker>Insights</Kicker>
           <RevealTitle as="h1" className="display bl-h1" lines={['Perspectivas sobre', 'inteligencia aplicada']} data-testid="blog-headline" />
@@ -131,7 +131,7 @@ const BlogPage = () => {
       </section>
 
       {/* Buscador, filtros y listado */}
-      <section data-theme="dia" className="sx" style={{ paddingTop: 0 }} data-screen-label="Blog · artículos">
+      <section className="sx" style={{ paddingTop: 0 }} data-screen-label="Blog · artículos">
         <div className="sx-in">
           <div className="bl-bar">
             <form onSubmit={handleSearch} className="bl-search" role="search">

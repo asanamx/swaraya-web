@@ -43,7 +43,7 @@ export default function Metodo() {
   const [ref, on] = useReveal();
 
   return (
-    <section data-theme="noche" id="metodo" data-screen-label="Método" className="sx" data-testid="metodo-section">
+    <section id="metodo" data-screen-label="Método" className="sx" data-testid="metodo-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="06" total="11" label="Método" className="sx-folio" />
       <div className="sx-in">

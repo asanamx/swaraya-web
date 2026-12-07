@@ -148,7 +148,7 @@ export default function Hero() {
   return (
     <section
       ref={sec}
-      data-theme="noche"
+     
       data-screen-label="Hero"
       className={`hx grain hx-anim ${go ? 'hx-go' : ''} ${done ? 'hx-done' : ''}`}
       data-testid="hero-section"

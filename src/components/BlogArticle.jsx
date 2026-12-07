@@ -170,7 +170,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       <style dangerouslySetInnerHTML={{ __html: CSS + POSTCARD_CSS }} />
 
       {/* Cabecera */}
-      <section data-theme="noche" className="sx-hd grain" data-screen-label="Artículo · cabecera">
+      <section className="sx-hd grain" data-screen-label="Artículo · cabecera">
         <div className="sx-in" style={{ position: 'relative', zIndex: 2 }}>
           <Link href="/blog" className="v-back mono-label" data-testid="article-back">
             <span aria-hidden="true">←</span> Todos los artículos
@@ -194,7 +194,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
       </section>
 
       {/* Lectura */}
-      <article data-theme="dia" className="sx" style={{ paddingTop: 72 }}>
+      <article className="sx" style={{ paddingTop: 72 }}>
         <div className="sx-in">
           <div className="ba-cover"><BitCover seed={post.slug || post.title || ''} ratio="21 / 9" zoom={1.7} /></div>
 
@@ -230,7 +230,7 @@ const BlogArticle = ({ post, relatedPosts = [] }) => {
 
       {/* Relacionados */}
       {relatedPosts.length > 0 && (
-        <section data-theme="dia" className="sx" style={{ borderTop: '1px solid var(--line-2)' }} data-screen-label="Artículos relacionados">
+        <section className="sx" style={{ borderTop: '1px solid var(--line-2)' }} data-screen-label="Artículos relacionados">
           <div className="sx-in">
             <Kicker>Insights</Kicker>
             <RevealTitle className="display ba-rel-h" lines={['Artículos relacionados']} />

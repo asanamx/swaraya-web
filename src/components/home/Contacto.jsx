@@ -33,7 +33,7 @@ const CSS = `
 
 export default function Contacto() {
   return (
-    <section id="contacto" data-theme="dia" data-screen-label="Contacto" className="sx ct" data-testid="contacto-section">
+    <section id="contacto" data-screen-label="Contacto" className="sx ct" data-testid="contacto-section">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Folio n="11" total="11" label="Primera etapa" className="sx-folio" />
       <div className="sx-in ct-grid">
