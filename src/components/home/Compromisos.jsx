@@ -121,7 +121,7 @@ const CSS = `
   .cp-slide{padding:30px 20px 28px}
   .cp-t{font-size:30px}
   .cp-head{grid-template-columns:1fr;gap:24px}
-  .cp-vis{width:100%;max-width:300px}
+  .cp-vis{display:none}
   .cp-x{font-size:15px;margin-top:20px}
   .cp-cols{grid-template-columns:1fr;gap:24px;margin-top:26px;padding-top:22px}
   .cp-p{grid-template-columns:1fr;gap:10px}

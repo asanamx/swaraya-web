@@ -248,7 +248,7 @@ export default function Hero() {
           </p>
           <div>
             <div className="hx-btns">
-              <a href="#contacto" onClick={(e) => goTo(e, '#contacto')} className="hx-b hx-b1" data-testid="hero-cta-primary">Agendar diagnóstico</a>
+              <a href="#contacto" onClick={(e) => goTo(e, '#contacto')} className="hx-b hx-b1 fx-wipe" style={{ "--wipe": "var(--text)" }} data-testid="hero-cta-primary">Agendar diagnóstico</a>
               <a href="#metodo" onClick={(e) => goTo(e, '#metodo')} className="hx-b hx-b2" data-testid="hero-cta-secondary">Ver el método</a>
             </div>
             <div className="hx-live mono-label">

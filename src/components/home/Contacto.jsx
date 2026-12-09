@@ -58,7 +58,7 @@ export default function Contacto() {
           <label>Correo electrónico<input type="email" name="correo" autoComplete="email" /></label>
           <label>Organización<input type="text" name="organizacion" autoComplete="organization" /></label>
           <label>Mensaje<textarea name="mensaje" rows={4} /></label>
-          <button type="submit" data-testid="contact-submit">Solicitar diagnóstico</button>
+          <button type="submit" className="fx-wipe" style={{ "--wipe": "#F2F1EB" }} data-testid="contact-submit">Solicitar diagnóstico</button>
           <p className="ct-fine">Te respondemos en 24 h hábiles. Una persona, no un bot.</p>
         </form>
       </div>

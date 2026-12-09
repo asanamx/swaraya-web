@@ -27,6 +27,8 @@ const CSS = `
 .snav .btn-signal:hover{background:var(--text);color:var(--bg)}
 .snav-burger{display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;cursor:pointer;color:var(--text);align-items:center;justify-content:center}
 .snav-logo-m{display:none}
+.snav-prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--signal);transform-origin:left;transform:scaleX(0);pointer-events:none;display:none}
+@media (min-width:761px){.snav-prog{display:block}}
 .snav-panel{position:fixed;inset:0;z-index:70;background:#101010;color:#F2F1EB;display:flex;flex-direction:column;padding:0 24px 32px}
 .snav-panel-top{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(242,241,235,.10);margin:0 -24px;padding:0 24px}
 .snav-panel a.big{font-family:var(--f-display);font-stretch:125%;font-weight:500;letter-spacing:-.025em;font-size:34px;line-height:1.1;color:#F2F1EB;padding:14px 0;border-bottom:1px solid rgba(242,241,235,.10)}
@@ -53,6 +55,24 @@ export default function SiteNav() {
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [open]);
 
+  // Barra de avance de lectura (1 px lima bajo el menú; solo ≥761 px).
+  useEffect(() => {
+    const bar = document.querySelector('.snav-prog');
+    if (!bar) return undefined;
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${p})`;
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    upd();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+  }, []);
+
   return (
     <header className="snav" data-theme="noche" data-testid="site-nav">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -64,7 +84,8 @@ export default function SiteNav() {
         <nav className="snav-links" aria-label="Principal">
           {LINKS.map((l) => <Link key={l.label} href={l.href} className="snav-link">{l.label}</Link>)}
         </nav>
-        <Link href="/#contacto" className="btn-signal snav-cta" data-testid="nav-cta">Agendar diagnóstico</Link>
+        <Link href="/#contacto" className="btn-signal snav-cta fx-wipe" style={{ "--wipe": "var(--text)" }} data-testid="nav-cta">Agendar diagnóstico</Link>
+        <span className="snav-prog" aria-hidden="true" data-testid="nav-progress" />
         <button type="button" className="snav-burger" aria-label="Abrir menú" aria-expanded={open} onClick={() => setOpen(true)} data-testid="nav-burger">
           <Burger />
         </button>
