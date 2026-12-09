@@ -16,16 +16,16 @@ const DURACION = 8000;
 const ITEMS = [
   {
     t: 'Contexto', vs: 'automatización',
-    x: 'Antes de tocar un modelo, mapeamos cómo decide hoy tu equipo: qué datos mira, qué excepciones resuelve y dónde se pierde el tiempo. Automatizar un proceso que no se entiende solo acelera el error.',
-    si: ['Escuchar a quien hoy toma la decisión', 'Mapear decisiones y excepciones', 'Priorizar por impacto medible'],
-    no: ['Automatizar por moda', 'Empezar por la herramienta', 'Proyectos sin dueño de negocio'],
-    p: 'Un mapa de decisiones del proceso, validado con tu equipo antes de construir.',
+    x: 'Un agente solo es tan bueno como lo que sabe de tu negocio. Antes de construir, reunimos y ordenamos tu contexto: productos y servicios, tipo de clientes, estrategia comercial, políticas y la forma en que hablas con tu mercado. Sin eso, la automatización responde rápido, pero genérico.',
+    si: ['Reunir la información de productos, servicios y precios', 'Entender a qué clientes te diriges y cómo vendes', 'Mantener ese contexto actualizado y en un solo lugar'],
+    no: ['Agentes que no conocen tu oferta', 'Respuestas genéricas', 'Información dispersa o desactualizada'],
+    p: 'Una base de contexto del negocio, revisada por tu equipo, que consultan todos los agentes.',
   },
   {
     t: 'Criterio', vs: 'capacidad',
-    x: 'El modelo más potente no sabe qué le importa a tu negocio. Traducimos el criterio de tus expertos —reglas, matices y límites— en instrucciones y casos que el agente aplica igual cada vez.',
-    si: ['Hacer explícito el criterio experto', 'Definir qué decide el agente y qué escala', 'Documentar sus límites'],
-    no: ['Elegir modelo solo por benchmark', 'Instrucciones genéricas', 'Decisiones sin trazabilidad'],
+    x: 'El contexto es lo que el agente sabe; el criterio, cómo decide. Convertimos las reglas, prioridades y excepciones de tus expertos en instrucciones explícitas que el agente aplica igual cada vez, y definimos qué resuelve solo y qué escala a una persona.',
+    si: ['Hacer explícitas las reglas de decisión', 'Definir prioridades y excepciones', 'Marcar qué resuelve el agente y qué escala'],
+    no: ['Elegir modelo solo por benchmark', 'Dejar que el modelo improvise', 'Decisiones sin trazabilidad'],
     p: 'Cada decisión del agente queda registrada junto con la regla que la justifica.',
   },
   {
