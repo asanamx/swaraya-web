@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Folio, Kicker } from '@/components/brand';
 import RevealTitle from '@/components/brand/RevealTitle';
+import CompromisoVisual, { VISUAL_CSS } from './CompromisoVisual';
 
 const DURACION = 8000;
 
@@ -80,6 +81,8 @@ const CSS = `
 .cp-deck{display:grid}
 .cp-slide{grid-area:1/1;padding:44px 40px 40px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
 .cp-slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.cp-head{display:grid;grid-template-columns:1fr 240px;gap:32px;align-items:center}
+.cp-vis{width:240px}
 .cp-t{font-size:44px;margin:0;line-height:1.05}
 .cp-vs{font-family:var(--f-ui);font-size:15px;color:var(--text-3);margin:12px 0 0}
 .cp-vs s{text-decoration:line-through;text-decoration-thickness:1px;opacity:.62;color:var(--text)}
@@ -117,6 +120,8 @@ const CSS = `
   .cp-top{padding:14px 16px 14px 20px}
   .cp-slide{padding:30px 20px 28px}
   .cp-t{font-size:30px}
+  .cp-head{grid-template-columns:1fr;gap:24px}
+  .cp-vis{width:100%;max-width:300px}
   .cp-x{font-size:15px;margin-top:20px}
   .cp-cols{grid-template-columns:1fr;gap:24px;margin-top:26px;padding-top:22px}
   .cp-p{grid-template-columns:1fr;gap:10px}
@@ -181,7 +186,7 @@ export default function Compromisos() {
 
   return (
     <section data-theme="dia" data-screen-label="Principios" className="sx" data-testid="compromisos-section">
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CSS + VISUAL_CSS }} />
       <Folio n="07" total="11" label="Compromisos" className="sx-folio" />
       <div className="sx-in cp-grid">
         <div>
@@ -254,8 +259,13 @@ export default function Compromisos() {
                 aria-hidden={k !== i}
                 data-testid={`compromisos-slide-${k + 1}`}
               >
-                <h3 className="display cp-t">{it.t}</h3>
-                <p className="cp-vs">antes que <s>{it.vs}</s></p>
+                <div className="cp-head">
+                  <div>
+                    <h3 className="display cp-t">{it.t}</h3>
+                    <p className="cp-vs">antes que <s>{it.vs}</s></p>
+                  </div>
+                  <div className="cp-vis" data-testid={`compromisos-visual-${k + 1}`}><CompromisoVisual k={k} /></div>
+                </div>
                 <p className="cp-x">{it.x}</p>
                 <div className="cp-cols">
                   <div>
